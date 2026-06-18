@@ -1,0 +1,47 @@
+<aside class="med-sidebar">
+
+  <div class="sidebar-brand">
+    <div class="sidebar-brand-icon">🏥</div>
+    <div>
+      <div class="sidebar-brand-text">SmartHealthcare</div>
+      <div class="sidebar-brand-sub">Espace Patient</div>
+    </div>
+  </div>
+
+  <div class="sidebar-section-label">Principal</div>
+
+  <div class="sidebar-item" [class.active]="activeSection === 'accueil'" (click)="navigate('accueil')">
+    <span class="item-icon">🏠</span> Accueil
+  </div>
+
+  <div class="sidebar-item" [class.active]="activeSection === 'rdv'" (click)="navigate('rdv')">
+    <span class="item-icon">📅</span> Prise de Rendez-vous
+  </div>
+
+  <div class="sidebar-item" [class.active]="activeSection === 'ordonnances'" (click)="navigate('ordonnances')">
+    <span class="item-icon">💊</span> Mes Ordonnances
+  </div>
+
+  <div class="sidebar-item" [class.active]="activeSection === 'historique'" (click)="navigate('historique')">
+    <span class="item-icon">📜</span> Historique Médical
+  </div>
+
+  <div class="sidebar-item" [class.active]="activeSection === 'diagnostic'" (click)="navigate('diagnostic')">
+    <span class="item-icon">🩺</span> Diagnostic IA
+  </div>
+
+  <div class="sidebar-divider"></div>
+
+  <div class="sidebar-item" [class.active]="activeSection === 'notifications'" (click)="navigate('notifications')">
+    <span class="item-icon">🔔</span> Notifications
+  </div>
+
+  <div class="sidebar-item" [class.active]="activeSection === 'profile'" (click)="navigate('profile')">
+    <span class="item-icon">👤</span> Mon Profil
+  </div>
+
+  <div class="sidebar-item logout" (click)="navigate('logout')">
+    <span class="item-icon">🚪</span> Déconnexion
+  </div>
+
+</aside>

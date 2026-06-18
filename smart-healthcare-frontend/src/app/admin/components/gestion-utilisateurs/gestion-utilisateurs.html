@@ -1,0 +1,129 @@
+<div class="gestion-utilisateurs">
+  <div class="section-header">
+    <h2>👥 Gestion Médecins</h2>
+    <p class="section-sub">Gérez les comptes et profils des médecins de la plateforme</p>
+  </div>
+
+  <div class="toolbar glass">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" class="search-input" [ngModel]="searchUser" (ngModelChange)="onSearchChange($event)"
+        placeholder="Rechercher par nom ou email..." />
+    </div>
+
+    <!-- Specialty search (visible when role=MEDECIN) -->
+    <div class="spec-filter-wrap" *ngIf="filterRole === 'MEDECIN'">
+      <div class="spec-filter-box" [class.spec-filter-active]="specDropOpen">
+        <span class="spec-filter-icon">⚕️</span>
+        <input type="text" class="spec-filter-input" [(ngModel)]="specSearch" (focus)="specDropOpen = true"
+          [placeholder]="filterSpecialite || 'Spécialité...'" />
+        <button class="spec-clear-btn" *ngIf="filterSpecialite" (click)="clearSpec()">✕</button>
+      </div>
+      <div class="spec-dropdown" *ngIf="specDropOpen">
+        <div class="spec-drop-item" *ngIf="filterSpecialite" (click)="clearSpec()">
+          <span class="spec-drop-all">Toutes les spécialités</span>
+        </div>
+        <div class="spec-drop-item" *ngFor="let s of filteredSpecialites"
+          [class.spec-drop-selected]="s === filterSpecialite" (click)="selectSpec(s)">
+          {{ s }}
+        </div>
+        <div class="spec-drop-empty" *ngIf="filteredSpecialites.length === 0">
+          Aucune spécialité trouvée
+        </div>
+      </div>
+      <div class="spec-backdrop" *ngIf="specDropOpen" (click)="specDropOpen = false"></div>
+    </div>
+
+    <select class="filter-select" [ngModel]="filterStatut" (ngModelChange)="onStatutChange($event)">
+      <option value="">Tous les statuts</option>
+      <option value="ACTIF">Actif</option>
+      <option value="INACTIF">Inactif</option>
+      <option value="EN_ATTENTE">En attente</option>
+    </select>
+    <div class="view-toggle">
+      <button class="toggle-btn" [class.active]="viewMode === 'table'" (click)="viewMode = 'table'"
+        title="Tableau">▦</button>
+      <button class="toggle-btn" [class.active]="viewMode === 'cards'" (click)="viewMode = 'cards'"
+        title="Cartes">▤</button>
+    </div>
+    <span class="result-count">{{ usersCount }} résultat(s)</span>
+  </div>
+
+  <div class="table-wrap glass" *ngIf="viewMode === 'table'">
+    <table class="users-table">
+      <thead>
+        <tr>
+          <th>Utilisateur</th>
+          <th>Email</th>
+          <th>Rôle</th>
+          <th>Statut</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let u of filteredUsers">
+          <td>
+            <div class="table-user">
+              <div class="table-avatar" [style.background]="getAvatarColor(u)">
+                {{ getInitials(u.nom) }}</div>
+              <div class="table-user-info">
+                <strong>{{ u.nom }}</strong>
+                <span *ngIf="u.specialite">{{ u.specialite }}</span>
+              </div>
+            </div>
+          </td>
+          <td class="table-email">{{ u.email }}</td>
+          <td>
+            <span class="role-badge" [class]="getRoleBadgeClass(u.role)">{{ getRoleIcon(u.role) }} {{ u.role }}</span>
+          </td>
+          <td>
+            <span class="statut-badge" [class]="getStatutBadgeClass(u.statut)">{{ getStatutIcon(u.statut) }} {{ u.statut
+              }}</span>
+          </td>
+          <td>
+            <div class="table-actions">
+              <button class="action-btn btn-view" (click)="viewProfile.emit(u)" title="Voir profil">👁️</button>
+              <button class="action-btn btn-edit" (click)="openEdit.emit(u)" title="Modifier"
+                [disabled]="u.role === 'ADMIN'">✏️</button>
+              <button class="action-btn" [class.btn-deactivate]="u.statut === 'ACTIF'"
+                [class.btn-activate]="u.statut !== 'ACTIF'" (click)="toggleStatut.emit(u)"
+                [disabled]="u.role === 'ADMIN'" [title]="u.statut === 'ACTIF' ?'Désactiver' : 'Activer'">{{ u.statut ===
+                'ACTIF' ?'🔴' : '🟢' }}</button>
+              <button class="action-btn btn-delete" (click)="deleteUser.emit(u)" [disabled]="u.role === 'ADMIN'"
+                title="Supprimer">🗑️</button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div *ngIf="filteredUsers.length === 0" class="empty-table">
+      <p>Aucun utilisateur trouvé</p>
+    </div>
+  </div>
+
+  <div class="cards-wrap" *ngIf="viewMode === 'cards'">
+    <div class="user-card glass" *ngFor="let u of filteredUsers">
+      <div class="card-top">
+        <div class="card-avatar" [style.background]="getAvatarColor(u)">
+          {{ getInitials(u.nom) }}</div>
+        <div class="card-badges">
+          <span class="role-badge" [class]="getRoleBadgeClass(u.role)">{{ getRoleIcon(u.role) }} {{ u.role }}</span>
+          <span class="statut-badge" [class]="getStatutBadgeClass(u.statut)">{{ getStatutIcon(u.statut) }}</span>
+        </div>
+      </div>
+      <div class="card-name">{{ u.nom }}</div>
+      <div class="card-email">{{ u.email }}</div>
+      <div class="card-specialite" *ngIf="u.specialite">{{ u.specialite }}</div>
+      <div class="card-actions">
+        <button class="card-btn" (click)="viewProfile.emit(u)">Voir</button>
+        <button class="card-btn" (click)="openEdit.emit(u)" [disabled]="u.role === 'ADMIN'">Modifier</button>
+        <button class="card-btn" (click)="toggleStatut.emit(u)" [disabled]="u.role === 'ADMIN'">{{ u.statut === 'ACTIF'
+          ?'Désactiver' : 'Activer' }}</button>
+        <button class="card-btn danger" (click)="deleteUser.emit(u)" [disabled]="u.role === 'ADMIN'">Supprimer</button>
+      </div>
+    </div>
+    <div *ngIf="filteredUsers.length === 0" class="empty-cards">
+      <p>Aucun utilisateur trouvé</p>
+    </div>
+  </div>
+</div>

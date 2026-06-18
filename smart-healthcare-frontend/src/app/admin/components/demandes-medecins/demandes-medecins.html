@@ -1,0 +1,390 @@
+<div class="demandes-wrapper">
+
+  <!-- ══════════════════════════════
+       TAB BAR
+  ══════════════════════════════ -->
+  <div class="tab-bar">
+    <button class="tab-btn" [class.active]="activeTab === 'inscriptions'" (click)="activeTab = 'inscriptions'">
+      <span class="tab-icon">👨‍⚕️</span>
+      Inscriptions Médecins
+      <span class="tab-badge" *ngIf="pendingDoctors.length > 0">{{ pendingDoctors.length }}</span>
+    </button>
+    <button class="tab-btn" [class.active]="activeTab === 'requetes'" (click)="activeTab = 'requetes'; loadRequests()">
+      <span class="tab-icon">📋</span>
+      Requêtes Administratives
+      <span class="tab-badge urgent" *ngIf="pendingCount > 0">{{ pendingCount }}</span>
+    </button>
+  </div>
+
+  <!-- ══════════════════════════════
+       TAB 1 : INSCRIPTIONS
+  ══════════════════════════════ -->
+  <div *ngIf="activeTab === 'inscriptions'">
+    <div class="section-header">
+      <h2>⏳ Demandes d'Inscription</h2>
+      <p class="section-sub">Validez ou refusez les inscriptions des médecins</p>
+    </div>
+
+    <div *ngIf="pendingDoctors.length === 0" class="empty-section">
+      <div class="empty-icon">🎉</div>
+      <h3>Aucune demande en attente</h3>
+      <p>Toutes les demandes ont été traitées</p>
+    </div>
+
+    <div class="pending-list" *ngIf="pendingDoctors.length > 0">
+      <div class="pending-card glass" *ngFor="let doctor of pendingDoctors">
+        <div class="pending-top">
+          <div class="pending-avatar">{{ getInitials(doctor.nom) }}</div>
+          <div class="pending-info">
+            <h3>Dr. {{ doctor.nom }}</h3>
+            <div class="pending-meta">
+              <span>📧 {{ doctor.email }}</span>
+              <span>📱 {{ doctor.telephone || 'Non renseigné' }}</span>
+            </div>
+          </div>
+          <span class="pending-badge">⏳ En attente</span>
+        </div>
+
+        <div class="pending-details">
+          <div class="detail-item">
+            <span class="detail-label">Spécialité</span>
+            <span class="detail-value specialty">{{ doctor.specialite }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Expérience</span>
+            <span class="detail-value">{{ doctor.anneesExperience || '—' }} ans</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Cabinet</span>
+            <span class="detail-value">{{ doctor.adresseCabinet || 'Non renseigné' }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Sexe</span>
+            <span class="detail-value">{{ doctor.sexe || '—' }}</span>
+          </div>
+        </div>
+
+        <div class="pending-footer">
+          <button class="btn-document"
+                  (click)="openDocument.emit(doctor.documentProfessionnel)"
+                  [disabled]="!doctor.documentProfessionnel">
+            📄 Voir Document Professionnel
+          </button>
+          <div class="pending-actions">
+            <button class="btn-reject" (click)="rejeter.emit(doctor)">❌ Refuser</button>
+            <button class="btn-validate" (click)="valider.emit(doctor)">✅ Valider le compte</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       TAB 2 : REQUÊTES ADMINISTRATIVES
+  ══════════════════════════════ -->
+  <div *ngIf="activeTab === 'requetes'">
+    <div class="section-header">
+      <h2>📋 Requêtes Administratives</h2>
+      <p class="section-sub">Gérez les demandes de congés, changements de profil et dérogations horaires</p>
+    </div>
+
+    <!-- Status Bar -->
+    <div class="req-status-tabs">
+      <button class="req-status-tab" [class.active-pending]="filterStatus === 'EN_ATTENTE'" (click)="setStatusFilter('EN_ATTENTE')">
+        <span>⏳ En attente</span>
+        <span class="tab-badge" *ngIf="pendingCount > 0">{{ pendingCount }}</span>
+      </button>
+      <button class="req-status-tab" [class.active-confirmed]="filterStatus === 'APPROUVE'" (click)="setStatusFilter('APPROUVE')">
+        <span>✅ Confirmés</span>
+        <span class="tab-badge confirmed-tab-badge" *ngIf="approvedCount > 0">{{ approvedCount }}</span>
+      </button>
+      <button class="req-status-tab" [class.active-annules]="filterStatus === 'REFUSE'" (click)="setStatusFilter('REFUSE')">
+        <span>❌ Annulés</span>
+        <span class="tab-badge annule-tab-badge" *ngIf="refusedCount > 0">{{ refusedCount }}</span>
+      </button>
+    </div>
+
+    <!-- Empty state -->
+    <div *ngIf="filteredRequests.length === 0" class="empty-section">
+      <div class="empty-icon">📭</div>
+      <h3>Aucune requête trouvée</h3>
+      <p>Aucune demande ne correspond aux filtres sélectionnés</p>
+    </div>
+
+    <!-- Request Cards -->
+    <div class="req-list" *ngIf="filteredRequests.length > 0">
+      <div class="req-card" [ngClass]="'rcard-' + req.type.toLowerCase().replaceAll('_','-')" *ngFor="let req of filteredRequests" (click)="openDetailsModal(req)">
+        <div class="rcard-strip"></div>
+        <div class="rcard-body">
+          <div class="rcard-content-wrapper">
+            <div class="rcard-header">
+              <div class="rcard-date-block" [style.background]="getRequestAvatarColor(req)">
+                <div class="rcard-day">{{ getDayForDate(req.dateCreation) }}</div>
+                <div class="rcard-month">{{ getMonthForDate(req.dateCreation) }}</div>
+              </div>
+              <div class="rcard-avatar" [style.background]="getRequestAvatarColor(req)">{{ getInitials(req.medecinNom) }}</div>
+              <div class="rcard-title-block">
+                <h3 class="rcard-name">{{ req.medecinNom }}</h3>
+                <div class="rcard-tags">
+                  <span class="rcard-type-chip">{{ formatType(req.type) }}</span>
+                </div>
+              </div>
+              <span class="req-status-badge rcard-status-pill" [class]="getStatusClass(req.status)">
+                <span class="rdm-status-dot" [ngClass]="{
+                  'dot-yellow': req.status === 'EN_ATTENTE',
+                  'dot-green':  req.status === 'APPROUVE',
+                  'dot-red':    req.status === 'REFUSE'
+                }"></span>
+                {{ getStatusLabel(req.status) }}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       DETAILS MODAL
+  ══════════════════════════════ -->
+  <div class="modal-overlay" *ngIf="detailsModal" (click)="detailsModal = null">
+    <div class="req-detail-modal" (click)="$event.stopPropagation()">
+
+      <!-- Header -->
+      <div class="rdm-header">
+        <div class="rdm-icon-ring" [ngClass]="{
+          'rdm-ring-yellow': detailsModal.status === 'EN_ATTENTE',
+          'rdm-ring-green':  detailsModal.status === 'APPROUVE',
+          'rdm-ring-red':    detailsModal.status === 'REFUSE'
+        }">
+          <span>{{ getTypeIcon(detailsModal.type) }}</span>
+        </div>
+        <div class="rdm-header-text">
+          <span class="rdm-eyebrow">Demande de Dr. {{ detailsModal.medecinNom }}</span>
+          <h3 class="rdm-title">{{ formatType(detailsModal.type) }}</h3>
+        </div>
+        <button class="rdm-close" (click)="detailsModal = null">✕</button>
+      </div>
+
+      <!-- Status badge & Voir Profil at the top -->
+      <div class="rdm-status-row">
+        <span class="rdm-status-pill" [class]="getStatusClass(detailsModal.status)">
+          <span class="rdm-status-dot" [ngClass]="{
+            'dot-yellow': detailsModal.status === 'EN_ATTENTE',
+            'dot-green':  detailsModal.status === 'APPROUVE',
+            'dot-red':    detailsModal.status === 'REFUSE'
+          }"></span>
+          {{ getStatusLabel(detailsModal.status) }}
+        </span>
+
+        <button class="rdm-voir-profil-top" (click)="onViewDoctorProfile(detailsModal.medecinId)" title="Voir le profil complet du médecin">
+          👤 Voir profil médecin
+        </button>
+      </div>
+
+      <!-- Bento Grid Details container -->
+      <div class="rdm-bento-grid">
+
+        <!-- Submission details -->
+        <div class="rdm-premium-card card-date">
+          <div class="card-bg-icon">📅</div>
+          <div class="card-content">
+            <div class="card-label">Date de soumission</div>
+            <div class="card-value-group">
+              <span class="value-dot dot-blue"></span>
+              <span class="card-value">{{ formatDateLong(detailsModal.dateCreation) }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Durée Totale -->
+        <ng-container *ngIf="detailsModal.type === 'CONGE' && detailsModal.details">
+          <div class="rdm-premium-card card-duration">
+            <div class="card-bg-icon">⏳</div>
+            <div class="card-content">
+              <div class="card-label">Durée totale</div>
+              <div class="duration-gradient">{{ computeDuration(detailsModal.details.dateDebut, detailsModal.details.dateFin) }}</div>
+            </div>
+          </div>
+        </ng-container>
+
+        <!-- Congé Period (Timeline layout) -->
+        <ng-container *ngIf="detailsModal.type === 'CONGE' && detailsModal.details">
+          <div class="rdm-premium-card card-period">
+            <div class="period-layout">
+              <div class="period-point point-start">
+                <div class="point-label">Début du congé</div>
+                <div class="point-date">{{ formatDateLong(detailsModal.details.dateDebut) }}</div>
+              </div>
+              <div class="period-connector">
+                <div class="connector-line"></div>
+                <div class="connector-icon"></div>
+              </div>
+              <div class="period-point point-end">
+                <div class="point-label">Fin du congé</div>
+                <div class="point-date">{{ formatDateLong(detailsModal.details.dateFin) }}</div>
+              </div>
+            </div>
+          </div>
+        </ng-container>
+
+        <!-- Exception de Jour -->
+        <ng-container *ngIf="detailsModal.details && detailsModal.type === 'DEROGATION_HORAIRE'">
+          <div class="rdm-premium-card card-day-reveal">
+            <div class="card-bg-icon">🗓️</div>
+            <div class="card-content">
+              <div class="card-label">Jour a excepter</div>
+              <div class="day-reveal">
+                <span class="day-reveal-dot"></span>
+                <span class="day-reveal-text">{{ formatDayLabel(detailsModal.details) }}</span>
+              </div>
+              <div class="day-reveal-date">{{ formatExactDate(detailsModal.details) }}</div>
+            </div>
+          </div>
+
+          <div class="rdm-premium-card card-time-box">
+            <div class="card-bg-icon">🌅</div>
+            <div class="card-content">
+              <div class="card-label">Horaire d'ouverture</div>
+              <div class="time-box">{{ detailsModal.details.heureDebut || '—' }}</div>
+            </div>
+          </div>
+
+          <div class="rdm-premium-card card-time-box">
+            <div class="card-bg-icon">🌙</div>
+            <div class="card-content">
+              <div class="card-label">Horaire de fermeture</div>
+              <div class="time-box">{{ detailsModal.details.heureFin || '—' }}</div>
+            </div>
+          </div>
+        </ng-container>
+
+        <!-- Changement d'Horaire -->
+        <ng-container *ngIf="detailsModal.details && detailsModal.type === 'CHANGEMENT_HORAIRE'">
+          <div class="rdm-premium-card card-day-shift">
+            <div class="card-bg-icon">⏳</div>
+            <div class="card-content">
+              <div class="card-label">Jour concerne</div>
+              <div class="day-shift">
+                <span class="day-shift-icon">⏱️</span>
+                <div class="day-shift-text">
+                  <div class="day-shift-name">{{ formatDayLabel(detailsModal.details) }}</div>
+                  <div class="day-shift-date">{{ formatExactDate(detailsModal.details) }}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="rdm-premium-card card-time-box card-time-box-shift">
+            <div class="card-bg-icon">🌅</div>
+            <div class="card-content">
+              <div class="card-label">Nouvelle ouverture</div>
+              <div class="time-box">{{ detailsModal.details.heureDebut || '—' }}</div>
+            </div>
+          </div>
+
+          <div class="rdm-premium-card card-time-box card-time-box-shift">
+            <div class="card-bg-icon">🌙</div>
+            <div class="card-content">
+              <div class="card-label">Nouvelle fermeture</div>
+              <div class="time-box">{{ detailsModal.details.heureFin || '—' }}</div>
+            </div>
+          </div>
+        </ng-container>
+
+        <!-- Other Request Details -->
+        <div class="rdm-premium-card card-general" *ngIf="detailsModal.type !== 'CONGE' && detailsModal.type !== 'DEROGATION_HORAIRE' && detailsModal.type !== 'CHANGEMENT_HORAIRE'">
+          <div class="card-bg-icon">📋</div>
+          <div class="card-content">
+            <div class="card-label">Détails de la demande</div>
+            <div class="card-value">{{ formatDetails(detailsModal) }}</div>
+          </div>
+        </div>
+
+        <!-- Traitement details -->
+        <div class="rdm-premium-card card-processed" *ngIf="detailsModal.dateTraitement">
+          <div class="card-bg-icon">⏱️</div>
+          <div class="card-content">
+            <div class="card-label">Traitée le</div>
+            <div class="card-value-group">
+              <span class="value-dot dot-green"></span>
+              <span class="card-value">{{ formatDateLong(detailsModal.dateTraitement) }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Motif de la demande (Message Bubble) -->
+        <div class="rdm-premium-card card-motif" *ngIf="detailsModal.type === 'CONGE' && detailsModal.details && detailsModal.details.motif">
+          <div class="motif-header">
+            <div class="motif-avatar">💬</div>
+            <div class="motif-title">Motif de la demande</div>
+          </div>
+          <div class="motif-bubble">
+            {{ detailsModal.details.motif }}
+          </div>
+        </div>
+
+        <div class="rdm-premium-card card-motif" *ngIf="detailsModal.type !== 'CONGE' && detailsModal.details && detailsModal.details.motif">
+          <div class="motif-header">
+            <div class="motif-avatar">💬</div>
+            <div class="motif-title">Motif de la demande</div>
+          </div>
+          <div class="motif-bubble">
+            {{ detailsModal.details.motif }}
+          </div>
+        </div>
+
+        <!-- Response Admin -->
+        <div class="rdm-premium-card card-motif card-admin-comment" *ngIf="detailsModal.commentaireAdmin">
+          <div class="motif-header">
+            <div class="motif-avatar admin-avatar">🛡️</div>
+            <div class="motif-title">Commentaire de l'administration</div>
+          </div>
+          <div class="motif-bubble admin-bubble">
+            {{ detailsModal.commentaireAdmin }}
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Footer approval actions -->
+      <div class="rdm-approval-footer" *ngIf="detailsModal.status === 'EN_ATTENTE'">
+        <button class="rdm-btn-reject" (click)="openRejectModal(detailsModal); detailsModal = null">
+          ❌ Refuser
+        </button>
+        <button class="rdm-btn-approve" (click)="approveRequest(detailsModal); detailsModal = null">
+          ✅ Approuver la demande
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       REJECT MODAL
+  ══════════════════════════════ -->
+  <div class="modal-overlay" *ngIf="rejectModal" (click)="rejectModal = null">
+    <div class="modal-box" (click)="$event.stopPropagation()">
+      <div class="modal-head">
+        <h3>❌ Refuser la demande</h3>
+        <span class="close-btn" (click)="rejectModal = null">✕</span>
+      </div>
+      <p class="modal-desc">Vous refusez la demande de <strong>Dr. {{ rejectModal.medecinNom }}</strong> ({{ formatType(rejectModal.type) }}).</p>
+      <div class="form-group">
+        <label>Commentaire (facultatif)</label>
+        <textarea [(ngModel)]="rejectComment" class="form-textarea"
+          placeholder="Ex: La clinique ne peut pas assurer l'ouverture ce jour-là..."></textarea>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-cancel-modal" (click)="rejectModal = null">Annuler</button>
+        <button class="btn-confirm-reject" (click)="confirmReject()">❌ Confirmer le refus</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="dm-toast" *ngIf="toast" [class.dm-toast-success]="toast.type === 'success'" [class.dm-toast-error]="toast.type === 'error'">
+    {{ toast.message }}
+  </div>
+
+</div>

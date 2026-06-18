@@ -1,0 +1,179 @@
+.content-section {
+  background: rgba(255,255,255,0.07);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.2);
+}
+
+.section-header { margin-bottom: 25px; }
+.section-header h3 { color: white; font-size: 24px; font-weight: 600; }
+
+.filters { display: flex; gap: 15px; margin-bottom: 25px; }
+.filter-input {
+  flex: 1;
+  padding: 12px 20px;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 12px;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.3s;
+  background: rgba(255,255,255,0.06);
+  color: white;
+}
+.filter-input::placeholder { color: rgba(255,255,255,0.4); }
+.filter-input:focus { border-color: #3b82f6; box-shadow: 0 0 0 2px rgba(59,130,246,0.2); }
+
+.doctors-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 25px;
+}
+
+.doctor-card {
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 20px;
+  padding: 30px 25px;
+  text-align: center;
+  transition: all 0.3s;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(12px);
+}
+
+.doctor-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 5px;
+  background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+}
+
+.doctor-card:hover {
+  border-color: rgba(59,130,246,0.5);
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(59,130,246,0.2);
+  background: rgba(255,255,255,0.08);
+}
+
+.doctor-avatar {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(59,130,246,0.4);
+  position: relative;
+}
+
+.medical-cross {
+  position: relative;
+  width: 36px;
+  height: 36px;
+}
+
+.cross-v {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  width: 10px;
+  height: 36px;
+  background: white;
+  border-radius: 3px;
+}
+
+.cross-h {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 10px;
+  background: white;
+  border-radius: 3px;
+}
+
+.doctor-card h4 {
+  color: white;
+  margin-bottom: 8px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.doctor-specialty {
+  color: #93c5fd;
+  font-weight: 600;
+  margin-bottom: 20px;
+  font-size: 14px;
+  background: rgba(59,130,246,0.2);
+  padding: 5px 15px;
+  border-radius: 20px;
+  display: inline-block;
+  border: 1px solid rgba(59,130,246,0.3);
+}
+
+.experience-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 15px;
+  background: rgba(255,255,255,0.06);
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.experience-number {
+  font-size: 32px;
+  font-weight: 800;
+  color: #93c5fd;
+  line-height: 1;
+}
+
+.experience-text {
+  text-align: left;
+  font-size: 12px;
+  color: rgba(255,255,255,0.5);
+  line-height: 1.4;
+}
+
+.experience-text strong {
+  display: block;
+  color: rgba(255,255,255,0.8);
+  font-size: 14px;
+}
+
+.doctor-location {
+  font-size: 13px;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+  color: white;
+  border: 1px solid rgba(255,255,255,0.2);
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+  font-size: 14px;
+  transition: all 0.3s;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(59,130,246,0.4);
+}

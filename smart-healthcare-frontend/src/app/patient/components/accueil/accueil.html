@@ -1,0 +1,739 @@
+<div class="accueil-wrap">
+
+  <!-- ═══════════════════════════════════
+       HERO — Greeting + Stats + Search
+  ═══════════════════════════════════ -->
+  <div class="hero-banner">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+
+    <div class="hero-content">
+      <!-- Top row: greeting + blood group -->
+      <div class="hero-top">
+        <div class="hero-left">
+          <div class="hero-date">{{ todayLabel }}</div>
+          <h1 class="hero-greeting">{{ getGreeting() }}, <span class="hero-name">{{ getFirstName() }}</span> 👋</h1>
+          <p class="hero-sub">Que pouvons-nous faire pour vous aujourd'hui ?</p>
+        </div>
+        <div class="hero-badge" *ngIf="groupeSanguin">
+          🩸 Groupe {{ groupeSanguin }}
+        </div>
+      </div>
+
+      <!-- Search -->
+      <div class="search-block">
+        <div class="search-row">
+          <div class="sfield">
+            <span class="sfield-icon">👨‍⚕️</span>
+            <input class="sinput" type="text" placeholder="Nom du médecin..." [(ngModel)]="searchNom"
+              (input)="filterMedecins()" />
+          </div>
+          <div class="sfield-sep"></div>
+          <div class="sfield">
+            <span class="sfield-icon">📍</span>
+            <input class="sinput" type="text" placeholder="Localisation..." [(ngModel)]="searchLocation"
+              (input)="filterMedecins()" />
+          </div>
+          <button class="search-btn" (click)="filterMedecins()">Rechercher</button>
+        </div>
+
+        <!-- Quick tags row — 5 main + Autres toggle -->
+        <div class="tags-row">
+          <span class="qtag" (click)="onTagSearch('Médecine Générale')">
+            <span class="qtag-icon">🩺</span> Médecine Générale
+          </span>
+          <span class="qtag" (click)="onTagSearch('Cardiologie')">
+            <span class="qtag-icon" [innerHTML]="getTagIcon('cardio')"></span> Cardiologie
+          </span>
+          <span class="qtag" (click)="onTagSearch('Dentiste')">
+            <span class="qtag-icon" [innerHTML]="getTagIcon('dent')"></span> Dentiste
+          </span>
+          <span class="qtag" (click)="onTagSearch('Dermatologie')">
+            <span class="qtag-icon" [innerHTML]="getTagIcon('derm')"></span> Dermatologie
+          </span>
+          <span class="qtag" (click)="onTagSearch('Pédiatrie')">
+            <span class="qtag-icon" [innerHTML]="getTagIcon('péd')"></span> Pédiatrie
+          </span>
+          <span class="qtag qtag-more" (click)="toggleAllSpecialites()">
+            <span *ngIf="!showAllSpecialites">＋ 11 autres</span>
+            <span *ngIf="showAllSpecialites">✕ Fermer</span>
+          </span>
+        </div>
+
+        <!-- Expanded specialties panel — all 16 as icon cards -->
+        <div class="specs-panel" *ngIf="showAllSpecialites">
+          <div class="spec-card" (click)="onTagSearch('Médecine Générale')">
+            <div class="spec-card-icon spec-generaliste">
+              <span [innerHTML]="getTagIcon('général')"></span>
+            </div>
+            <span class="spec-card-label">Médecine Générale</span>
+          </div>
+          <div class="spec-card" (click)="onTagSearch('Cardiologie')">
+            <div class="spec-card-icon spec-cardio">
+              <span [innerHTML]="getTagIcon('cardio')"></span>
+            </div>
+            <span class="spec-card-label">Cardiologie</span>
+          </div>
+          <div class="spec-card" (click)="onTagSearch('Dentiste')">
+            <div class="spec-card-icon spec-dentiste">
+              <span [innerHTML]="getTagIcon('dent')"></span>
+            </div>
+            <span class="spec-card-label">Dentiste</span>
+          </div>
+          <div class="spec-card" (click)="onTagSearch('Dermatologie')">
+            <div class="spec-card-icon spec-dermato">
+              <span [innerHTML]="getTagIcon('derm')"></span>
+            </div>
+            <span class="spec-card-label">Dermatologie</span>
+          </div>
+          <div class="spec-card" (click)="onTagSearch('Pédiatrie')">
+            <div class="spec-card-icon spec-pediatre">
+              <span [innerHTML]="getTagIcon('péd')"></span>
+            </div>
+            <span class="spec-card-label">Pédiatrie</span>
+          </div>
+          <div class="spec-card" (click)="onTagSearch('Neurologie')">
+            <div class="spec-card-icon spec-neuro">
+              <span [innerHTML]="getTagIcon('neuro')"></span>
+            </div>
+            <span class="spec-card-label">Neurologie</span>
+          </div>
+          <div class="spec-card" (click)="onTagSearch('Psychiatrie')">
+            <div class="spec-card-icon spec-psy">
+              <span [innerHTML]="getTagIcon('psychi')"></span>
+            </div>
+            <span class="spec-card-label">Psychiatrie</span>
+          </div>
+          <div class="spec-card" (click)="onTagSearch('Gynécologie')">
+            <div class="spec-card-icon spec-gyneco">
+              <span [innerHTML]="getTagIcon('gynéc')"></span>
+            </div>
+            <span class="spec-card-label">Gynécologie</span>
+          </div>
+          <div class="spec-card" (click)="onTagSearch('Orthopédie')">
+            <div class="spec-card-icon spec-ortho">
+              <span [innerHTML]="getTagIcon('orthop')"></span>
+            </div>
+            <span class="spec-card-label">Orthopédie</span>
+          </div>
+          <div class="spec-card" (click)="onTagSearch('Ophtalmologie')">
+            <div class="spec-card-icon spec-ophtalmo">
+              <span [innerHTML]="getTagIcon('ophtalm')"></span>
+            </div>
+            <span class="spec-card-label">Ophtalmologie</span>
+          </div>
+          <!-- ── 6 NEW SPECIALTIES ── -->
+          <div class="spec-card" (click)="onTagSearch('Gastro-entérologie')">
+            <div class="spec-card-icon spec-gastro">
+              <span [innerHTML]="getTagIcon('gastro')"></span>
+            </div>
+            <span class="spec-card-label">Gastro-entérologie</span>
+          </div>
+          <div class="spec-card" (click)="onTagSearch('Pneumologie')">
+            <div class="spec-card-icon spec-pneumo">
+              <span [innerHTML]="getTagIcon('pneumo')"></span>
+            </div>
+            <span class="spec-card-label">Pneumologie</span>
+          </div>
+          <div class="spec-card" (click)="onTagSearch('Endocrinologie')">
+            <div class="spec-card-icon spec-endocrino">
+              <span [innerHTML]="getTagIcon('endocrin')"></span>
+            </div>
+            <span class="spec-card-label">Endocrinologie</span>
+          </div>
+          <div class="spec-card" (click)="onTagSearch('Rhumatologie')">
+            <div class="spec-card-icon spec-rhumato">
+              <span [innerHTML]="getTagIcon('rhumato')"></span>
+            </div>
+            <span class="spec-card-label">Rhumatologie</span>
+          </div>
+          <div class="spec-card" (click)="onTagSearch('ORL')">
+            <div class="spec-card-icon spec-orl">
+              <span [innerHTML]="getTagIcon('orl')"></span>
+            </div>
+            <span class="spec-card-label">ORL</span>
+          </div>
+          <div class="spec-card" (click)="onTagSearch('Urologie')">
+            <div class="spec-card-icon spec-uro">
+              <span [innerHTML]="getTagIcon('urol')"></span>
+            </div>
+            <span class="spec-card-label">Urologie</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════
+       DOCTORS SECTION
+  ═══════════════════════════════════ -->
+  <div class="doctors-section">
+    <div class="card-wrap">
+      <div class="card-head">
+        <div class="card-head-left">
+          <div class="card-head-icon">👨‍⚕️</div>
+          <div>
+            <div class="card-title">
+              {{ hasSearched ? 'Résultats de recherche' : 'Médecins disponibles' }}
+            </div>
+            <div class="card-subtitle">{{ filteredMedecins.length }} médecin(s) trouvé(s)</div>
+          </div>
+        </div>
+        <button class="btn-clear-search" *ngIf="hasSearched" (click)="clearSearch()">
+          ✕ Effacer la recherche
+        </button>
+      </div>
+
+      <!-- Doctors grid -->
+      <div class="doctors-grid" *ngIf="filteredMedecins.length > 0">
+        <div class="doctor-card-wrapper" *ngFor="let medecin of visibleDoctors">
+
+          <!-- Rank Badge - Sovereign Seal (Shiny & Animated) -->
+          <div class="dc-rank-badge-sovereign" *ngIf="medecin.rank" [ngClass]="'rank-' + medecin.rank">
+            <svg viewBox="0 0 160 160" class="sovereign-svg">
+              <defs>
+                <!-- SHINY TEXT GRADIENTS (Enhanced Chrome Look) -->
+                <linearGradient id="text-gold" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" style="stop-color:#fffde7" />
+                  <stop offset="30%" style="stop-color:#ffffff" />
+                  <stop offset="50%" style="stop-color:#ffd700" />
+                  <stop offset="70%" style="stop-color:#f9a825" />
+                  <stop offset="100%" style="stop-color:#451a03" />
+                </linearGradient>
+                <linearGradient id="text-silver" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" style="stop-color:#ffffff" />
+                  <stop offset="30%" style="stop-color:#f8fafc" />
+                  <stop offset="50%" style="stop-color:#cbd5e1" />
+                  <stop offset="70%" style="stop-color:#94a3b8" />
+                  <stop offset="100%" style="stop-color:#1e293b" />
+                </linearGradient>
+                <linearGradient id="text-bronze" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" style="stop-color:#fff7ed" />
+                  <stop offset="30%" style="stop-color:#fed7aa" />
+                  <stop offset="50%" style="stop-color:#f97316" />
+                  <stop offset="70%" style="stop-color:#9a3412" />
+                  <stop offset="100%" style="stop-color:#431407" />
+                </linearGradient>
+
+                <!-- METALLIC FACE GRADIENTS -->
+                <radialGradient id="grad-gold" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" style="stop-color:#fff9c4" />
+                  <stop offset="50%" style="stop-color:#ffd700" />
+                  <stop offset="100%" style="stop-color:#e65100" />
+                </radialGradient>
+                <radialGradient id="grad-silver" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" style="stop-color:#f8fafc" />
+                  <stop offset="50%" style="stop-color:#cbd5e1" />
+                  <stop offset="100%" style="stop-color:#64748b" />
+                </radialGradient>
+                <radialGradient id="grad-bronze" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" style="stop-color:#fed7aa" />
+                  <stop offset="50%" style="stop-color:#f97316" />
+                  <stop offset="100%" style="stop-color:#9a3412" />
+                </radialGradient>
+              </defs>
+
+              <!-- Flowing Ribbons -->
+              <path class="sov-ribbon" d="M30 110 Q 10 140 80 155 Q 150 140 130 110" fill="none" stroke="currentColor"
+                stroke-width="14" stroke-linecap="round" />
+
+              <!-- Main Seal Ring -->
+              <circle cx="80" cy="80" r="64" class="sov-ring-outer" />
+              <circle cx="80" cy="80" r="54" class="sov-ring-inner" />
+
+              <!-- Metallic Face -->
+              <circle cx="80" cy="80" r="50" class="sov-face" />
+
+              <!-- Elegant Sparkles (Simpler Animation) -->
+              <g class="sov-sparkles">
+                <circle cx="50" cy="50" r="1.5" fill="white" class="sparkle-1" />
+                <circle cx="110" cy="60" r="1.5" fill="white" class="sparkle-2" />
+                <circle cx="70" cy="110" r="1" fill="white" class="sparkle-3" />
+              </g>
+
+              <!-- Rank Number (Shiny Metallic) -->
+              <text x="80" y="105" text-anchor="middle" class="sov-rank-text">
+                <tspan class="sov-hash">#</tspan>{{ medecin.rank }}
+              </text>
+
+              <!-- Glass Shine -->
+              <path d="M40 50 A 48 48 0 0 1 120 50" fill="none" stroke="white" stroke-width="4" stroke-linecap="round"
+                opacity="0.5" />
+            </svg>
+          </div>
+
+          <div #doctorCard class="doctor-card" (click)="onCardClick(medecin, doctorCard)" style="cursor: pointer;">
+            <div class="dc-top-bar"></div>
+
+            <!-- Specialty Avatar -->
+            <div class="spec-avatar" [ngClass]="getSpecClass(medecin.specialite)">
+              <span class="spec-icon" [innerHTML]="getSpecIcon(medecin.specialite)"></span>
+              <div class="spec-avatar-glow"></div>
+            </div>
+
+            <div class="dc-name">Dr. {{ medecin.nom }}</div>
+            <div class="dc-spec" [ngClass]="'spec-pill-' + getSpecClass(medecin.specialite)">
+              {{ medecin.specialite || 'Médecine Générale' }}
+            </div>
+
+            <!-- Legendary Experience Badge -->
+            <div class="exp-badge" [ngClass]="getExpTier(medecin.anneesExperience).cssClass">
+              <div class="exp-shine"></div>
+              <div class="exp-inner">
+                <span class="exp-num" [attr.data-glow]="medecin.anneesExperience || 0">{{ medecin.anneesExperience || 0
+                  }}</span>
+                <span class="exp-ans">ANS</span>
+              </div>
+              <div class="exp-tier-label">D'EXPÉRIENCE</div>
+            </div>
+
+            <div class="dc-location">📍 {{ medecin.adresseCabinet || 'Non précisé' }}</div>
+            <!-- Rating display on card -->
+            <div class="dc-rating-wrapper">
+              <div class="dc-rating" *ngIf="medecin.ratingMoyen && medecin.ratingMoyen > 0">
+                <div class="dc-rating-stars">
+                  <span class="dc-star" *ngFor="let s of [1,2,3,4,5]" [class.dc-star-filled]="s <= medecin.ratingMoyen"
+                    [class.dc-star-half]="s > medecin.ratingMoyen && s <= medecin.ratingMoyen + 0.5">
+                    ★
+                  </span>
+                </div>
+                <span class="dc-rating-val">{{ medecin.ratingMoyen | number:'1.1-1' }}</span>
+                <span class="dc-rating-count">({{ medecin.nombreAvis }})</span>
+              </div>
+              <div class="dc-no-rating" *ngIf="!medecin.ratingMoyen || medecin.ratingMoyen === 0">
+                <span class="dc-no-rating-text">Pas d'avis pour le moment</span>
+              </div>
+            </div>
+            <button class="dc-btn-rdv">📅 Prendre RDV</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Voir plus -->
+      <div class="voir-plus-wrap" *ngIf="hasMoreDoctors">
+        <div class="voir-plus-info">
+          Affichage de {{ visibleDoctors.length }} sur {{ filteredMedecins.length }} médecins
+        </div>
+        <button class="btn-voir-plus" (click)="loadMoreDoctors()">
+          Voir plus de médecins ↓
+        </button>
+      </div>
+
+      <div class="empty-state" *ngIf="filteredMedecins.length === 0">
+        <div class="empty-icon">🔍</div>
+        <div class="empty-title">Aucun médecin trouvé</div>
+        <div class="empty-sub">Essayez une autre spécialité ou localisation</div>
+        <button class="btn-voir-plus" (click)="clearSearch()">Voir tous les médecins</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════
+       MÉDECINS HABITUELS
+  ═══════════════════════════════════ -->
+    <div class="card-wrap" *ngIf="medecinsSuggeres.length > 0">
+      <div class="card-head">
+        <div class="card-head-left">
+          <div class="card-head-icon">⭐</div>
+          <div>
+            <div class="card-title">Vos médecins habituels</div>
+            <div class="card-subtitle">Reprenez rapidement un rendez-vous</div>
+          </div>
+        </div>
+      </div>
+      <div class="habituels-list">
+        <div #habituelRow class="habituel-row" *ngFor="let m of medecinsSuggeres">
+          <div class="hab-avatar" [style.background]="getAvatarGradient(m.medecinNom)">
+            {{ getInitial(m.medecinNom) }}
+          </div>
+          <div class="hab-info">
+            <div class="hab-name">Dr. {{ m.medecinNom }}</div>
+            <div class="hab-spec">{{ m.specialite }}</div>
+            <div class="hab-meta">{{ m.count }} consultation(s) · Dernière visite : {{ formatDateShort(m.lastDate) }}
+            </div>
+          </div>
+          <button class="btn-hab-rdv" (click)="onCardClick(m, habituelRow)">+ Prendre RDV</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════
+       OUTILS SANTÉ
+  ═══════════════════════════════════ -->
+    <div class="card-wrap">
+      <div class="card-head">
+        <div class="card-head-left">
+          <div class="card-head-icon">🧰</div>
+          <div>
+            <div class="card-title">Outils Santé</div>
+            <div class="card-subtitle">Calculateurs interactifs</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tools-grid">
+
+        <!-- IMC -->
+        <div class="tool-card">
+          <div class="tool-header bmi-header">
+            <div class="tool-ic">📊</div>
+            <div>
+              <div class="tool-title">Calculateur IMC</div>
+              <div class="tool-sub">Indice de Masse Corporelle</div>
+            </div>
+          </div>
+          <div class="tool-body" *ngIf="!bmiResult">
+            <div class="input-row">
+              <div class="input-group">
+                <label class="input-lbl">Poids</label>
+                <div class="input-unit">
+                  <input class="tool-input" type="number" placeholder="70" [(ngModel)]="bmiPoids" min="1" max="300" />
+                  <span class="unit">kg</span>
+                </div>
+              </div>
+              <div class="input-group">
+                <label class="input-lbl">Taille</label>
+                <div class="input-unit">
+                  <input class="tool-input" type="number" placeholder="175" [(ngModel)]="bmiTaille" min="1" max="250" />
+                  <span class="unit">cm</span>
+                </div>
+              </div>
+            </div>
+            <button class="btn-calc bmi-btn" (click)="calculateBMI()" [disabled]="!bmiPoids || !bmiTaille">
+              Calculer mon IMC
+            </button>
+            <div class="scale-row">
+              <span class="sdot sdot-blue"></span><span>Insuffisance</span>
+              <span class="sdot sdot-green"></span><span>Normal</span>
+              <span class="sdot sdot-yellow"></span><span>Surpoids</span>
+              <span class="sdot sdot-red"></span><span>Obésité</span>
+            </div>
+          </div>
+          <div class="tool-result" *ngIf="bmiResult">
+            <div class="result-big" [style.color]="bmiColor">{{ bmiResult }}</div>
+            <div class="result-cat" [style.color]="bmiColor">{{ bmiCategory }}</div>
+            <div class="bmi-track">
+              <div class="bmi-fill" [style.width]="getBMIBarWidth() + '%'" [style.background]="bmiColor"></div>
+              <div class="bmi-marker" [style.left]="getBMIBarWidth() + '%'"></div>
+            </div>
+            <div class="result-advice">{{ bmiAdvice }}</div>
+            <button class="btn-reset" (click)="resetBMI()">↺ Recalculer</button>
+          </div>
+        </div>
+
+        <!-- Tension -->
+        <div class="tool-card">
+          <div class="tool-header tension-header">
+            <div class="tool-ic">🩺</div>
+            <div>
+              <div class="tool-title">Tension Artérielle</div>
+              <div class="tool-sub">Vérifiez votre pression sanguine</div>
+            </div>
+          </div>
+          <div class="tool-body" *ngIf="!tensionResult">
+            <div class="input-row">
+              <div class="input-group">
+                <label class="input-lbl">Systolique</label>
+                <div class="input-unit">
+                  <input class="tool-input" type="number" placeholder="120" [(ngModel)]="tensionSystolique" min="50"
+                    max="250" />
+                  <span class="unit">mmHg</span>
+                </div>
+              </div>
+              <div class="input-group">
+                <label class="input-lbl">Diastolique</label>
+                <div class="input-unit">
+                  <input class="tool-input" type="number" placeholder="80" [(ngModel)]="tensionDiastolique" min="30"
+                    max="150" />
+                  <span class="unit">mmHg</span>
+                </div>
+              </div>
+            </div>
+            <div class="tension-hint">Format standard : <strong>120 / 80</strong> mmHg</div>
+            <button class="btn-calc tension-btn" (click)="calculateTension()"
+              [disabled]="!tensionSystolique || !tensionDiastolique">
+              Analyser ma tension
+            </button>
+            <div class="scale-row">
+              <span class="sdot sdot-blue"></span><span>Hypo</span>
+              <span class="sdot sdot-green"></span><span>Normale</span>
+              <span class="sdot sdot-yellow"></span><span>Élevée</span>
+              <span class="sdot sdot-red"></span><span>Hypertension</span>
+            </div>
+          </div>
+          <div class="tool-result" *ngIf="tensionResult">
+            <div class="tension-vals">
+              <span class="tv-n">{{ tensionSystolique }}</span>
+              <span class="tv-sep">/</span>
+              <span class="tv-n">{{ tensionDiastolique }}</span>
+              <span class="tv-u">mmHg</span>
+            </div>
+            <div class="tension-badge" [style.background]="tensionColor + '18'" [style.color]="tensionColor"
+              [style.border]="'1.5px solid ' + tensionColor + '44'">
+              {{ tensionIcon }} {{ tensionResult }}
+            </div>
+            <div class="result-advice">{{ tensionAdvice }}</div>
+            <button class="btn-reset" (click)="resetTension()">↺ Recalculer</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════
+       CONSEIL + MÉTÉO
+  ═══════════════════════════════════ -->
+    <div class="bottom-row">
+
+      <div class="conseil-card">
+        <div class="conseil-ic">💡</div>
+        <div class="conseil-body">
+          <div class="conseil-label">Conseil Santé du Jour</div>
+          <div class="conseil-text">{{ citationDuJour }}</div>
+          <div class="conseil-source">— {{ citationAuteur }}</div>
+        </div>
+      </div>
+
+      <div class="meteo-card">
+        <div class="meteo-head">
+          <span class="meteo-title">🌤️ Météo &amp; Santé</span>
+          <span class="meteo-city">{{ meteoCity }}</span>
+        </div>
+        <div class="meteo-temp-row" *ngIf="!weatherLoading && !weatherError">
+          <span class="meteo-temp">{{ meteoTemp != null ? (meteoTemp | number:'1.0-0') + '°C' : '—' }}</span>
+          <span class="meteo-cond">{{ meteoConditionLabel }}</span>
+        </div>
+        <div class="meteo-loading" *ngIf="weatherLoading">
+          <span class="meteo-loading-text">Chargement météo…</span>
+        </div>
+        <div class="meteo-error" *ngIf="!weatherLoading && weatherError">
+          <span>Météo indisponible</span>
+        </div>
+        <div class="meteo-tips">
+          <div class="meteo-tip" *ngFor="let tip of meteoConseils">{{ tip }}</div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ═══════════════════════════════════
+     ZEN SMART PILLS CONTAINER (Timer & Rating)
+═══════════════════════════════════ -->
+  <div class="zen-pills-container">
+
+    <!-- ═══════════════════════════════════════
+       POST-RDV RATING PILL — Now at the bottom of the HTML for column-reverse logic
+  ═══════════════════════════════════════ -->
+    <div class="zen-rating-pill" *ngIf="showRatingPill && pendingRatingRdv && !showRatingModal"
+      (click)="openRatingModal($event)">
+
+      <div class="zen-glow-bg"
+        [style.background]="'radial-gradient(circle, ' + getSpecColorForPill(pendingRatingRdv.specialite) + '22, transparent 70%)'">
+      </div>
+
+      <!-- Star icon ring instead of calendar -->
+      <div class="zen-icon-ring zrp-icon-ring">
+        <div class="zen-icon-inner">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" stroke="none">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Content -->
+      <div class="zen-content">
+        <div class="zen-header">
+          <span class="zen-doc">Dr. {{ pendingRatingRdv.medecinNom }}</span>
+          <span class="zen-time zrp-time">{{ pendingRatingRdv.date | date:'dd/MM' }} • {{ pendingRatingRdv.heure
+            }}</span>
+        </div>
+        <div class="zrp-message">
+          Votre consultation est terminée — Donnez votre avis ?
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="zen-actions" (click)="$event.stopPropagation()">
+        <button class="zrp-yes-btn" (click)="openRatingModal($event)">
+          ⭐ Noter
+        </button>
+        <button class="zen-btn zen-btn-close" (click)="dismissRatingPill($event)" title="Ignorer">
+          <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+        <button class="zen-btn zen-btn-mute" (click)="neverShowRatingPillAgain($event)" title="Ne plus afficher">
+          <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <path
+              d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24">
+            </path>
+            <line x1="1" y1="1" x2="23" y2="23"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════
+       ZEN SMART RDV PILL (Timer) — Now at the top of the HTML (will appear above Rating)
+  ═══════════════════════════════════ -->
+    <div class="zen-rdv-pill" *ngIf="showTimerPopup" (click)="onPopupClick()">
+      <div class="zen-glow-bg"></div>
+
+      <div class="zen-icon-ring">
+        <div class="zen-icon-inner">
+          <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+            <circle cx="12" cy="15" r="1.5" fill="currentColor" stroke="none"></circle>
+          </svg>
+        </div>
+      </div>
+
+      <div class="zen-content">
+        <div class="zen-header">
+          <span class="zen-doc">Dr. {{ nextRdvPopup?.medecinNom }}</span>
+          <span class="zen-time">{{ nextRdvPopup?.date | date:'dd/MM' }} • {{ nextRdvPopup?.heure }}</span>
+        </div>
+
+        <div class="zen-countdown">
+          <div class="z-block" *ngIf="countdownDaysDisplay !== '00'">
+            <span class="z-val">{{ countdownDaysDisplay }}</span><span class="z-lbl">J</span>
+          </div>
+          <div class="z-block" *ngIf="countdownDaysDisplay !== '00' || countdownHoursDisplay !== '00'">
+            <span class="z-val">{{ countdownHoursDisplay }}</span><span class="z-lbl">H</span>
+          </div>
+          <div class="z-sep" *ngIf="countdownDaysDisplay !== '00' || countdownHoursDisplay !== '00'">:</div>
+          <div class="z-block">
+            <span class="z-val">{{ countdownMinutesDisplay }}</span><span class="z-lbl">M</span>
+          </div>
+          <div class="z-sep">:</div>
+          <div class="z-active">
+            <span class="z-val">{{ countdownSecondsDisplay }}</span><span class="z-lbl">S</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="zen-actions" (click)="$event.stopPropagation()">
+        <button class="zen-btn zen-btn-close" (click)="closePopup($event)" title="Réduire">
+          <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+        <button class="zen-btn zen-btn-mute" (click)="neverShowPopupAgain($event)" title="Ne plus afficher">
+          <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <path
+              d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24">
+            </path>
+            <line x1="1" y1="1" x2="23" y2="23"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+  </div> <!-- End zen-pills-container -->
+
+  <!-- ═══════════════════════════════════════
+     RATING MODAL — Opens when patient clicks "Noter"
+═══════════════════════════════════════ -->
+  <div class="rating-overlay" *ngIf="showRatingModal" (click)="closeRatingModal()">
+    <div class="rating-panel" (click)="$event.stopPropagation()">
+
+      <!-- Success state -->
+      <div class="rating-success" *ngIf="ratingSubmitted">
+        <div class="rs-glow"></div>
+        <div class="rating-success-icon-wrap">
+          <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="3"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+        <div class="rating-success-title">Merci pour votre confiance !</div>
+        <div class="rating-success-sub">Votre avis aide d'autres patients à choisir leur médecin en toute sérénité.
+        </div>
+        <button class="rating-close-btn" (click)="closeRatingModal()">Fermer</button>
+      </div>
+
+      <!-- Rating form -->
+      <div class="rating-form" *ngIf="!ratingSubmitted">
+
+        <!-- Header -->
+        <div class="rating-header">
+          <div class="rating-header-icon" [style.background]="getHeroGradientForPill(pendingRatingRdv?.specialite)">
+            <div class="rhi-svg-wrap" [innerHTML]="getSpecIcon(pendingRatingRdv?.specialite)"></div>
+          </div>
+          <div class="rating-header-info">
+            <div class="rating-doctor-name">Dr. {{ pendingRatingRdv?.medecinNom }}</div>
+            <div class="rating-doctor-spec">{{ pendingRatingRdv?.specialite }}</div>
+            <div class="rating-rdv-date">Consultation du {{ pendingRatingRdv?.date | date:'dd MMM yyyy' }}</div>
+          </div>
+          <button class="dm-close" (click)="closeRatingModal()">
+            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" fill="none">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="rating-divider"></div>
+
+        <!-- Stars -->
+        <div class="rating-stars-section">
+          <div class="rating-stars-label">Comment évaluez-vous cette consultation ?</div>
+          <div class="rating-stars-row">
+            <span *ngFor="let s of [1,2,3,4,5]" [class]="getStarClass(s)" (click)="setRatingStar(s)"
+              (mouseenter)="setRatingHover(s)" (mouseleave)="clearRatingHover()">
+              ★
+            </span>
+          </div>
+          <div class="rating-stars-label-active" *ngIf="ratingStars > 0">
+            {{ getRatingLabel(ratingStars) }}
+          </div>
+        </div>
+
+        <!-- Comment -->
+        <div class="rating-comment-section">
+          <label class="rating-comment-label">Commentaire (optionnel)</label>
+          <textarea class="rating-textarea" [(ngModel)]="ratingComment"
+            placeholder="Partagez votre expérience avec ce médecin..." rows="3">
+        </textarea>
+        </div>
+
+        <!-- Anonymous Option -->
+        <div class="rating-anon-section">
+          <label class="rating-anon-label">
+            <div class="r-check-wrap">
+              <input type="checkbox" [(ngModel)]="ratingAnonymous">
+              <div class="r-check-custom"></div>
+            </div>
+            <div class="r-anon-texts">
+              <span class="r-anon-title">Publier mon avis de façon anonyme</span>
+              <p class="rating-anon-hint">Votre nom ne sera pas affiché publiquement.</p>
+            </div>
+          </label>
+        </div>
+
+        <!-- Submit -->
+        <div class="rating-footer">
+          <button class="rating-cancel-btn" (click)="closeRatingModal()">Annuler</button>
+          <button class="rating-submit-btn" [disabled]="ratingStars === 0 || ratingSubmitting" (click)="submitRating()">
+            <span *ngIf="!ratingSubmitting">⭐ Envoyer mon avis</span>
+            <span *ngIf="ratingSubmitting">Envoi en cours...</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>

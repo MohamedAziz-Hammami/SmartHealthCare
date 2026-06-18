@@ -1,0 +1,469 @@
+<div class="md-wrapper">
+
+  <!-- ══ HEADER ══ -->
+  <div class="md-header">
+    <div class="md-header-left">
+      <div class="md-eyebrow">SmartHealthcare</div>
+      <h2>📋 Mes Demandes Administratives</h2>
+      <p class="md-subtitle">Suivez et soumettez vos demandes auprès de l'administration de la clinique</p>
+    </div>
+    
+    <div class="header-stats">
+      <div class="hstat hstat-pending">
+        <span class="hstat-num pending-num">{{ pendingCount }}</span>
+        <span class="hstat-label">En attente</span>
+      </div>
+      <div class="hstat hstat-confirmed">
+        <span class="hstat-num confirmed-num">{{ approvedCount }}</span>
+        <span class="hstat-label">Approuvées</span>
+      </div>
+      <div class="hstat hstat-annule">
+        <span class="hstat-num annule-num">{{ refusedCount }}</span>
+        <span class="hstat-label">Refusées</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ FILTER BAR & ACTIONS ══ -->
+  <div class="md-actions-bar">
+    <div class="tabs-row">
+      <button class="tab-btn" [class.active-pending]="filterStatus === 'EN_ATTENTE'" (click)="filterStatus = 'EN_ATTENTE'; applyFilter()">
+        <span>⏳ En attente</span>
+        <span class="tab-badge" *ngIf="pendingCount > 0">{{ pendingCount }}</span>
+      </button>
+      <button class="tab-btn" [class.active-confirmed]="filterStatus === 'APPROUVE'" (click)="filterStatus = 'APPROUVE'; applyFilter()">
+        <span>✅ Approuvées</span>
+        <span class="tab-badge confirmed-tab-badge" *ngIf="approvedCount > 0">{{ approvedCount }}</span>
+      </button>
+      <button class="tab-btn" [class.active-annules]="filterStatus === 'REFUSE'" (click)="filterStatus = 'REFUSE'; applyFilter()">
+        <span>❌ Refusées</span>
+        <span class="tab-badge annule-tab-badge" *ngIf="refusedCount > 0">{{ refusedCount }}</span>
+      </button>
+    </div>
+    <button class="btn-new-request" (click)="openForm()">+ Nouvelle Demande</button>
+  </div>
+
+  <!-- ══ EMPTY STATE ══ -->
+  <div *ngIf="filteredRequests.length === 0" class="md-empty">
+    <div class="empty-icon">📭</div>
+    <h3>Aucune demande trouvée</h3>
+    <p>Cliquez sur <strong>+ Nouvelle Demande</strong> pour envoyer une requête à l'administration.</p>
+  </div>
+
+  <!-- ══ REQUEST LIST ══ -->
+  <div class="md-list" *ngIf="filteredRequests.length > 0">
+    <div class="pending-card" *ngFor="let req of filteredRequests; let i = index" (click)="openDetailsModal(req)" [style.animation-delay]="(i * 0.05) + 's'">
+      <!-- Orbits background -->
+      <div class="pending-orbit pending-orbit-a" *ngIf="req.status === 'EN_ATTENTE'"></div>
+      <div class="pending-orbit pending-orbit-b" *ngIf="req.status === 'EN_ATTENTE'"></div>
+
+      <!-- Spinner for pending requests -->
+      <div class="rpc-spinner z-10" *ngIf="req.status === 'EN_ATTENTE'">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <!-- Date block -->
+      <div class="rdv-date-block z-10" [style.background]="getRequestDateBlockBg(req)" [style.border-color]="getRequestDateBlockBorder(req)">
+        <div class="rdv-day" [style.color]="getRequestDayColor(req)">{{ getDateParts(req.dateCreation).day }}</div>
+        <div class="rdv-month" [style.color]="getRequestMonthColor(req)">{{ getDateParts(req.dateCreation).month }}</div>
+      </div>
+
+      <!-- Info section -->
+      <div class="rdv-info z-10">
+        <div class="rdv-status-chip" [ngClass]="getStatusChipClass(req.status)">
+          {{ getStatusChipLabel(req.status) }}
+        </div>
+        <h4>{{ formatType(req.type) }}</h4>
+        <div class="rdv-meta">
+          <span>🕐 {{ formatShortDetail(req) }}</span>
+        </div>
+        <p class="rpc-msg">{{ getRequestMessage(req) }}</p>
+      </div>
+
+      <!-- Right section -->
+      <div class="rdv-right z-10">
+        <div class="eta-capsule" [ngClass]="getEtaCapsuleClass(req.status)">
+          {{ getStatusLabel(req.status) }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ NEW REQUEST MODAL ══ -->
+  <div class="md-modal-overlay" *ngIf="showForm" (click)="showForm = false">
+    <div class="md-modal" (click)="$event.stopPropagation()">
+      <div class="md-modal-head">
+        <h3>📋 Nouvelle Demande Administrative</h3>
+        <span class="md-modal-close" (click)="showForm = false">✕</span>
+      </div>
+
+      <!-- Type selector -->
+      <div class="form-group">
+        <label>Type de demande</label>
+        <div class="type-selector">
+          <button class="type-btn" [class.active]="requestType === 'CONGE'" (click)="requestType = 'CONGE'; onTypeChange()">
+            🌴 Congé / Absence
+          </button>
+          <button class="type-btn" [class.active]="requestType === 'DEROGATION_HORAIRE'" (click)="requestType = 'DEROGATION_HORAIRE'; onTypeChange()">
+            🔓 Exception de Jour
+          </button>
+          <button class="type-btn" [class.active]="requestType === 'CHANGEMENT_HORAIRE'" (click)="requestType = 'CHANGEMENT_HORAIRE'; onTypeChange()">
+            ⏳ Changer Horaires
+          </button>
+          <button class="type-btn" [class.active]="requestType === 'DUREE_CRENEAU'" (click)="requestType = 'DUREE_CRENEAU'; onTypeChange()">
+            ⏱️ Durée de Créneau
+          </button>
+        </div>
+      </div>
+
+      <!-- CONGE fields -->
+      <div *ngIf="requestType === 'CONGE'">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Date de début</label>
+            <input type="date" [(ngModel)]="formData.dateDebut" class="form-input">
+          </div>
+          <div class="form-group">
+            <label>Date de fin</label>
+            <input type="date" [(ngModel)]="formData.dateFin" class="form-input">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Motif (facultatif)</label>
+          <textarea [(ngModel)]="formData.motif" class="form-textarea" placeholder="Ex: Vacances, Formation médicale..."></textarea>
+        </div>
+        <div class="form-hint">
+          ⚠️ Si approuvé, tous vos rendez-vous dans cette période seront automatiquement annulés et les patients seront notifiés.
+        </div>
+      </div>
+
+      <!-- DEROGATION_HORAIRE fields -->
+      <div *ngIf="requestType === 'DEROGATION_HORAIRE'">
+        <div class="form-group">
+          <label>Jour à débloquer / modifier</label>
+          <div class="custom-select-wrapper">
+            <div class="custom-select-trigger" [class.open]="dropdownOpen" (click)="toggleDropdown($event)">
+              <span>{{ getSelectedDayLabel() || 'Sélectionnez un jour' }}</span>
+              <span class="arrow">▼</span>
+            </div>
+            <div class="custom-options-container" *ngIf="dropdownOpen">
+              <div class="custom-option"
+                   *ngFor="let j of joursSemaine"
+                   [class.disabled]="isDayDisabled(j)"
+                   [class.selected]="formData.jour === j.key"
+                   (click)="selectDay(j, $event)">
+                <span>{{ j.label }}</span>
+                <span class="opt-hint" *ngIf="j.active">(Déjà travaillé)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group" *ngIf="formData.jour">
+          <label>Pour combien de temps ?</label>
+          <div class="apply-tabs">
+            <div class="apply-tab" [class.active]="formData.applyMode === 'cette_semaine'" (click)="onApplyModeChange('cette_semaine')">Uniquement cette semaine</div>
+            <div class="apply-tab" [class.active]="formData.applyMode === 'semaines'" (click)="onApplyModeChange('semaines')">Semaines</div>
+            <div class="apply-tab" [class.active]="formData.applyMode === 'mois'" (click)="onApplyModeChange('mois')">Mois</div>
+            <div class="apply-tab" [class.active]="formData.applyMode === 'plage'" (click)="onApplyModeChange('plage')">Plage</div>
+          </div>
+          
+          <div class="apply-controls">
+            <div class="apply-counter" *ngIf="formData.applyMode === 'semaines'">
+              <button type="button" (click)="onApplyValueChange(formData.applyWeeks - 1, 'weeks')">−</button>
+              <input type="number" [(ngModel)]="formData.applyWeeks" (ngModelChange)="calculateDates()" min="1">
+              <button type="button" (click)="onApplyValueChange(formData.applyWeeks + 1, 'weeks')">+</button>
+            </div>
+            
+            <div class="apply-counter" *ngIf="formData.applyMode === 'mois'">
+              <button type="button" (click)="onApplyValueChange(formData.applyMonths - 1, 'months')">−</button>
+              <input type="number" [(ngModel)]="formData.applyMonths" (ngModelChange)="calculateDates()" min="1">
+              <button type="button" (click)="onApplyValueChange(formData.applyMonths + 1, 'months')">+</button>
+            </div>
+
+            <div class="apply-dates" *ngIf="formData.applyMode === 'plage'">
+              <input type="date" [(ngModel)]="formData.applyEndDate" (ngModelChange)="calculateDates()" [min]="formData.applyStartDate">
+            </div>
+          </div>
+          
+          <div class="apply-preview" *ngIf="formData.applyStartDate && formData.applyEndDate">
+            🗓️ <strong>{{ formData.applyStartDate }}</strong> → <strong>{{ formData.applyEndDate }}</strong>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Heure d'ouverture</label>
+            <div class="custom-select-wrapper">
+              <div class="custom-select-trigger" [class.open]="openHourDropdownOpen" (click)="toggleOpenHourDropdown($event)">
+                <span>{{ formData.heureDebut || 'Sélectionnez l\'heure d\'ouverture' }}</span>
+                <span class="arrow">▼</span>
+              </div>
+              <div class="custom-options-container" *ngIf="openHourDropdownOpen">
+                <div class="custom-option"
+                     *ngFor="let t of getOpeningOptionsForMode()"
+                     [class.selected]="formData.heureDebut === t"
+                     (click)="selectOpenHour(t, $event)">
+                  <span>{{ t }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label>Heure de fermeture</label>
+            <div class="custom-select-wrapper">
+              <div class="custom-select-trigger" [class.open]="closeHourDropdownOpen" [class.disabled]="!formData.heureDebut" (click)="formData.heureDebut && toggleCloseHourDropdown($event)">
+                <span>{{ formData.heureFin || 'Sélectionnez l\'heure de fermeture' }}</span>
+                <span class="arrow">▼</span>
+              </div>
+              <div class="custom-options-container" *ngIf="closeHourDropdownOpen">
+                <div class="custom-option"
+                     *ngFor="let t of getClosingOptionsForMode()"
+                     [class.selected]="formData.heureFin === t"
+                     (click)="selectCloseHour(t, $event)">
+                  <span>{{ t }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Motif (facultatif)</label>
+          <textarea [(ngModel)]="formData.motif" class="form-textarea" placeholder="Ex: Garde exceptionnelle, Rattrapage..."></textarea>
+        </div>
+        <div class="form-hint">
+          🔓 Si approuvé, ce jour sera ouvert dans votre planning pour les horaires spécifiés durant la période choisie.
+        </div>
+      </div>
+
+      <!-- CHANGEMENT_HORAIRE fields -->
+      <div *ngIf="requestType === 'CHANGEMENT_HORAIRE'">
+        <div class="form-group">
+          <label>Pour combien de temps ?</label>
+          <div class="apply-tabs">
+            <div class="apply-tab" [class.active]="formData.applyMode === 'cette_semaine'" (click)="onApplyModeChange('cette_semaine')">Uniquement cette semaine</div>
+            <div class="apply-tab" [class.active]="formData.applyMode === 'semaines'" (click)="onApplyModeChange('semaines')">Semaines</div>
+            <div class="apply-tab" [class.active]="formData.applyMode === 'mois'" (click)="onApplyModeChange('mois')">Mois</div>
+            <div class="apply-tab" [class.active]="formData.applyMode === 'plage'" (click)="onApplyModeChange('plage')">Plage</div>
+          </div>
+          
+          <div class="apply-controls">
+            <div class="apply-counter" *ngIf="formData.applyMode === 'semaines'">
+              <button type="button" (click)="onApplyValueChange(formData.applyWeeks - 1, 'weeks')">−</button>
+              <input type="number" [(ngModel)]="formData.applyWeeks" (ngModelChange)="calculateDates()" min="1">
+              <button type="button" (click)="onApplyValueChange(formData.applyWeeks + 1, 'weeks')">+</button>
+            </div>
+            
+            <div class="apply-counter" *ngIf="formData.applyMode === 'mois'">
+              <button type="button" (click)="onApplyValueChange(formData.applyMonths - 1, 'months')">−</button>
+              <input type="number" [(ngModel)]="formData.applyMonths" (ngModelChange)="calculateDates()" min="1">
+              <button type="button" (click)="onApplyValueChange(formData.applyMonths + 1, 'months')">+</button>
+            </div>
+
+            <div class="apply-dates" *ngIf="formData.applyMode === 'plage'">
+              <input type="date" [(ngModel)]="formData.applyEndDate" (ngModelChange)="calculateDates()" [min]="formData.applyStartDate">
+            </div>
+          </div>
+          
+          <div class="apply-preview" *ngIf="formData.applyStartDate && formData.applyEndDate">
+            🗓️ <strong>{{ formData.applyStartDate }}</strong> → <strong>{{ formData.applyEndDate }}</strong>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Heure d'ouverture</label>
+            <div class="custom-select-wrapper">
+              <div class="custom-select-trigger" [class.open]="openHourDropdownOpen" (click)="toggleOpenHourDropdown($event)">
+                <span>{{ formData.heureDebut || 'Sélectionnez l\'heure d\'ouverture' }}</span>
+                <span class="arrow">▼</span>
+              </div>
+              <div class="custom-options-container" *ngIf="openHourDropdownOpen">
+                <div class="custom-option"
+                     *ngFor="let t of getOpeningOptionsForMode()"
+                     [class.selected]="formData.heureDebut === t"
+                     (click)="selectOpenHour(t, $event)">
+                  <span>{{ t }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label>Heure de fermeture</label>
+            <div class="custom-select-wrapper">
+              <div class="custom-select-trigger" [class.open]="closeHourDropdownOpen" [class.disabled]="!formData.heureDebut" (click)="formData.heureDebut && toggleCloseHourDropdown($event)">
+                <span>{{ formData.heureFin || 'Sélectionnez l\'heure de fermeture' }}</span>
+                <span class="arrow">▼</span>
+              </div>
+              <div class="custom-options-container" *ngIf="closeHourDropdownOpen">
+                <div class="custom-option"
+                     *ngFor="let t of getClosingOptionsForMode()"
+                     [class.selected]="formData.heureFin === t"
+                     (click)="selectCloseHour(t, $event)">
+                  <span>{{ t }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Motif (facultatif)</label>
+          <textarea [(ngModel)]="formData.motif" class="form-textarea" placeholder="Ex: Garde exceptionnelle, Rattrapage..."></textarea>
+        </div>
+        <div class="form-hint">
+          ⏳ Si approuvé, vos heures de travail seront ajustées selon la récurrence spécifiée.
+        </div>
+      </div>
+
+      <!-- DUREE_CRENEAU fields -->
+      <div *ngIf="requestType === 'DUREE_CRENEAU'">
+        <div class="form-group">
+          <label>Durée de consultation souhaitée</label>
+          <div class="duration-selector">
+            <button *ngFor="let d of durations" class="duration-btn" [class.active]="formData.nouvelleDuree === d" (click)="formData.nouvelleDuree = d">
+              {{ d }} min
+            </button>
+          </div>
+        </div>
+        <div class="form-group" style="margin-top: 20px;">
+          <label>Motif (facultatif)</label>
+          <textarea [(ngModel)]="formData.motif" class="form-textarea" placeholder="Ex: Ajustement suite à afflux de patients..."></textarea>
+        </div>
+        <div class="form-hint">
+          ⏱️ Si approuvé, votre durée de consultation personnalisée remplacera le paramètre global de la clinique.
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="form-actions">
+        <button class="btn-cancel" (click)="showForm = false">Annuler</button>
+        <button class="btn-submit" [disabled]="isSaving" (click)="submitRequest()">
+          <span *ngIf="!isSaving">📤 Envoyer la demande</span>
+          <span *ngIf="isSaving">Envoi en cours...</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ DETAILS MODAL ══ -->
+  <div class="md-modal-overlay" *ngIf="selectedRequest" (click)="selectedRequest = null">
+    <div class="req-detail-modal doctor-modal" (click)="$event.stopPropagation()">
+
+      <!-- Header -->
+      <div class="rdm-header">
+        <div class="rdm-header-content">
+          <span class="rdm-eyebrow">📋 Ma Demande Administrative</span>
+          <h3 class="rdm-title">{{ formatType(selectedRequest.type) }}</h3>
+        </div>
+        <button class="rdm-close" (click)="selectedRequest = null">✕</button>
+      </div>
+
+      <!-- Status and metadata row -->
+      <div class="rdm-meta-row">
+        <span class="rdm-status-pill" [class]="getStatusClass(selectedRequest.status)">
+          <span class="rdm-status-dot" [ngClass]="{
+            'dot-yellow': selectedRequest.status === 'EN_ATTENTE',
+            'dot-green':  selectedRequest.status === 'APPROUVE',
+            'dot-red':    selectedRequest.status === 'REFUSE'
+          }"></span>
+          <span class="status-text">{{ getStatusLabel(selectedRequest.status) }}</span>
+        </span>
+        <span class="rdm-meta-date">📅 {{ formatDateLong(selectedRequest.dateCreation) }}</span>
+      </div>
+
+      <!-- Main content grid -->
+      <div class="rdm-content-grid">
+
+        <!-- Congé Period section -->
+        <ng-container *ngIf="selectedRequest.type === 'CONGE' && selectedRequest.details">
+          <div class="rdm-section primary-section">
+            <div class="rdm-section-header">
+              <span class="rdm-section-icon">🌴</span>
+              <h4 class="rdm-section-title">Période de Congé</h4>
+            </div>
+            <div class="rdm-date-range-box">
+              <div class="range-item">
+                <span class="range-label">Début</span>
+                <span class="range-value">{{ formatDateLong(selectedRequest.details.dateDebut) }}</span>
+              </div>
+              <div class="range-separator">→</div>
+              <div class="range-item">
+                <span class="range-label">Fin</span>
+                <span class="range-value">{{ formatDateLong(selectedRequest.details.dateFin) }}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Duration info -->
+          <div class="rdm-section">
+            <div class="rdm-section-header">
+              <span class="rdm-section-icon">⏳</span>
+              <h4 class="rdm-section-title">Durée Totale</h4>
+            </div>
+            <div class="duration-badge">{{ computeDuration(selectedRequest.details.dateDebut, selectedRequest.details.dateFin) }}</div>
+          </div>
+
+          <!-- Motif section -->
+          <div class="rdm-section" *ngIf="selectedRequest.details.motif">
+            <div class="rdm-section-header">
+              <span class="rdm-section-icon">📝</span>
+              <h4 class="rdm-section-title">Raison / Motif</h4>
+            </div>
+            <p class="rdm-quote-text">{{ selectedRequest.details.motif }}</p>
+          </div>
+        </ng-container>
+
+        <!-- Other Request Details -->
+        <div class="rdm-section" *ngIf="selectedRequest.type !== 'CONGE'">
+          <div class="rdm-section-header">
+            <span class="rdm-section-icon">📋</span>
+            <h4 class="rdm-section-title">Détails de la Demande</h4>
+          </div>
+          <p class="rdm-detail-text">{{ formatDetails(selectedRequest) }}</p>
+        </div>
+
+        <!-- Dates section -->
+        <div class="rdm-dates-section">
+          <div class="date-box">
+            <span class="date-label">📤 Soumise le</span>
+            <span class="date-value">{{ formatDateLong(selectedRequest.dateCreation) }}</span>
+          </div>
+          <div class="date-box" *ngIf="selectedRequest.dateTraitement">
+            <span class="date-label">✓ Traitée le</span>
+            <span class="date-value">{{ formatDateLong(selectedRequest.dateTraitement) }}</span>
+          </div>
+        </div>
+
+        <!-- Admin Response section -->
+        <div class="rdm-section" *ngIf="selectedRequest.commentaireAdmin">
+          <div class="rdm-section-header">
+            <span class="rdm-section-icon">💬</span>
+            <h4 class="rdm-section-title">Réponse de l'Administration</h4>
+          </div>
+          <p class="rdm-admin-comment">{{ selectedRequest.commentaireAdmin }}</p>
+        </div>
+
+      </div>
+
+      <!-- Actions footer -->
+      <div class="rdm-actions-footer" *ngIf="selectedRequest.status === 'EN_ATTENTE'">
+        <button class="rdm-btn-cancel" (click)="cancelRequest(selectedRequest); selectedRequest = null">
+          🗑️ Annuler la demande
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- TOAST -->
+  <div class="md-toast" *ngIf="toast" [class.md-toast-success]="toast.type === 'success'" [class.md-toast-error]="toast.type === 'error'">
+    {{ toast.message }}
+  </div>
+
+</div>

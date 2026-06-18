@@ -1,0 +1,61 @@
+<aside class="med-sidebar">
+
+  <div class="sidebar-brand">
+    <div class="sidebar-brand-icon">⚕️</div>
+    <div>
+      <div class="sidebar-brand-text">SmartHealthcare</div>
+      <div class="sidebar-brand-sub">Espace Médecin</div>
+    </div>
+  </div>
+
+  <div class="sidebar-section-label">Principal</div>
+
+  <div class="sidebar-item" [class.active]="activeSection === 'dashboard'" (click)="navigate('dashboard')">
+    <span class="item-icon">📊</span> Tableau de Bord
+  </div>
+
+  <div class="sidebar-item" [class.active]="activeSection === 'rdv'" (click)="navigate('rdv')">
+    <span class="item-icon">✅</span> Validation RDV
+    <span class="sidebar-badge rdv-badge" *ngIf="pendingRdvCount > 0">{{ pendingRdvCount }}</span>
+  </div>
+
+  <div class="sidebar-item" [class.active]="activeSection === 'planning'" (click)="navigate('planning')">
+    <span class="item-icon">📅</span> Planning &amp; Disponibilités
+  </div>
+
+  <div class="sidebar-item" [class.active]="activeSection === 'mes-demandes'" (click)="navigate('mes-demandes')">
+    <span class="item-icon">📋</span> Mes Demandes
+    <span class="sidebar-badge rdv-badge" *ngIf="pendingRequestCount > 0">{{ pendingRequestCount }}</span>
+  </div>
+
+  <div class="sidebar-section-label">Patients</div>
+
+  <div class="sidebar-item" [class.active]="activeSection === 'patients'" (click)="navigate('patients')">
+    <span class="item-icon">👥</span> Dossiers Patients
+  </div>
+
+  <div class="sidebar-item" [class.active]="activeSection === 'prescriptions'" (click)="navigate('prescriptions')">
+    <span class="item-icon">💊</span> Prescriptions
+  </div>
+
+  <div class="sidebar-item" [class.active]="activeSection === 'ia'" (click)="navigate('ia')">
+    <span class="item-icon">🤖</span> Suggestions IA
+  </div>
+
+  <div class="sidebar-divider"></div>
+
+  <div class="sidebar-item" [class.active]="activeSection === 'profile'" (click)="navigate('profile')">
+    <span class="item-icon">⚙️</span> Mon Profil
+  </div>
+
+  <div class="sidebar-item notif-item" [class.active]="activeSection === 'notifications'" (click)="navigate('notifications')">
+    <span class="item-icon">🔔</span> Notifications
+    <span class="sidebar-badge notif-badge" *ngIf="unreadCount > 0">{{ unreadCount > 99 ? '99+' : unreadCount }}</span>
+    <span class="notif-pulse" *ngIf="unreadCount > 0"></span>
+  </div>
+
+  <div class="sidebar-item logout" (click)="navigate('logout')">
+    <span class="item-icon">🚪</span> Déconnexion
+  </div>
+
+</aside>

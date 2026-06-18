@@ -1,0 +1,114 @@
+[
+  {
+    "_id": {
+      "$oid": "69ac4d69c9d6ea1ee6cd984d"
+    },
+    "name": "Cardiologie",
+    "_class": "com.smarthealthcare1.backend.model.Specialty"
+  },
+  {
+    "_id": {
+      "$oid": "69ac4d6ac9d6ea1ee6cd984e"
+    },
+    "name": "Dermatologie",
+    "_class": "com.smarthealthcare1.backend.model.Specialty"
+  },
+  {
+    "_id": {
+      "$oid": "69ac4d6ac9d6ea1ee6cd9850"
+    },
+    "name": "M\u00e9decine g\u00e9n\u00e9rale",
+    "_class": "com.smarthealthcare1.backend.model.Specialty"
+  },
+  {
+    "_id": {
+      "$oid": "69ac4d6ac9d6ea1ee6cd9851"
+    },
+    "name": "Neurologie",
+    "_class": "com.smarthealthcare1.backend.model.Specialty"
+  },
+  {
+    "_id": {
+      "$oid": "69ac4d6ac9d6ea1ee6cd9852"
+    },
+    "name": "Ophtalmologie",
+    "_class": "com.smarthealthcare1.backend.model.Specialty"
+  },
+  {
+    "_id": {
+      "$oid": "69ac4d6ac9d6ea1ee6cd9853"
+    },
+    "name": "Orthop\u00e9die",
+    "_class": "com.smarthealthcare1.backend.model.Specialty"
+  },
+  {
+    "_id": {
+      "$oid": "69ac4d6ac9d6ea1ee6cd9854"
+    },
+    "name": "P\u00e9diatrie",
+    "_class": "com.smarthealthcare1.backend.model.Specialty"
+  },
+  {
+    "_id": {
+      "$oid": "69ac4d6ac9d6ea1ee6cd9855"
+    },
+    "name": "Psychiatrie",
+    "_class": "com.smarthealthcare1.backend.model.Specialty"
+  },
+  {
+    "_id": {
+      "$oid": "69ac4d6ac9d6ea1ee6cd9857"
+    },
+    "name": "Rhumatologie",
+    "_class": "com.smarthealthcare1.backend.model.Specialty"
+  },
+  {
+    "_id": {
+      "$oid": "69ac4d6ac9d6ea1ee6cd9858"
+    },
+    "name": "Urologie",
+    "_class": "com.smarthealthcare1.backend.model.Specialty"
+  },
+  {
+    "_id": {
+      "$oid": "69ac4d6ac9d6ea1ee6cd9859"
+    },
+    "name": "ORL",
+    "_class": "com.smarthealthcare1.backend.model.Specialty"
+  },
+  {
+    "_id": {
+      "$oid": "69ac4d6ac9d6ea1ee6cd985a"
+    },
+    "name": "Gyn\u00e9cologie",
+    "_class": "com.smarthealthcare1.backend.model.Specialty"
+  },
+  {
+    "_id": {
+      "$oid": "69ac4d6ac9d6ea1ee6cd985c"
+    },
+    "name": "Endocrinologie",
+    "_class": "com.smarthealthcare1.backend.model.Specialty"
+  },
+  {
+    "_id": {
+      "$oid": "69ac4d6ac9d6ea1ee6cd985e"
+    },
+    "name": "Pneumologie",
+    "_class": "com.smarthealthcare1.backend.model.Specialty"
+  },
+  {
+    "_id": {
+      "$oid": "69ac4d6ac9d6ea1ee6cd9864"
+    },
+    "name": "Dentiste",
+    "_class": "com.smarthealthcare1.backend.model.Specialty"
+  },
+  {
+    "_id": {
+      "$oid": "69fe21bffd29c33172510a8a"
+    },
+    "name": "Gastro-ent\u00e9rologie",
+    "_class": "com.smarthealthcare1.backend.model.Specialty"
+  }
+]

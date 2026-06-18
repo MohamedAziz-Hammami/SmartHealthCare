@@ -1,0 +1,104 @@
+<div class="container">
+  <app-medecin-header
+    [userName]="userName"
+    [userSpecialite]="userSpecialite"
+    (allRead)="syncNotificationsReadAll()"
+    (navigateTo)="onSectionChange($event)">
+  </app-medecin-header>
+
+  <div class="main-content">
+    <app-medecin-sidebar
+      [currentSection]="currentSection"
+      [unreadCount]="unreadCount"
+      [pendingRdvCount]="pendingRdvCount"
+      [pendingRequestCount]="pendingRequestCount"
+      (sectionChange)="onSectionChange($event)">
+    </app-medecin-sidebar>
+
+    <div class="dashboard-area">
+
+      <div *ngIf="currentSection === 'dashboard'">
+        <app-tableau-de-bord (navigateTo)="onSectionChange($event)"></app-tableau-de-bord>
+      </div>
+
+      <div *ngIf="currentSection === 'rdv'">
+        <app-validation-rdv (navigateTo)="onNavigateTo($event)"></app-validation-rdv>
+      </div>
+
+      <div *ngIf="currentSection === 'planning'">
+        <app-planning (navigateTo)="onNavigateTo($event)"></app-planning>
+      </div>
+
+      <div *ngIf="currentSection === 'mes-demandes'">
+        <app-mes-demandes [preSelectType]="mesDemandesFilter" [preSelectDay]="mesDemandesDayFilter"></app-mes-demandes>
+      </div>
+
+      <div *ngIf="currentSection === 'patients'">
+        <app-dossiers
+          [patientFilter]="dossierPatientFilter"
+          [aiData]="dossierAiData"
+          (navigateTo)="onNavigateTo($event)"
+          (aiAutoOpenHandled)="clearDossierAiData()">
+        </app-dossiers>
+      </div>
+
+      <div *ngIf="currentSection === 'prescriptions'">
+        <app-prescriptions-medecin [patientFilter]="prescriptionPatientFilter" [aiSuggestion]="prescriptionAiSuggestion" (navigateTo)="onNavigateTo($event)"></app-prescriptions-medecin>
+      </div>
+
+        <div *ngIf="currentSection === 'ia'">
+          <app-suggestions-ia (navigateTo)="onNavigateTo($event)" [preSelectedPatient]="iaPreSelectedPatient"></app-suggestions-ia>
+        </div>
+
+        <div *ngIf="currentSection === 'profile'">
+        <app-mon-profil></app-mon-profil>
+      </div>
+
+      <!-- ══════════════════════════════════════
+           NOTIFICATIONS PAGE
+      ══════════════════════════════════════ -->
+      <div *ngIf="currentSection === 'notifications'" class="notif-page">
+
+        <div class="notif-page-header">
+          <div class="nph-info">
+            <h2>🔔 Notifications</h2>
+            <p class="nph-subtitle">
+              {{ unreadCount > 0 ? unreadCount + ' notification(s) non lue(s)' : '0 notification(s) non lue(s)' }}
+            </p>
+          </div>
+          <button class="btn-mark-read" *ngIf="unreadCount > 0" (click)="markAllAsRead()">
+            ✓ Tout marquer comme lu
+          </button>
+        </div>
+
+        <div class="notif-page-empty" *ngIf="notifications.length === 0">
+          <div class="notif-empty-icon">🔔</div>
+          <h3>Aucune notification</h3>
+          <p>Tout est calme pour l'instant</p>
+        </div>
+
+        <div class="notif-page-list" *ngIf="notifications.length > 0">
+          <div class="notif-card"
+               *ngFor="let n of notifications"
+               [class.notif-card-unread]="!n.lu">
+
+            <div class="nc-icon-wrap">
+              <span class="nc-icon">{{ getNotifIcon(n.type) }}</span>
+            </div>
+
+            <div class="nc-body">
+              <div class="nc-title">{{ n.titre || n.title || 'Notification' }}</div>
+              <div class="nc-message">{{ n.message || n.contenu }}</div>
+              <div class="nc-time">{{ formatNotifTime(n.dateEnvoi || n.createdAt || n.date) }}</div>
+            </div>
+
+            <div class="nc-unread-dot" *ngIf="!n.lu"></div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+

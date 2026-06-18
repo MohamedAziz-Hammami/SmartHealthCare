@@ -1,0 +1,495 @@
+<div class="rdv-container">
+
+  <div class="rdv-header">
+    <div class="rdv-header-left">
+      <h2>Mes Rendez-vous</h2>
+      <p class="rdv-subtitle">Tri intelligent: à venir en premier, puis historique récent</p>
+    </div>
+    <button class="btn-new-rdv" type="button" (click)="openModal()">
+      + Nouveau Rendez-vous
+    </button>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card stat-total">
+      <div class="stat-number">{{ rdvList.length }}</div>
+      <div class="stat-label">Total RDV</div>
+    </div>
+    <div class="stat-card confirmed-stat">
+      <div class="stat-number">{{ confirmedCount }}</div>
+      <div class="stat-label">Confirmés</div>
+    </div>
+    <div class="stat-card pending-stat">
+      <div class="stat-number">{{ pendingCount }}</div>
+      <div class="stat-label">En attente</div>
+    </div>
+  </div>
+
+    <div class="rdv-hero"
+      *ngIf="!upcomingProposalRdv && upcomingConfirmedRdv"
+      [class.pulse-glow-anim]="pulseTimer || heroFocusPulse"
+      [class.state-far]="getCountdownState(upcomingConfirmedRdv) === 'far'"
+      [class.state-close]="getCountdownState(upcomingConfirmedRdv) === 'close'"
+      [class.state-imminent]="getCountdownState(upcomingConfirmedRdv) === 'imminent'">
+    <div class="rdv-hero-glow"></div>
+    <div class="rdv-hero-content">
+      <div class="rdv-hero-left">
+        <div class="rdv-hero-icon" [style.background]="getSpecGradient(upcomingConfirmedRdv.specialite)">
+          <span [innerHTML]="getSpecIcon(upcomingConfirmedRdv.specialite)"></span>
+        </div>
+        <div class="rdv-hero-info">
+          <div class="rdv-hero-badge">Prochain Rendez-vous</div>
+          <h3>Dr. {{ upcomingConfirmedRdv.medecinNom }}</h3>
+          <p>{{ upcomingConfirmedRdv.specialite }}</p>
+          <div class="rdv-hero-date">📅 {{ formatDateLong(upcomingConfirmedRdv.date) }}</div>
+          <div class="rdv-hero-meta">
+            <span *ngIf="upcomingConfirmedRdv.heure">🕐 {{ upcomingConfirmedRdv.heure }}</span>
+            <span *ngIf="upcomingConfirmedRdv.lieu">📍 {{ upcomingConfirmedRdv.lieu }}</span>
+          </div>
+          <p class="rdv-hero-motif" *ngIf="upcomingConfirmedRdv.motif">💬 {{ upcomingConfirmedRdv.motif }}</p>
+        </div>
+      </div>
+
+      <div class="rdv-hero-right">
+        <div class="countdown-caption" [ngClass]="'caption-' + getCountdownState(upcomingConfirmedRdv)">
+          {{ getCountdownCaption(upcomingConfirmedRdv) }}
+        </div>
+        <div class="premium-timer-wrapper"
+             [class.timer-far]="getCountdownState(upcomingConfirmedRdv) === 'far'"
+             [class.timer-close]="getCountdownState(upcomingConfirmedRdv) === 'close'"
+             [class.timer-imminent]="getCountdownState(upcomingConfirmedRdv) === 'imminent'">
+          <div class="glass-hourglass-3d" aria-hidden="true">
+            <div class="gh-top"><div class="gh-sand-top"></div></div>
+            <div class="gh-joint"></div>
+            <div class="gh-stream"></div>
+            <div class="gh-bottom"><div class="gh-sand-bottom"></div></div>
+          </div>
+          <div class="premium-digits-container">
+            <div class="d-box"><div class="d-val">{{ countdownDaysDisplay }}</div><div class="d-lbl">Jours</div></div>
+            <div class="d-colon">:</div>
+            <div class="d-box"><div class="d-val">{{ countdownHoursDisplay }}</div><div class="d-lbl">Heures</div></div>
+            <div class="d-colon">:</div>
+            <div class="d-box"><div class="d-val">{{ countdownMinutesDisplay }}</div><div class="d-lbl">Min</div></div>
+            <div class="d-colon dim">:</div>
+            <div class="d-box d-sec"><div class="d-val highlight">{{ countdownSecondsDisplay }}</div><div class="d-lbl highlight-lbl">Sec</div></div>
+          </div>
+        </div>
+        <button class="hero-cancel-btn" type="button" (click)="openCancelConfirm(upcomingConfirmedRdv, $event)">Annuler ce RDV</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="proposal-hero" *ngIf="upcomingProposalRdv" (click)="openProposalModal(upcomingProposalRdv)">
+    <div class="proposal-orbit proposal-orbit-a"></div>
+    <div class="proposal-orbit proposal-orbit-b"></div>
+    <div class="pending-core">
+      <div class="proposal-spinner">
+        <span></span><span></span><span></span>
+      </div>
+      <div class="pending-texts">
+        <div class="proposal-badge">Proposition de Report</div>
+        <h3>Dr. {{ upcomingProposalRdv.medecinNom }}</h3>
+        <p>{{ upcomingProposalRdv.specialite }}</p>
+        <div class="proposal-msg">Le médecin vous propose un nouveau créneau. <strong>Cliquez pour voir les détails →</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pending-hero" *ngIf="!upcomingProposalRdv && !upcomingConfirmedRdv && upcomingPendingRdv">
+    <div class="pending-orbit pending-orbit-a"></div>
+    <div class="pending-orbit pending-orbit-b"></div>
+    <div class="pending-core">
+      <div class="pending-spinner">
+        <span></span><span></span><span></span>
+      </div>
+      <div class="pending-texts">
+        <div class="pending-badge">Demande en attente</div>
+        <h3>Dr. {{ upcomingPendingRdv.medecinNom }}</h3>
+        <p>{{ upcomingPendingRdv.specialite }} · {{ upcomingPendingRdv.heure }} · {{ upcomingPendingRdv.lieu }}</p>
+        <div class="pending-msg">Votre médecin doit encore valider ce rendez-vous. Vous serez notifié dès confirmation.</div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="rdvList.length === 0" class="empty-state">
+    <div class="empty-icon">🗓️</div>
+    <h3>Aucun rendez-vous</h3>
+    <p>Prenez votre premier rendez-vous en cliquant sur le bouton ci-dessus</p>
+    <button class="btn-new-rdv" (click)="openModal()">+ Prendre un RDV</button>
+  </div>
+
+  <div class="rdv-list" *ngIf="displayRdvs.length > 0">
+    <div class="rdv-card" *ngFor="let rdv of displayRdvs" [class.rdv-past]="isPastRdvDateTime(rdv)" [class.rdv-focus]="isFocusedRdv(rdv)" [class.rdv-pending]="rdv.statut === 'EN_ATTENTE' && !isPastRdvDateTime(rdv)">
+      <ng-container *ngIf="isUpcomingConfirmed(rdv); else normalRdvCard">
+           <div class="rdv-upcoming-full"
+             [class.upcoming-far]="getCountdownState(rdv) === 'far'"
+             [class.upcoming-close]="getCountdownState(rdv) === 'close'"
+             [class.upcoming-imminent]="getCountdownState(rdv) === 'imminent'">
+          <div class="rdv-upcoming-left">
+            <div class="rdv-upcoming-icon" [style.background]="getSpecGradient(rdv.specialite)">
+              <span [innerHTML]="getSpecIcon(rdv.specialite)"></span>
+            </div>
+            <div class="rdv-upcoming-info">
+              <div class="rdv-upcoming-badge">Prochain Rendez-vous</div>
+              <h4>Dr. {{ rdv.medecinNom }}</h4>
+              <p class="rdv-specialty">{{ rdv.specialite }}</p>
+              <div class="rdv-upcoming-date">📅 {{ formatDateLong(rdv.date) }}</div>
+              <div class="rdv-meta">
+                <span>🕐 {{ rdv.heure }}</span>
+                <span>📍 {{ rdv.lieu }}</span>
+              </div>
+              <p class="rdv-motif" *ngIf="rdv.motif">💬 {{ rdv.motif }}</p>
+            </div>
+          </div>
+          <div class="rdv-upcoming-right">
+            <div class="countdown-caption" [ngClass]="'caption-' + getCountdownState(rdv)">
+              {{ getCountdownCaption(rdv) }}
+            </div>
+            <div class="premium-timer-wrapper"
+                 [class.timer-far]="getCountdownState(rdv) === 'far'"
+                 [class.timer-close]="getCountdownState(rdv) === 'close'"
+                 [class.timer-imminent]="getCountdownState(rdv) === 'imminent'">
+              <div class="glass-hourglass-3d" aria-hidden="true">
+                <div class="gh-top"><div class="gh-sand-top"></div></div>
+                <div class="gh-joint"></div>
+                <div class="gh-stream"></div>
+                <div class="gh-bottom"><div class="gh-sand-bottom"></div></div>
+              </div>
+              <div class="premium-digits-container">
+                <div class="d-box"><div class="d-val">{{ getCountdownPart(rdv, 'd') }}</div><div class="d-lbl">Jours</div></div>
+                <div class="d-colon">:</div>
+                <div class="d-box"><div class="d-val">{{ getCountdownPart(rdv, 'h') }}</div><div class="d-lbl">Heures</div></div>
+                <div class="d-colon">:</div>
+                <div class="d-box"><div class="d-val">{{ getCountdownPart(rdv, 'm') }}</div><div class="d-lbl">Min</div></div>
+                <div class="d-colon dim">:</div>
+                <div class="d-box d-sec"><div class="d-val highlight">{{ getCountdownPart(rdv, 's') }}</div><div class="d-lbl highlight-lbl">Sec</div></div>
+              </div>
+            </div>
+            <button class="hero-cancel-btn" type="button" (click)="openCancelConfirm(rdv, $event)">Annuler ce RDV</button>
+          </div>
+        </div>
+      </ng-container>
+
+      <ng-template #normalRdvCard>
+      <div class="rdv-date-block" [style.background]="getSpecGradient(rdv.specialite)">
+        <div class="rdv-day">{{ formatDate(rdv.date).day }}</div>
+        <div class="rdv-month">{{ formatDate(rdv.date).month }}</div>
+      </div>
+      <div class="rdv-info">
+        <h4>Dr. {{ rdv.medecinNom }}</h4>
+        <p class="rdv-specialty">{{ rdv.specialite }}</p>
+        <div class="rdv-meta">
+          <span>🕐 {{ rdv.heure }}</span>
+          <span>📍 {{ rdv.lieu }}</span>
+        </div>
+        <p class="rdv-motif" *ngIf="rdv.motif">💬 {{ rdv.motif }}</p>
+        <div class="pending-note" *ngIf="rdv.statut === 'EN_ATTENTE' && !isPastRdvDateTime(rdv)">
+          <div class="pending-note-dots"><span></span><span></span><span></span></div>
+          <p>Votre demande de rendez-vous avec Dr. {{ rdv.medecinNom }} est en cours de validation. Vous recevrez une notification dès que le médecin l'aura approuvée.</p>
+        </div>
+      </div>
+      <div class="rdv-right">
+        <span class="rdv-status" [ngClass]="[getStatusClass(rdv.statut), isPastRdvDateTime(rdv) ? 'status-past' : '']">
+          {{ getStatusLabel(rdv.statut) }}
+        </span>
+        <button class="btn-cancel" type="button" *ngIf="rdv.statut === 'CONFIRME'" [disabled]="isPastRdvDateTime(rdv)" (click)="openCancelConfirm(rdv, $event)">Annuler</button>
+      </div>
+      </ng-template>
+    </div>
+  </div>
+</div>
+
+<div class="rdv-success-overlay" *ngIf="showRdvSentNotice" (click)="dismissSentNotice()">
+  <div class="rdv-success-card" (click)="$event.stopPropagation()">
+    <span class="rdv-success-icon" aria-hidden="true">
+      <span class="plane-trail"></span>
+      <span class="plane-trail trail-soft"></span>
+      <span class="paper-plane">
+        <span class="plane-wing"></span>
+      </span>
+    </span>
+    <h3>Rendez-vous envoyé !</h3>
+    <p>Votre demande de rendez-vous avec Dr. {{ sentDoctorName || '...' }} est en cours de validation.</p>
+  </div>
+</div>
+
+<div class="cancel-confirm-overlay" *ngIf="showCancelConfirm" (click)="closeCancelConfirm()">
+  <div class="cancel-confirm-panel" (click)="$event.stopPropagation()">
+    <div class="cc-head">
+      <div class="cc-icon">!</div>
+      <div>
+        <h3>Confirmer l'annulation</h3>
+        <p>Cette action annulera définitivement le rendez-vous.</p>
+      </div>
+    </div>
+
+    <div class="cc-rdv-box" *ngIf="cancelTargetRdv">
+      <div><strong>Médecin:</strong> Dr. {{ cancelTargetRdv.medecinNom }}</div>
+      <div><strong>Date:</strong> {{ formatDateLong(cancelTargetRdv.date) }}<span *ngIf="cancelTargetRdv.heure"> à {{ cancelTargetRdv.heure }}</span></div>
+      <div *ngIf="cancelTargetRdv.specialite"><strong>Spécialité:</strong> {{ cancelTargetRdv.specialite }}</div>
+    </div>
+
+    <div class="cc-actions">
+      <button class="cc-btn cc-btn-ghost" type="button" (click)="closeCancelConfirm()" [disabled]="cancellingRdv">Retour</button>
+      <button class="cc-btn cc-btn-danger" type="button" (click)="confirmCancelRendezVous()" [disabled]="cancellingRdv">
+        {{ cancellingRdv ? 'Annulation...' : 'Oui, annuler le RDV' }}
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="rule-error-overlay" *ngIf="showRuleError" (click)="closeRuleError()">
+  <div class="rule-error-card" (click)="$event.stopPropagation()">
+    <span class="rule-error-icon">⚠️</span>
+    <h3>Action impossible</h3>
+    <p>{{ ruleErrorMessage }}</p>
+    <button class="btn-rule-error" type="button" (click)="closeRuleError()">Compris</button>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" *ngIf="showModal" (click)="closeModal()">
+  <div class="modal-box" (click)="$event.stopPropagation()">
+
+    <div class="modal-header">
+      <div>
+        <h2>🗓️ Prendre un Rendez-vous</h2>
+        <p>Choisissez votre médecin et un créneau disponible</p>
+      </div>
+      <button class="close-btn" (click)="closeModal()">×</button>
+    </div>
+
+    <!-- STEP 1 — DOCTOR -->
+    <div class="modal-section">
+      <div class="step-header">
+        <span class="step-num">1</span>
+        <h3 class="step-title">Choisir le médecin</h3>
+      </div>
+
+      <!-- PRESELECTED -->
+      <div *ngIf="selectedMedecin" class="doctor-selected-card">
+        <div class="doc-avatar" [ngClass]="getSpecClass(selectedMedecin.specialite)">
+          <span class="spec-icon" [innerHTML]="getSpecIcon(selectedMedecin.specialite)"></span>
+        </div>
+        <div class="doc-info">
+          <h3>Dr. {{ selectedMedecin.nom }}</h3>
+          <span class="specialty-pill">{{ selectedMedecin.specialite }}</span>
+          <p class="doc-location">📍 {{ selectedMedecin.adresseCabinet }}</p>
+        </div>
+        <div class="selected-check">✓ Sélectionné</div>
+        <button type="button" class="change-doc-btn" (click)="clearSelectedMedecin()">Changer</button>
+      </div>
+
+      <!-- SEARCH + LIST -->
+      <div *ngIf="!selectedMedecin">
+        <input type="text" class="search-input"
+               [(ngModel)]="searchMedecin"
+               (input)="filterMedecinsSearch()"
+               placeholder="🔍 Rechercher par nom ou spécialité...">
+
+        <div class="medecin-list">
+          <div class="medecin-item"
+               *ngFor="let m of filteredMedecins"
+               [class.active]="selectedMedecin?.nom === m.nom"
+               (click)="selectMedecin(m)">
+            <div class="medecin-avatar" [ngClass]="getSpecClass(m.specialite)">
+              <span class="spec-icon" [innerHTML]="getSpecIcon(m.specialite)"></span>
+            </div>
+            <div class="medecin-details">
+              <strong>Dr. {{ m.nom }}</strong>
+              <span class="spec-tag" [ngClass]="getSpecClass(m.specialite)">{{ m.specialite }}</span>
+              <small *ngIf="m.adresseCabinet">📍 {{ m.adresseCabinet }}</small>
+            </div>
+            <div class="active-dot" *ngIf="selectedMedecin?.nom === m.nom">✓</div>
+          </div>
+          <div *ngIf="filteredMedecins.length === 0" class="no-results">
+            😔 Aucun médecin trouvé
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 2 — WEEKLY CALENDAR -->
+    <div class="modal-section" *ngIf="selectedMedecin">
+      <div class="step-header">
+        <span class="step-num">2</span>
+        <h3 class="step-title">Choisir un créneau disponible</h3>
+        <span class="dm-duration-tag-alt" *ngIf="sysConfig">⏱️ Créneaux de {{ sysConfig.dureeCreneau }} min</span>
+      </div>
+
+      <div *ngIf="loadingSlots" class="loading-slots">
+        <div class="spinner"></div>
+        <span>Chargement des disponibilités...</span>
+      </div>
+
+      <div *ngIf="!loadingSlots">
+        <div class="week-nav">
+          <button class="week-btn" (click)="prevWeek()" [disabled]="weekOffset <= 0">‹</button>
+          <span class="week-label">{{ weekLabel }}</span>
+          <button class="week-btn" (click)="nextWeek()">›</button>
+        </div>
+
+        <div *ngIf="totalSlotsThisWeek === 0" class="no-slots-week">
+          <span>😔 Aucun créneau disponible cette semaine</span>
+        </div>
+
+        <div class="week-grid" *ngIf="totalSlotsThisWeek > 0">
+          <div class="day-col" *ngFor="let day of weekDays">
+            <div class="day-header"
+                 [class.today-header]="day.isToday"
+                 [class.past-header]="day.isPast"
+                 [class.inactive-header]="!day.isActive">
+              <span class="day-name">{{ day.dayName }}</span>
+              <span class="day-num-cal">{{ day.dayNum }}</span>
+              <span class="month-name-cal">{{ day.monthName }}</span>
+            </div>
+
+            <div class="no-day-slots" *ngIf="!day.isActive">
+              <!-- Removed Fermé label, day is just blacked out via inactive-header -->
+            </div>
+
+            <div class="no-day-slots" *ngIf="day.isActive && day.slots.length === 0">
+              <span>—</span>
+            </div>
+
+            <div class="day-periods" *ngIf="day.isActive && day.slots.length > 0">
+              <!-- Matin -->
+              <div class="period-section" *ngIf="day.grouped.matin.length > 0">
+                <div class="period-hdr">Matin</div>
+                <div class="slot-btn"
+                     *ngFor="let slot of day.grouped.matin"
+                     [class.slot-selected]="isSlotSelected(day, slot)"
+                     [class.slot-past]="day.isPast"
+                     (click)="selectSlot(day, slot)">
+                  {{ slot }}
+                </div>
+              </div>
+
+              <!-- Après-midi -->
+              <div class="period-section" *ngIf="day.grouped.apresmidi.length > 0">
+                <div class="period-hdr">Après-midi</div>
+                <div class="slot-btn"
+                     *ngFor="let slot of day.grouped.apresmidi"
+                     [class.slot-selected]="isSlotSelected(day, slot)"
+                     [class.slot-past]="day.isPast"
+                     (click)="selectSlot(day, slot)">
+                  {{ slot }}
+                </div>
+              </div>
+
+              <!-- Soir -->
+              <div class="period-section" *ngIf="day.grouped.soir.length > 0">
+                <div class="period-hdr">Soir</div>
+                <div class="slot-btn"
+                     *ngFor="let slot of day.grouped.soir"
+                     [class.slot-selected]="isSlotSelected(day, slot)"
+                     [class.slot-past]="day.isPast"
+                     (click)="selectSlot(day, slot)">
+                  {{ slot }}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="selected-slot-banner" *ngIf="selectedSlot">
+          <span class="banner-icon">✅</span>
+          <div class="banner-text">
+            <strong>Créneau sélectionné</strong>
+            <span>{{ selectedSlot.dayLabel }} à {{ selectedSlot.heure }}</span>
+          </div>
+          <button class="banner-clear" (click)="selectedSlot = null">✕</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="select-doctor-prompt" *ngIf="!selectedMedecin">
+      <span>👆 Sélectionnez un médecin pour voir ses disponibilités</span>
+    </div>
+
+    <div class="modal-section" *ngIf="selectedSlot">
+      <div class="step-header">
+        <span class="step-num">3</span>
+        <h3 class="step-title">Motif de consultation (optionnel)</h3>
+      </div>
+
+      <div *ngIf="hasAiDiagnosis" class="ai-share-consent-card">
+        <div class="ai-icon">🤖</div>
+        <p>Diagnostic IA détecté : <strong>{{ storedDiagnosis }}</strong></p>
+        <p class="sub">Ce diagnostic sera partagé avec votre médecin pour préparer la consultation. Vous pouvez le désactiver.</p>
+        <div class="toggle-row">
+          <span>{{ shareAiDiagnosis ? '✅ Partage activé' : '❌ Partage désactivé' }}</span>
+          <label class="toggle">
+            <input type="checkbox" [(ngModel)]="shareAiDiagnosis">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <textarea class="motif-input"
+                [(ngModel)]="motif"
+                placeholder="Décrivez brièvement le motif de votre consultation...">
+      </textarea>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn-cancel-modal" (click)="closeModal()">Annuler</button>
+      <button class="btn-confirm"
+              (click)="confirmerRdv()"
+              [disabled]="!selectedMedecin || !selectedSlot"
+              [class.btn-disabled]="!selectedMedecin || !selectedSlot">
+        ✅ Confirmer le Rendez-vous
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════ PATIENT PROPOSAL MODAL ══════════════════════ -->
+<div class="rdv-modal-overlay proposal-modal-overlay" *ngIf="showProposalModal" (click)="closeProposalModal()">
+  <div class="proposal-modal-content" (click)="$event.stopPropagation()">
+    <div class="pmc-header">
+      <div class="pmc-icon-wrapper">
+        📅
+      </div>
+      <div class="pmc-title-wrapper">
+        <h2>Proposition de Report</h2>
+        <p>Le médecin vous propose un nouveau créneau.</p>
+      </div>
+    </div>
+
+    <div class="pmc-body" *ngIf="selectedProposalRdv">
+      
+      <div class="pmc-block">
+        <label>ANCIEN RENDEZ-VOUS</label>
+        <div class="pmc-val strikethrough">Précédemment prévu avec Dr. {{ selectedProposalRdv.medecinNom }}</div>
+        <div class="pmc-val strikethrough-sub">Le {{ formatDateLong(selectedProposalRdv.oldDate) }} à {{ selectedProposalRdv.oldHeure }}</div>
+      </div>
+
+      <div class="pmc-block pmc-new-date">
+        <label>NOUVELLE DATE PROPOSÉE</label>
+        <div class="pmc-val highlight">✨ Le {{ formatDateLong(selectedProposalRdv.date) }} à {{ selectedProposalRdv.heure }}</div>
+      </div>
+
+      <div class="pmc-block pmc-msg-medecin" *ngIf="selectedProposalRdv.noteMedecin">
+        <label>MESSAGE DU MÉDECIN</label>
+        <div class="pmc-val italic">"{{ selectedProposalRdv.noteMedecin }}"</div>
+      </div>
+
+      <div class="pmc-info-alert">
+        <span class="pmc-alert-icon">ℹ️</span>
+        <p>Si cette date ne vous convient pas, vous pouvez la refuser et prendre un autre rendez-vous à tout moment depuis votre espace.</p>
+      </div>
+
+    </div>
+
+    <div class="pmc-actions">
+      <button class="btn-pmc-reject" (click)="refuserReport(selectedProposalRdv.id)">
+        <span class="bc-icon">❌</span> Refuser
+      </button>
+      <button class="btn-pmc-accept" (click)="accepterReport(selectedProposalRdv.id)">
+        <span class="bc-icon">✓</span> Accepter le créneau
+      </button>
+    </div>
+  </div>
+</div>

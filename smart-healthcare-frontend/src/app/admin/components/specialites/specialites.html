@@ -1,0 +1,334 @@
+﻿<div class="specialites">
+
+  <!-- ══ Header ══════════════════════════════════════════════════════ -->
+  <div class="section-header">
+    <div class="header-row">
+      <div class="header-text">
+        <h2>Gestion des Spécialités Médicales</h2>
+        <p class="section-sub">
+          <span class="sub-count">{{ specialties.length }}</span>
+          spécialité{{ specialties.length !== 1 ? 's' : '' }} enregistrée{{ specialties.length !== 1 ? 's' : '' }} dans le système
+        </p>
+      </div>
+      <button class="btn-add" (click)="openAdd()">
+        <svg class="btn-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Nouvelle Spécialité
+      </button>
+    </div>
+  </div>
+
+  <!-- ══ Search toolbar ══════════════════════════════════════════════ -->
+  <div class="toolbar">
+    <div class="search-wrap">
+      <svg class="search-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input class="search-input" type="text" [(ngModel)]="searchTerm"
+        (input)="onSearch()" placeholder="Rechercher une spécialité..." />
+      @if (searchTerm) {
+        <button class="search-clear" (click)="searchTerm=''; onSearch()">✕</button>
+      }
+    </div>
+    <div class="toolbar-meta">
+      <span class="count-pill">{{ filtered.length }} / {{ specialties.length }}</span>
+    </div>
+  </div>
+
+  <!-- ══ Loading ══════════════════════════════════════════════════════ -->
+  @if (loading) {
+    <div class="loading-state">
+      <div class="spinner"></div>
+      <p>Chargement des spécialités...</p>
+    </div>
+  }
+
+  <!-- ══ Empty ════════════════════════════════════════════════════════ -->
+  @else if (filtered.length === 0) {
+    <div class="empty-section">
+      <div class="empty-illustration">
+        <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.5" width="64" height="64" opacity="0.4"><rect x="10" y="20" width="60" height="50" rx="8"/><path d="M25 20v-8a15 15 0 0 1 30 0v8"/><line x1="40" y1="38" x2="40" y2="52"/><line x1="33" y1="45" x2="47" y2="45"/></svg>
+      </div>
+      @if (searchTerm) {
+        <p class="empty-title">Aucun résultat pour « {{ searchTerm }} »</p>
+        <p class="empty-sub">Essayez un autre terme de recherche</p>
+      } @else {
+        <p class="empty-title">Aucune spécialité configurée</p>
+        <p class="empty-sub">Ajoutez la première spécialité médicale</p>
+        <button class="btn-add-empty" (click)="openAdd()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" width="16" height="16"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Ajouter une spécialité
+        </button>
+      }
+    </div>
+  }
+
+  <!-- ══ Specialty list ════════════════════════════════════════════== -->
+  @else {
+    <div class="spec-list">
+      @for (spec of filtered; track spec.id) {
+        <div class="spec-row" [class.active]="!!selectedDetail && selectedDetail.spec.id === spec.id"
+             (click)="openDetail(spec)">
+
+          <!-- Icon -->
+          <div class="spec-icon-wrap" [ngClass]="getSpecColorClass(spec.name)">
+            <span class="spec-icon-svg" [innerHTML]="getSpecSvg(spec.name)"></span>
+          </div>
+
+          <!-- Name / inline edit -->
+          <div class="spec-info">
+            @if (editingId === spec.id) {
+              <input class="edit-input" [(ngModel)]="editingName"
+                (keyup.enter)="saveEdit(spec)"
+                (keyup.escape)="cancelEdit()"
+                (click)="$event.stopPropagation()"
+                autofocus />
+            } @else {
+              <span class="spec-name">{{ spec.name }}</span>
+              <span class="spec-label">Spécialité médicale</span>
+            }
+          </div>
+
+          <!-- Doctor count -->
+          <div class="spec-stat">
+            <span class="stat-num">{{ spec.doctorCount ?? '—' }}</span>
+            <span class="stat-lbl">médecin{{ (spec.doctorCount ?? 0) !== 1 ? 's' : '' }}</span>
+          </div>
+
+          <!-- Actions -->
+          <div class="table-actions" (click)="$event.stopPropagation()">
+            @if (editingId === spec.id) {
+              <button class="action-btn btn-confirm" (click)="saveEdit(spec)"
+                [disabled]="editLoading" title="Enregistrer">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" width="15" height="15"><polyline points="20 6 9 17 4 12"/></svg>
+              </button>
+              <button class="action-btn btn-cancel-action" (click)="cancelEdit()" title="Annuler">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" width="15" height="15"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </button>
+            } @else {
+              <button class="action-btn btn-edit" (click)="startEdit(spec, $event)" title="Renommer">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+              </button>
+              <button class="action-btn btn-delete" (click)="remove(spec, $event)" title="Supprimer">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+              </button>
+            }
+          </div>
+
+          <!-- Chevron hint -->
+          <div class="row-chevron">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="14" height="14"><polyline points="9 18 15 12 9 6"/></svg>
+          </div>
+        </div>
+      }
+    </div>
+  }
+
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<!-- ══ Detail MODAL (centered) ══════════════════════════════════════ -->
+<!-- ══════════════════════════════════════════════════════════════════ -->
+@if (selectedDetail) {
+  <div class="modal-overlay detail-bg" (click)="closeDetail()">
+    <div class="detail-modal" (click)="$event.stopPropagation()">
+
+      <!-- Close -->
+      <button class="detail-close" (click)="closeDetail()" title="Fermer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" width="16" height="16"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+
+      <!-- Header -->
+      <div class="detail-modal-header">
+        <div class="detail-modal-icon" [ngClass]="getSpecColorClass(selectedDetail.spec.name)">
+          <span [innerHTML]="getSpecSvg(selectedDetail.spec.name)"></span>
+        </div>
+        <div class="detail-modal-title">
+          <h3>{{ selectedDetail.spec.name }}</h3>
+          <p>Spécialité médicale</p>
+        </div>
+        <!-- Edit / Delete inside modal -->
+        <div class="detail-modal-actions">
+          @if (editingId === selectedDetail.spec.id) {
+            <button class="action-btn btn-confirm" (click)="saveEdit(selectedDetail.spec)" [disabled]="editLoading" title="Enregistrer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" width="15" height="15"><polyline points="20 6 9 17 4 12"/></svg>
+            </button>
+            <button class="action-btn btn-cancel-action" (click)="cancelEdit()" title="Annuler">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" width="15" height="15"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          } @else {
+            <button class="action-btn btn-edit" (click)="startEditFromDetail(selectedDetail.spec, $event)" title="Renommer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            </button>
+            <button class="action-btn btn-delete" (click)="removeFromDetail(selectedDetail.spec, $event)" title="Supprimer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+            </button>
+          }
+        </div>
+      </div>
+      <!-- Inline edit input when editing from detail -->
+      @if (editingId === selectedDetail.spec.id) {
+        <div class="detail-edit-banner">
+          <input class="edit-input detail-edit-input" [(ngModel)]="editingName"
+            (keyup.enter)="saveEdit(selectedDetail.spec)"
+            (keyup.escape)="cancelEdit()"
+            autofocus />
+        </div>
+      }
+
+      @if (selectedDetail.loading) {
+        <div class="detail-loading">
+          <div class="spinner"></div>
+          <p>Chargement...</p>
+        </div>
+      } @else {
+
+        <!-- Stats -->
+        <div class="detail-stats-grid">
+          <div class="detail-stat-card">
+            <div class="dsc-icon dsc-teal">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" width="20" height="20"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div class="dsc-body">
+              <div class="dsc-value">{{ selectedDetail.doctors.length }}</div>
+              <div class="dsc-label">Médecins</div>
+            </div>
+          </div>
+          <div class="detail-stat-card">
+            <div class="dsc-icon dsc-amber">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" width="20" height="20"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+            <div class="dsc-body">
+              <div class="dsc-value">{{ selectedDetail.rdvThisMonth }}</div>
+              <div class="dsc-label">RDV ce mois</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Doctors list -->
+        <div class="detail-section">
+          <div class="detail-section-head">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="14" height="14"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            Médecins rattachés
+          </div>
+
+          @if (selectedDetail.doctors.length === 0) {
+            <div class="detail-empty-doctors">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" width="32" height="32" opacity="0.35"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+              <p>Aucun médecin rattaché à cette spécialité</p>
+            </div>
+          } @else {
+            <ul class="detail-doc-list">
+              @for (doc of selectedDetail.doctors; track doc.id) {
+                <li class="detail-doc-row">
+                  <div class="doc-avatar">{{ doc.nom.charAt(0).toUpperCase() }}</div>
+                  <div class="doc-info">
+                    <span class="doc-nom">{{ doc.nom }}</span>
+                    <span class="doc-email">{{ doc.email }}</span>
+                  </div>
+                  <span class="doc-badge" [class.doc-actif]="doc.statut === 'ACTIF'" [class.doc-inactif]="doc.statut !== 'ACTIF'">
+                    {{ doc.statut === 'ACTIF' ? 'Actif' : 'Inactif' }}
+                  </span>
+                  <button class="btn-voir-profil" (click)="viewDoctorProfile.emit(doc.id)" title="Voir profil">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                    Profil
+                  </button>
+                </li>
+              }
+            </ul>
+          }
+        </div>
+      }
+    </div>
+  </div>
+}
+
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<!-- ══ Add modal ═══════════════════════════════════════════════════ -->
+<!-- ══════════════════════════════════════════════════════════════════ -->
+@if (showAddModal) {
+  <div class="modal-overlay" (click)="closeAdd()">
+    <div class="modal-box" (click)="$event.stopPropagation()">
+      <div class="modal-head">
+        <div class="modal-head-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" width="18" height="18"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </div>
+        <h3>Nouvelle Spécialité</h3>
+      </div>
+      <div class="modal-field">
+        <label>Nom de la spécialité</label>
+        <input type="text" class="modal-input" [(ngModel)]="newSpecName"
+          placeholder="Ex: Cardiologie, Neurologie..." (keydown.enter)="addSpecialite()" autofocus />
+        @if (addError) { <p class="modal-error">{{ addError }}</p> }
+      </div>
+      <div class="modal-actions">
+        <button class="btn-modal-cancel" (click)="closeAdd()">Annuler</button>
+        <button class="btn-modal-confirm" (click)="addSpecialite()" [disabled]="saving">
+          @if (saving) { <span class="btn-spin"></span> }
+          {{ saving ? 'Ajout...' : 'Ajouter' }}
+        </button>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<!-- ══ Delete confirm modal ════════════════════════════════════════ -->
+<!-- ══════════════════════════════════════════════════════════════════ -->
+@if (showConfirmModal) {
+  <div class="modal-overlay" (click)="cancelDelete()">
+    <div class="modal-box modal-danger-box" (click)="$event.stopPropagation()">
+
+      <div class="modal-head">
+        <div class="modal-head-icon danger-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="18" height="18"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </div>
+        <h3>Supprimer la spécialité</h3>
+      </div>
+
+      <p class="confirm-spec-name">« {{ confirmSpecName }} »</p>
+
+      @if (loadingDoctors) {
+        <div class="confirm-loading">
+          <div class="spinner"></div>
+          <p>Vérification des médecins associés...</p>
+        </div>
+      } @else if (confirmDoctors.length > 0) {
+        <div class="confirm-warning-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="16" height="16"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/></svg>
+          <span><strong>{{ confirmDoctors.length }} médecin{{ confirmDoctors.length !== 1 ? 's' : '' }}</strong> seront affectés</span>
+        </div>
+        <ul class="doctor-list">
+          @for (doc of confirmDoctors; track doc.id) {
+            <li>
+              <div class="doc-avatar doc-avatar-sm">{{ doc.nom.charAt(0).toUpperCase() }}</div>
+              <div>
+                <div class="doc-name">{{ doc.nom }}</div>
+                <div class="doc-email">{{ doc.email }}</div>
+              </div>
+            </li>
+          }
+        </ul>
+        <div class="modal-actions modal-actions-stack">
+          <button class="btn-modal-cancel" (click)="cancelDelete()">Annuler</button>
+          <button class="btn-modal-warn" (click)="confirmDelete(false)" [disabled]="deleting">
+            Supprimer uniquement la spécialité
+          </button>
+          <button class="btn-modal-danger" (click)="confirmDelete(true)" [disabled]="deleting">
+            @if (deleting) { <span class="btn-spin"></span> }
+            Supprimer spécialité + médecins
+          </button>
+        </div>
+      } @else {
+        <p class="confirm-safe-msg">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" width="15" height="15"><polyline points="20 6 9 17 4 12"/></svg>
+          Aucun médecin rattaché — suppression sécurisée
+        </p>
+        <div class="modal-actions">
+          <button class="btn-modal-cancel" (click)="cancelDelete()">Annuler</button>
+          <button class="btn-modal-danger" (click)="confirmDelete(false)" [disabled]="deleting">
+            @if (deleting) { <span class="btn-spin"></span> }
+            Confirmer la suppression
+          </button>
+        </div>
+      }
+    </div>
+  </div>
+}

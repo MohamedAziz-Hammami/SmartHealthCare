@@ -1,0 +1,64 @@
+<form (ngSubmit)="onLogin()" class="login-form">
+
+  <!-- Form Header -->
+  <div class="form-header-section">
+    <h2>Bienvenue!</h2>
+    <p>Connectez-vous pour accéder à votre compte</p>
+  </div>
+
+  <!-- Email Field -->
+  <div class="form-group">
+    <label>Email <span class="required">*</span></label>
+    <input 
+      type="email" 
+      class="form-input" 
+      [(ngModel)]="email"
+      name="email"
+      placeholder="votre.email@exemple.com" 
+      required>
+  </div>
+
+  <!-- Password Field -->
+  <div class="form-group">
+    <label>Mot de passe <span class="required">*</span></label>
+    <div class="input-wrapper">
+      <input 
+        [type]="showPassword ? 'text' : 'password'" 
+        class="form-input" 
+        [(ngModel)]="password"
+        name="password"
+        placeholder="••••••••" 
+        required>
+      <span class="password-toggle" [class.toggle-visible]="showPassword" (click)="togglePassword()"></span>
+    </div>
+  </div>
+
+  <!-- Forgot Password Link -->
+  <div class="forgot-password">
+    <a (click)="goToForgotPassword()">Mot de passe oublié ?</a>
+  </div>
+
+  <!-- Error Message -->
+  <div *ngIf="successMessage" class="message success">
+    {{ successMessage }}
+  </div>
+
+  <div *ngIf="errorMessage" class="message error">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Submit Button -->
+  <button 
+    type="submit" 
+    class="btn-primary" 
+    [disabled]="!email || !password || isLoading">
+    <span class="btn-icon">🔐</span>
+    {{ isLoading ? 'Connexion en cours...' : 'Se connecter' }}
+  </button>
+
+  <!-- Switch to Signup -->
+  <div class="switch-link">
+    Pas encore inscrit ? <a (click)="goToSignup()">Créer un compte</a>
+  </div>
+
+</form>

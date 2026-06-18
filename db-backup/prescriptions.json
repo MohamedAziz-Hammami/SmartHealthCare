@@ -1,0 +1,542 @@
+[
+  {
+    "_id": {
+      "$oid": "6999dd758aa328455bdbafed"
+    },
+    "medecinId": "6999c417b8b42f8a98c70a5d",
+    "medecinNom": "emma watson",
+    "patientId": "699720b8d4670a84ed368891",
+    "patientNom": "Cristiano Ronaldo",
+    "rdvId": "6999dd1a8aa328455bdbafe9",
+    "medicaments": [
+      "amosiline"
+    ],
+    "posologie": "3 jour per fois",
+    "duree": "3 jour",
+    "notes": "svp",
+    "date": "2026-02-21",
+    "_class": "com.smarthealthcare1.backend.model.Prescription"
+  },
+  {
+    "_id": {
+      "$oid": "699a5525280738d2f6ec68ab"
+    },
+    "medecinId": "6994b6b581f552bfb07e3745",
+    "medecinNom": "slimen l abyeth",
+    "patientId": "6995e700136693456b3ab136",
+    "patientNom": "ayoub manai",
+    "rdvId": "699a5468280738d2f6ec68a3",
+    "medicaments": [
+      "Amoxiline 100mg"
+    ],
+    "posologie": "2x par jour (Midi) \u2014 \u00c0 jeun",
+    "duree": "1 mois",
+    "notes": "ss",
+    "date": "2026-02-22",
+    "_class": "com.smarthealthcare1.backend.model.Prescription"
+  },
+  {
+    "_id": {
+      "$oid": "699a64b5280738d2f6ec68b7"
+    },
+    "medecinId": "6994b6b581f552bfb07e3745",
+    "medecinNom": "slimen l abyeth",
+    "patientId": "699720b8d4670a84ed368891",
+    "patientNom": "Cristiano Ronaldo",
+    "rdvId": "699a6411280738d2f6ec68b3",
+    "medicaments": [
+      "Minoxidil 5mg"
+    ],
+    "posologie": "2x par jour (Midi, Nuit)",
+    "duree": "200 semaines",
+    "notes": "aoo",
+    "date": "2026-02-22",
+    "_class": "com.smarthealthcare1.backend.model.Prescription"
+  },
+  {
+    "_id": {
+      "$oid": "699a6641280738d2f6ec68c1"
+    },
+    "medecinId": "6999c1eeb8b42f8a98c70a54",
+    "medecinNom": "Scarlett johanson",
+    "patientId": "699720b8d4670a84ed368891",
+    "patientNom": "Cristiano Ronaldo",
+    "rdvId": "699a65f5280738d2f6ec68bd",
+    "medicaments": [
+      "bhb g"
+    ],
+    "posologie": "3x par jour (Midi) \u2014 Pendant les repas",
+    "duree": "4 semaines",
+    "notes": "ggg",
+    "date": "2026-02-22",
+    "_class": "com.smarthealthcare1.backend.model.Prescription"
+  },
+  {
+    "_id": {
+      "$oid": "699b2f7c190191843a67b322"
+    },
+    "medecinId": "699889a092f0f6298c217f8d",
+    "medecinNom": "anna hathway",
+    "patientId": "699b2da6190191843a67b314",
+    "patientNom": "Kilyan Mbappe",
+    "rdvId": "699b2e93190191843a67b31e",
+    "medicaments": [
+      "firalgon 2mg",
+      "dopamine 2mg",
+      "rr 2mg"
+    ],
+    "posologie": "2x par jour (Matin, Soir) \u2014 \u00c0 jeun",
+    "duree": "6 semaines",
+    "notes": "",
+    "date": "2026-02-22",
+    "_class": "com.smarthealthcare1.backend.model.Prescription"
+  },
+  {
+    "_id": {
+      "$oid": "699c65d80975c437534bd344"
+    },
+    "medecinId": "6999c417b8b42f8a98c70a5d",
+    "medecinNom": "emma watson",
+    "patientId": "699b2da6190191843a67b314",
+    "patientNom": "Kilyan Mbappe",
+    "rdvId": "699c63e50975c437534bd340",
+    "medicaments": [
+      "ezrz 40mg",
+      "ezrz 3mg"
+    ],
+    "posologie": "2x par jour (Matin, Soir) \u2014 Pendant les repas",
+    "duree": "4 semaines",
+    "notes": "dezdzedzd",
+    "date": "2026-02-23",
+    "_class": "com.smarthealthcare1.backend.model.Prescription"
+  },
+  {
+    "_id": {
+      "$oid": "699dbd624823812424cc8700"
+    },
+    "medecinId": "6994b6b581f552bfb07e3745",
+    "medecinNom": "slimen l abyeth",
+    "patientId": "699dbb144823812424cc86f9",
+    "patientNom": "Elaa manai",
+    "rdvId": "699dbc8a4823812424cc86fc",
+    "medicaments": [
+      "firalgon 20mg"
+    ],
+    "posologie": "2x par jour (Matin, Soir) \u2014 Avant les repas",
+    "duree": "10 jours",
+    "notes": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "date": "2026-02-24",
+    "_class": "com.smarthealthcare1.backend.model.Prescription"
+  },
+  {
+    "_id": {
+      "$oid": "699e416593e2d7adc22bc942"
+    },
+    "medecinId": "6994b6b581f552bfb07e3745",
+    "medecinNom": "slimen l abyeth",
+    "patientId": "699b2da6190191843a67b314",
+    "patientNom": "Kilyan Mbappe",
+    "rdvId": "699e3a0c93e2d7adc22bc93e",
+    "medicaments": [
+      "ddsv 54"
+    ],
+    "posologie": "2x par jour (Matin) \u2014 Avant les repas",
+    "duree": "3 jours",
+    "notes": "",
+    "date": "2026-02-25",
+    "_class": "com.smarthealthcare1.backend.model.Prescription"
+  },
+  {
+    "_id": {
+      "$oid": "699e4a4593e2d7adc22bc944"
+    },
+    "medecinId": "6994b6b581f552bfb07e3745",
+    "medecinNom": "slimen l abyeth",
+    "patientId": "699b2da6190191843a67b314",
+    "patientNom": "Kilyan Mbappe",
+    "rdvId": "699e3a0c93e2d7adc22bc93e",
+    "medicaments": [
+      "fdg"
+    ],
+    "posologie": "1x par jour (Midi) \u2014 Pendant les repas",
+    "duree": "7 jours",
+    "notes": "",
+    "date": "2026-02-25",
+    "_class": "com.smarthealthcare1.backend.model.Prescription"
+  },
+  {
+    "_id": {
+      "$oid": "699f028bdf5692596ec06bee"
+    },
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "patientId": "699720b8d4670a84ed368891",
+    "patientNom": "Cristiano Ronaldo",
+    "rdvId": "699f0241df5692596ec06bea",
+    "medicaments": [
+      "minoxidil 5%"
+    ],
+    "posologie": "2x par jour (Midi, Nuit)",
+    "duree": "8 mois",
+    "notes": "",
+    "date": "2026-02-25",
+    "_class": "com.smarthealthcare1.backend.model.Prescription"
+  },
+  {
+    "_id": {
+      "$oid": "69adabfd82d956439c8e127c"
+    },
+    "medecinId": "69ada96882d956439c8e1270",
+    "medecinNom": "Walter White",
+    "patientId": "699b2da6190191843a67b314",
+    "patientNom": "Kilyan Mbappe",
+    "rdvId": "69adaaed82d956439c8e1274",
+    "medicaments": [
+      "Methanphathamin 4g"
+    ],
+    "posologie": "3x par jour (Matin, Midi, Nuit)",
+    "duree": "7 semaines",
+    "notes": "ELLLLLLLLLLLLLLL CHI5555555555555555AAAAAAAAAAAAAAA",
+    "date": "2026-03-08",
+    "_class": "com.smarthealthcare1.backend.model.Prescription"
+  },
+  {
+    "_id": {
+      "$oid": "69b67a04ce902109531af6ee"
+    },
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "patientId": "6995e527136693456b3ab135",
+    "patientNom": "ayoub manai",
+    "rdvId": "69b67927ce902109531af6e6",
+    "medicaments": [
+      "HHHHHHH 5mg"
+    ],
+    "posologie": "2x par jour (Matin) \u2014 Avant les repas",
+    "duree": "7 jours",
+    "notes": ",,,",
+    "date": "2026-03-15",
+    "_class": "com.smarthealthcare1.backend.model.Prescription"
+  },
+  {
+    "_id": {
+      "$oid": "69b68bbfce902109531af6f0"
+    },
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "patientId": "6995f2c5136693456b3ab138",
+    "patientNom": "MOUHIB ALBOUCHI ",
+    "rdvId": "69987264a337823c654adbd3",
+    "medicaments": [
+      "hgoyu 650"
+    ],
+    "posologie": "2x par jour (Matin, Midi, Soir) \u2014 Apr\u00e8s les repas",
+    "duree": "5 jours",
+    "notes": "",
+    "date": "2026-03-15",
+    "_class": "com.smarthealthcare1.backend.model.Prescription"
+  },
+  {
+    "_id": {
+      "$oid": "69c30c5b3a011815bb69d8d9"
+    },
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "patientId": "69c2ba893dd01b6ded99b96a",
+    "patientNom": "fawzziiiiiiiii",
+    "rdvId": "69c30a3d3a011815bb69d8d5",
+    "medicaments": [
+      "dedede"
+    ],
+    "posologie": "1x par jour (Matin)",
+    "duree": "5 jours",
+    "notes": "deded",
+    "date": "2026-03-24",
+    "_class": "com.smarthealthcare1.backend.model.Prescription"
+  },
+  {
+    "_id": {
+      "$oid": "69cc21b3a4ce797397a04a5a"
+    },
+    "medecinId": "69ada96882d956439c8e1270",
+    "medecinNom": "Walter White",
+    "patientId": "699720b8d4670a84ed368891",
+    "patientNom": "Cristiano Ronaldo",
+    "rdvId": "69cc2105a4ce797397a04a56",
+    "medicaments": [
+      "Parfien ajmi  17"
+    ],
+    "posologie": "2x par jour (Nuit, Midi)",
+    "duree": "7 semaines",
+    "notes": "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+    "date": "2026-03-31",
+    "_class": "com.smarthealthcare1.backend.model.Prescription"
+  },
+  {
+    "_id": {
+      "$oid": "69cc2585a4ce797397a04a66"
+    },
+    "medecinId": "69ada96882d956439c8e1270",
+    "medecinNom": "Walter White",
+    "patientId": "699b2da6190191843a67b314",
+    "patientNom": "Kilyan Mbappe",
+    "rdvId": "69adaaed82d956439c8e1274",
+    "medicaments": [
+      ",, 4"
+    ],
+    "posologie": "1x par jour (Midi) \u2014 Apr\u00e8s les repas",
+    "duree": "7 jours",
+    "notes": ",,",
+    "date": "2026-03-31",
+    "_class": "com.smarthealthcare1.backend.model.Prescription"
+  },
+  {
+    "_id": {
+      "$oid": "69cc27cca4ce797397a04a6e"
+    },
+    "medecinId": "69ada96882d956439c8e1270",
+    "medecinNom": "Walter White",
+    "patientId": "699b2da6190191843a67b314",
+    "patientNom": "Kilyan Mbappe",
+    "rdvId": "69adaaed82d956439c8e1274",
+    "medicaments": [
+      "hh"
+    ],
+    "posologie": "1x par jour (Matin) \u2014 Avant les repas",
+    "duree": "7 jours",
+    "notes": ";",
+    "date": "2026-03-31",
+    "_class": "com.smarthealthcare1.backend.model.Prescription"
+  },
+  {
+    "_id": {
+      "$oid": "69d381791f219b442df33985"
+    },
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "patientId": "699720b8d4670a84ed368891",
+    "patientNom": "Cristiano Ronaldo",
+    "rdvId": "69cc704dea032a5014a1c892",
+    "medicaments": [
+      "gffifo 5"
+    ],
+    "posologie": "2x par jour (Matin, Midi) \u2014 Pendant les repas",
+    "duree": "14 jours",
+    "notes": "hhhhhhhhhhhhh",
+    "date": "2026-04-06",
+    "_class": "com.smarthealthcare1.backend.model.Prescription"
+  },
+  {
+    "_id": {
+      "$oid": "69d4cc67c5e6cb6dcd7d0915"
+    },
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "patientId": "6996fe76f46f3bdafcdba731",
+    "patientNom": "Nadhem Ochi",
+    "rdvId": "6997103aff4201f70fb3a58e",
+    "medicaments": [
+      "hvhg 50"
+    ],
+    "posologie": "2x par jour (Matin, Midi) \u2014 Pendant les repas",
+    "duree": "17 semaines",
+    "notes": "hbv",
+    "date": "2026-04-07",
+    "_class": "com.smarthealthcare1.backend.model.Prescription"
+  },
+  {
+    "_id": {
+      "$oid": "69e4ecbdfa3a6507d636e24f"
+    },
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "patientId": "6996fe76f46f3bdafcdba731",
+    "patientNom": "Nadhem Ochi",
+    "rdvId": "6997103aff4201f70fb3a58e",
+    "medicaments": [
+      "testosturone 100"
+    ],
+    "posologie": "2x par jour (Midi, Nuit) \u2014 Pendant les repas",
+    "duree": "7 jours",
+    "notes": "",
+    "date": "2026-04-19",
+    "_class": "com.smarthealthcare1.backend.model.Prescription"
+  },
+  {
+    "_id": {
+      "$oid": "69eb66f46fe0f243e9cdc95a"
+    },
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "patientId": "6995f2c5136693456b3ab138",
+    "patientNom": "MOUHIB ALBOUCHI ",
+    "rdvId": "69987264a337823c654adbd3",
+    "medicaments": [
+      "khuugi 14"
+    ],
+    "posologie": "2x par jour (Matin, Soir) \u2014 Pendant les repas",
+    "duree": "7 jours",
+    "notes": "ghjgg",
+    "date": "2026-04-24",
+    "_class": "com.smarthealthcare1.backend.model.Prescription"
+  },
+  {
+    "_id": {
+      "$oid": "6a03baf7bdab8158034526b7"
+    },
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "patientId": "699b2da6190191843a67b314",
+    "patientNom": "Kilyan Mbappeee",
+    "rdvId": "6a036110c47b5c1ba769a6bf",
+    "type": "draft_suggestion",
+    "titre": "Ordonnance 2 - 13 mai 2026",
+    "medicaments": [
+      "Diosmine 500mg"
+    ],
+    "posologie": "2x par jour \u2014 Apres les repas",
+    "duree": "1 mois",
+    "notes": "- s'allonger \u00e0 plat et lever la jambe\n- utiliser des pommades\n- utiliser une compression veineuse\n- ne pas rester debout immobile trop longtemps",
+    "date": "2026-05-13",
+    "_class": "com.smarthealthcare1.backend.model.Prescription"
+  },
+  {
+    "_id": {
+      "$oid": "6a03d1e7eb04af42584a7e4c"
+    },
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "patientId": "699b2da6190191843a67b314",
+    "patientNom": "Kilyan Mbappeee",
+    "rdvId": "6a03d195eb04af42584a7e49",
+    "type": "draft_suggestion",
+    "titre": "DRAFT 2",
+    "medicaments": [
+      "Amlodipine 5mg"
+    ],
+    "posologie": "1x par jour \u2014 Apres les repas",
+    "duree": "1 mois",
+    "notes": "- pratiquer la m\u00e9ditation\n- prendre des bains de sel\n- r\u00e9duire le stress\n- dormir suffisamment",
+    "date": "2026-05-13",
+    "_class": "com.smarthealthcare1.backend.model.Prescription"
+  },
+  {
+    "_id": {
+      "$oid": "6a03eccceb04af42584a7e5c"
+    },
+    "medecinId": "69caf830700ff97ea6c05196",
+    "medecinNom": "Fede Valverde",
+    "patientId": "69c2ba893dd01b6ded99b96a",
+    "patientNom": "fawzziiiiiiiii",
+    "rdvId": "6a03ec7ceb04af42584a7e59",
+    "type": "draft_suggestion",
+    "titre": "FEEDEE 1",
+    "medicaments": [
+      "Aciclovir 400mg"
+    ],
+    "posologie": "3x par jour (Matin, Soir, Midi) \u2014 Apres les repas",
+    "duree": "7 jours",
+    "notes": "- utiliser du neem dans le bain\n- consommer des feuilles de neem\n- se faire vacciner\n- \u00e9viter les lieux publics",
+    "date": "2026-05-13",
+    "_class": "com.smarthealthcare1.backend.model.Prescription"
+  },
+  {
+    "_id": {
+      "$oid": "6a05fe7800287942aec67ae3"
+    },
+    "medecinId": "69fe2349fd29c33172510a8b",
+    "medecinNom": "Billy Butcher",
+    "patientId": "699b2da6190191843a67b314",
+    "patientNom": "Kilyan Mbappeee",
+    "rdvId": "6a036e8dc47b5c1ba769a6c3",
+    "type": "draft_suggestion",
+    "titre": "OR1",
+    "medicaments": [
+      "Om\u00e9prazole 20mg"
+    ],
+    "posologie": "2x par jour \u2014 Apres les repas",
+    "duree": "14 jours",
+    "notes": "- \u00e9viter les aliments gras et \u00e9pic\u00e9s\n- consommer des aliments probiotiques\n- \u00e9liminer le lait\n- limiter l'alcool",
+    "date": "2026-05-14",
+    "_class": "com.smarthealthcare1.backend.model.Prescription"
+  },
+  {
+    "_id": {
+      "$oid": "6a05fe9500287942aec67ae4"
+    },
+    "medecinId": "69fe2349fd29c33172510a8b",
+    "medecinNom": "Billy Butcher",
+    "patientId": "699b2da6190191843a67b314",
+    "patientNom": "Kilyan Mbappeee",
+    "rdvId": "6a036e8dc47b5c1ba769a6c3",
+    "type": "sent",
+    "medicaments": [
+      "Om\u00e9prazole 20mg"
+    ],
+    "posologie": "2x par jour \u2014 Avant les repas",
+    "duree": "14 jours",
+    "notes": "- \u00e9viter les aliments gras et \u00e9pic\u00e9s\n- consommer des aliments probiotiques\n- \u00e9liminer le lait\n- limiter l'alcool",
+    "date": "2026-05-14",
+    "_class": "com.smarthealthcare1.backend.model.Prescription"
+  },
+  {
+    "_id": {
+      "$oid": "6a065a28edcb50401f9f5831"
+    },
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "patientId": "6a065920edcb50401f9f5829",
+    "patientNom": "Hatem trabelssi ",
+    "rdvId": "6a06598aedcb50401f9f582c",
+    "type": "draft_suggestion",
+    "titre": "Ordoccnece Hatem",
+    "medicaments": [
+      "Amlodipine 5mg"
+    ],
+    "posologie": "1x par jour (Midi, Nuit) \u2014 Apres les repas",
+    "duree": "1 mois",
+    "notes": "- pratiquer la m\u00e9ditation\n- prendre des bains de sel\n- r\u00e9duire le stress\n- dormir suffisamment",
+    "date": "2026-05-15",
+    "_class": "com.smarthealthcare1.backend.model.Prescription"
+  },
+  {
+    "_id": {
+      "$oid": "6a06e98042d8d701e4bdee6d"
+    },
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "patientId": "699b2da6190191843a67b314",
+    "patientNom": "Kilyan Mbappee",
+    "rdvId": "6a06680cedcb50401f9f5838",
+    "type": "draft_suggestion",
+    "titre": "hh",
+    "medicaments": [
+      "Amlodipine 5mg"
+    ],
+    "posologie": "1x par jour \u2014 Apres les repas",
+    "duree": "1 mois",
+    "notes": "- pratiquer la m\u00e9ditation\n- prendre des bains de sel\n- r\u00e9duire le stress\n- dormir suffisamment",
+    "date": "2026-05-15",
+    "_class": "com.smarthealthcare1.backend.model.Prescription"
+  },
+  {
+    "_id": {
+      "$oid": "6a0701fc42d8d701e4bdeeda"
+    },
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "patientId": "699b2da6190191843a67b314",
+    "patientNom": "Kilyan Mbappee",
+    "rdvId": "6a06680cedcb50401f9f5838",
+    "type": "draft_suggestion",
+    "titre": "yry",
+    "medicaments": [
+      "Amlodipine 5mg"
+    ],
+    "posologie": "1x par jour (Midi) \u2014 Apres les repas",
+    "duree": "1 mois",
+    "notes": "- pratiquer la m\u00e9ditation\n- prendre des bains de sel\n- r\u00e9duire le stress\n- dormir suffisamment",
+    "date": "2026-05-15",
+    "_class": "com.smarthealthcare1.backend.model.Prescription"
+  }
+]

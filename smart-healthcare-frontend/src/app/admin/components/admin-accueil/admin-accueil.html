@@ -1,0 +1,198 @@
+<div class="admin-accueil">
+
+  <div class="accueil-header">
+    <div class="accueil-title-wrap">
+      <h2>📊 Tableau de bord</h2>
+      <p class="accueil-subtitle">Vue d'ensemble en temps réel de la plateforme</p>
+    </div>
+    <div class="last-refresh">
+      <span class="refresh-dot"></span>
+      Dernière mise à jour : {{ lastRefresh | date:'shortTime' }}
+    </div>
+  </div>
+
+  <!-- Stats principales -->
+  <div class="stats-row stats-main">
+    <div class="stat-card glass" (click)="goTo('users')">
+      <div class="stat-glow stat-glow-1"></div>
+      <div class="stat-content">
+        <div class="stat-icon-wrap si-users">👥</div>
+        <div class="stat-text">
+          <span class="stat-value">{{ stats?.totalUsers ?? 0 }}</span>
+          <span class="stat-label">Total Utilisateurs</span>
+          <span class="stat-hint">Tous rôles</span>
+        </div>
+      </div>
+    </div>
+    <div class="stat-card glass">
+      <div class="stat-glow stat-glow-2"></div>
+      <div class="stat-content">
+        <div class="stat-icon-wrap si-patients">🏥</div>
+        <div class="stat-text">
+          <span class="stat-value">{{ stats?.totalPatients ?? 0 }}</span>
+          <span class="stat-label">Patients</span>
+          <span class="stat-hint">Comptes actifs</span>
+        </div>
+      </div>
+    </div>
+    <div class="stat-card glass">
+      <div class="stat-glow stat-glow-3"></div>
+      <div class="stat-content">
+        <div class="stat-icon-wrap si-medecins">⚕️</div>
+        <div class="stat-text">
+          <span class="stat-value">{{ stats?.totalMedecins ?? 0 }}</span>
+          <span class="stat-label">Médecins</span>
+          <span class="stat-hint">Validés & actifs</span>
+        </div>
+      </div>
+    </div>
+    <div class="stat-card glass urgent" (click)="goTo('pending')" *ngIf="(stats?.pendingMedecins ?? 0) > 0">
+      <div class="stat-glow stat-glow-4"></div>
+      <div class="stat-content">
+        <div class="stat-icon-wrap si-pending">⏳</div>
+        <div class="stat-text">
+          <span class="stat-value highlight">{{ stats?.pendingMedecins ?? 0 }}</span>
+          <span class="stat-label">En attente</span>
+          <span class="stat-hint action">Cliquer pour traiter →</span>
+        </div>
+      </div>
+    </div>
+    <div class="stat-card glass" *ngIf="(stats?.pendingMedecins ?? 0) === 0">
+      <div class="stat-content">
+        <div class="stat-icon-wrap si-ok">✅</div>
+        <div class="stat-text">
+          <span class="stat-value ok">0</span>
+          <span class="stat-label">En attente</span>
+          <span class="stat-hint">Tout est traité</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RDV & activité -->
+  <div class="stats-row stats-rdv">
+    <div class="stat-card glass compact">
+      <div class="stat-content">
+        <div class="stat-icon-wrap si-rdv">📅</div>
+        <div class="stat-text">
+          <span class="stat-value">{{ stats?.totalRdv ?? 0 }}</span>
+          <span class="stat-label">Total RDV</span>
+        </div>
+      </div>
+    </div>
+    <div class="stat-card glass compact">
+      <div class="stat-content">
+        <div class="stat-icon-wrap si-today">🗓️</div>
+        <div class="stat-text">
+          <span class="stat-value">{{ stats?.rdvToday ?? 0 }}</span>
+          <span class="stat-label">Aujourd'hui</span>
+        </div>
+      </div>
+    </div>
+    <div class="stat-card glass compact">
+      <div class="stat-content">
+        <div class="stat-icon-wrap si-confirm">✅</div>
+        <div class="stat-text">
+          <span class="stat-value green">{{ stats?.rdvConfirmes ?? 0 }}</span>
+          <span class="stat-label">Confirmés</span>
+        </div>
+      </div>
+    </div>
+    <div class="stat-card glass compact">
+      <div class="stat-content">
+        <div class="stat-icon-wrap si-wait">⏳</div>
+        <div class="stat-text">
+          <span class="stat-value orange">{{ stats?.rdvEnAttente ?? 0 }}</span>
+          <span class="stat-label">En attente</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <!-- RDV par spécialité -->
+    <div class="card glass chart-card">
+      <div class="card-head">
+        <h3>📊 RDV par Spécialité</h3>
+        <span class="card-badge">Répartition</span>
+      </div>
+      <div *ngIf="(rdvBySpecialite || []).length === 0" class="empty-state">
+        <p>Aucune donnée disponible</p>
+      </div>
+      <div class="specialty-bars" *ngIf="(rdvBySpecialite || []).length > 0">
+        <div class="bar-row" *ngFor="let s of (rdvBySpecialite || []); let i = index">
+          <span class="bar-label">{{ s.specialite }}</span>
+          <div class="bar-track">
+            <div class="bar-fill" [style.width.%]="s.percentage || 0" [style.background]="getSpecialiteColor(i)"></div>
+          </div>
+          <span class="bar-count">{{ s.count }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Top médecins -->
+    <div class="card glass">
+      <div class="card-head">
+        <h3>🏆 Top Médecins</h3>
+        <span class="card-badge">Par activité</span>
+      </div>
+      <div *ngIf="(topMedecins || []).length === 0" class="empty-state">
+        <p>Aucune donnée disponible</p>
+      </div>
+      <div class="top-list" *ngIf="(topMedecins || []).length > 0">
+        <div class="top-item" *ngFor="let doc of (topMedecins || []); let i = index">
+          <div class="top-rank" [class.gold]="i===0" [class.silver]="i===1" [class.bronze]="i===2">{{ i + 1 }}</div>
+          <div class="top-avatar">{{ getInitials(doc.nom) }}</div>
+          <div class="top-info">
+            <strong>Dr. {{ doc.nom }}</strong>
+            <span>{{ doc.specialite }}</span>
+          </div>
+          <div class="top-meta">
+            <span class="top-patients">{{ doc.totalPatients }} patients</span>
+            <span class="top-rdv">{{ doc.totalRdv }} RDV</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Activité récente -->
+  <div class="card glass activity-card">
+    <div class="card-head">
+      <h3>🕐 Activité Récente</h3>
+      <button class="btn-link" (click)="goTo('users')">Voir tous les utilisateurs →</button>
+    </div>
+    <div *ngIf="(recentActivity || []).length === 0" class="empty-state">
+      <p>Aucune activité récente</p>
+    </div>
+    <div class="activity-list" *ngIf="(recentActivity || []).length > 0">
+      <div class="activity-item" *ngFor="let a of (recentActivity || [])">
+        <div class="activity-avatar">{{ getInitials(a.nom) }}</div>
+        <div class="activity-info">
+          <strong>{{ a.nom }}</strong>
+          <span>{{ a.email }}</span>
+        </div>
+        <span class="role-badge" [class]="getRoleBadgeClass(a.role)">{{ getRoleIcon(a.role) }} {{ a.role }}</span>
+        <span class="statut-badge" [class]="getStatutBadgeClass(a.statut)">{{ getStatutIcon(a.statut) }} {{ a.statut }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Demandes urgentes -->
+  <div class="card glass urgent-card" *ngIf="(pendingDoctors || []).length > 0">
+    <div class="card-head">
+      <h3>⚡ Demandes en attente</h3>
+      <button class="btn-primary-sm" (click)="goTo('pending')">Voir tout ({{ (pendingDoctors || []).length }}) →</button>
+    </div>
+    <div class="pending-preview">
+      <div class="pending-item" *ngFor="let d of (pendingDoctors || []).slice(0, 3)">
+        <div class="pending-avatar">{{ getInitials(d.nom) }}</div>
+        <div class="pending-info">
+          <strong>Dr. {{ d.nom }}</strong>
+          <span>{{ d.specialite }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>

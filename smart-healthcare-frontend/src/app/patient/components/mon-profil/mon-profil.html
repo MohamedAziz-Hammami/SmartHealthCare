@@ -1,0 +1,78 @@
+<div class="profil-container">
+
+  <div class="profil-header-card">
+    <div class="avatar-circle">{{ getInitials() }}</div>
+    <div class="profil-title">
+      <h2>{{ profil.nom }}</h2>
+      <p>{{ profil.role }}</p>
+      <span class="statut-badge">✔️ Compte Actif</span>
+    </div>
+    <button class="btn-edit" (click)="startEdit()" *ngIf="!editMode">
+      ✏️ Modifier le Profil
+    </button>
+  </div>
+
+  <!-- VIEW MODE -->
+  <div class="info-grid" *ngIf="!editMode">
+    <div class="info-card">
+      <h4>👤 Informations Personnelles</h4>
+      <div class="info-row">
+        <span class="info-label">Nom complet</span>
+        <span class="info-value">{{ profil.nom }}</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Email</span>
+        <span class="info-value">{{ profil.email }}</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Téléphone</span>
+        <span class="info-value">{{ profil.telephone || 'Non renseigné' }}</span>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h4>🏥 Informations Médicales</h4>
+      <div class="info-row">
+        <span class="info-label">Groupe Sanguin</span>
+        <span class="info-value">{{ profil.groupeSanguin }}</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Allergies</span>
+        <span class="info-value">{{ profil.allergies || 'Aucune' }}</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Antécédents</span>
+        <span class="info-value">{{ profil.antecedents || 'Aucun' }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- EDIT MODE -->
+  <div class="edit-grid" *ngIf="editMode">
+    <div class="edit-card">
+      <label class="edit-label">Nom complet</label>
+      <input class="edit-input" [(ngModel)]="profil.nom"/>
+    </div>
+    <div class="edit-card">
+      <label class="edit-label">Email</label>
+      <input class="edit-input" [(ngModel)]="profil.email"/>
+    </div>
+    <div class="edit-card">
+      <label class="edit-label">Téléphone</label>
+      <input class="edit-input" [(ngModel)]="profil.telephone"/>
+    </div>
+    <div class="edit-card">
+      <label class="edit-label">Groupe Sanguin</label>
+      <input class="edit-input" [(ngModel)]="profil.groupeSanguin"/>
+    </div>
+    <div class="edit-card">
+      <label class="edit-label">Allergies</label>
+      <input class="edit-input" [(ngModel)]="profil.allergies"/>
+    </div>
+    <div class="edit-card">
+      <label class="edit-label">Antécédents</label>
+      <input class="edit-input" [(ngModel)]="profil.antecedents"/>
+    </div>
+  </div>
+
+</div>

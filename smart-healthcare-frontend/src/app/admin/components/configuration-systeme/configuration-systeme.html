@@ -1,0 +1,197 @@
+<div class="configuration-systeme">
+  <div class="section-header">
+    <h2>⚙️ Configuration Système</h2>
+    <p class="section-sub">Paramètres généraux de la plateforme</p>
+  </div>
+
+  <div class="config-grid">
+    <!-- Section 1 : Règles et Limites -->
+    <div class="config-card glass">
+      <h3>📅 Règles des Rendez-vous & Limites</h3>
+
+      <div class="form-group">
+        <div class="header-with-value">
+          <label>Délai d'annulation minimum</label>
+          <span class="value-badge">{{ config.delaiAnnulation }}h</span>
+        </div>
+        <input type="range" [(ngModel)]="config.delaiAnnulation" min="1" max="72" class="range-slider">
+        <div class="quick-pills">
+          <button (click)="setDelaiAnnulation(12)" [class.active]="config.delaiAnnulation===12">12h</button>
+          <button (click)="setDelaiAnnulation(24)" [class.active]="config.delaiAnnulation===24">24h</button>
+          <button (click)="setDelaiAnnulation(48)" [class.active]="config.delaiAnnulation===48">48h</button>
+        </div>
+        <p class="form-hint">Délai limite avant lequel un patient peut annuler son RDV.</p>
+      </div>
+
+      <div class="form-group mt-3">
+        <div class="header-with-value">
+          <label>Délai avant réservation</label>
+          <span class="value-badge">{{ config.delaiAvantPriseRdv }}h</span>
+        </div>
+        <input type="range" [(ngModel)]="config.delaiAvantPriseRdv" min="0" max="72" step="2" class="range-slider">
+        <div class="quick-pills">
+          <button (click)="setDelaiPrise(0)" [class.active]="config.delaiAvantPriseRdv===0">Immédiat</button>
+          <button (click)="setDelaiPrise(2)" [class.active]="config.delaiAvantPriseRdv===2">2h</button>
+          <button (click)="setDelaiPrise(12)" [class.active]="config.delaiAvantPriseRdv===12">12h</button>
+          <button (click)="setDelaiPrise(24)" [class.active]="config.delaiAvantPriseRdv===24">24h</button>
+        </div>
+        <p class="form-hint">Empêche les réservations à la toute dernière minute.</p>
+      </div>
+
+
+
+      <hr class="separator">
+
+      <div class="form-group">
+        <div class="header-with-value">
+          <label>Limite de RDV actifs par patient</label>
+          <span class="value-badge">{{ config.maxRdvActifsPatient }} RDV</span>
+        </div>
+        <div class="quick-pills">
+          <button (click)="setActifs(1)" [class.active]="config.maxRdvActifsPatient===1">1 RDV</button>
+          <button (click)="setActifs(2)" [class.active]="config.maxRdvActifsPatient===2">2 RDV</button>
+          <button (click)="setActifs(3)" [class.active]="config.maxRdvActifsPatient===3">3 RDV</button>
+          <button (click)="setActifs(5)" [class.active]="config.maxRdvActifsPatient===5">5 RDV</button>
+        </div>
+        <p class="form-hint">Politique anti-spam : Empêche un patient de monopoliser le planning.</p>
+      </div>
+    </div>
+
+    <!-- Section 2 : Horaires -->
+    <div class="config-card glass">
+      <h3>⏰ Horaires de la Clinique</h3>
+
+      <div class="time-inputs">
+        <div class="form-group">
+          <label>Heure d'ouverture</label>
+          <input type="time" [(ngModel)]="config.heureOuverture" class="form-control">
+        </div>
+        <div class="form-group">
+          <label>Heure de fermeture</label>
+          <input type="time" [(ngModel)]="config.heureFermeture" class="form-control">
+        </div>
+      </div>
+      <div class="error-text" *ngIf="!isTimeValid()">
+        ⚠️ L'heure de fermeture doit être après l'heure d'ouverture.
+      </div>
+
+      <div class="form-group mt-3">
+        <label>Jours actifs</label>
+        <div class="days-grid">
+          <label class="day-checkbox" *ngFor="let day of days">
+            <input type="checkbox" [(ngModel)]="config.joursActifs[day.key]">
+            <span class="day-label">{{ day.label }}</span>
+          </label>
+        </div>
+        <p class="form-hint">Les médecins ne pourront ajouter des disponibilités qu'entre ces horaires et ces jours.</p>
+      </div>
+
+      <hr class="separator mt-3 mb-3">
+
+      <div class="form-group">
+        <div class="header-with-value">
+          <label>Durée des Créneaux</label>
+          <span class="value-badge">{{ config.dureeCreneau }} min</span>
+        </div>
+        <div class="button-group">
+          <button *ngFor="let duration of durations"
+                  class="duration-btn"
+                  [class.active]="config.dureeCreneau === duration"
+                  (click)="config.dureeCreneau = duration">
+            {{ duration }} min
+          </button>
+        </div>
+        <p class="form-hint mt-2">Durée standard d'un rendez-vous. Affecte l'affichage des créneaux lors de la prise de RDV.</p>
+      </div>
+    </div>
+
+
+
+    <!-- Section 4 : Sanctions d'Absence -->
+    <div class="config-card glass">
+      <h3>⛔ Sanctions d'Absence</h3>
+      
+      <div class="form-group">
+        <div class="header-with-value">
+          <label>🚨 Tolérance d'absences</label>
+          <span class="danger-badge">{{ config.sanctionsAbsence || 3 }} absences</span>
+        </div>
+        <div class="quick-pills">
+          <button (click)="config.sanctionsAbsence = 1" [class.active]="config.sanctionsAbsence === 1">1</button>
+          <button (click)="config.sanctionsAbsence = 2" [class.active]="config.sanctionsAbsence === 2">2</button>
+          <button (click)="config.sanctionsAbsence = 3" [class.active]="config.sanctionsAbsence === 3">3</button>
+          <button (click)="config.sanctionsAbsence = 5" [class.active]="config.sanctionsAbsence === 5">5</button>
+        </div>
+        <p class="form-hint">Absences non justifiées avant suspension du compte.</p>
+      </div>
+
+      <div class="form-group" style="margin-top: 16px;">
+        <div class="header-with-value">
+          <label>⛔ Durée de la sanction</label>
+          <span class="value-badge">{{ config.dureeBlocageAbsence || 6 }} mois</span>
+        </div>
+        <div class="quick-pills">
+          <button (click)="config.dureeBlocageAbsence = 1" [class.active]="config.dureeBlocageAbsence === 1">1 mois</button>
+          <button (click)="config.dureeBlocageAbsence = 3" [class.active]="config.dureeBlocageAbsence === 3">3 mois</button>
+          <button (click)="config.dureeBlocageAbsence = 6" [class.active]="config.dureeBlocageAbsence === 6">6 mois</button>
+          <button (click)="config.dureeBlocageAbsence = 12" [class.active]="config.dureeBlocageAbsence === 12">12 mois</button>
+        </div>
+        <p class="form-hint">Durée pendant laquelle le patient ne pourra plus prendre de RDV.</p>
+      </div>
+    </div>
+
+    <!-- Section 5 : Maintenance -->
+    <div class="config-card glass maintenance-card" [class.maintenance-active]="config.modeMaintenance">
+      <h3>🛠️ Mode Maintenance</h3>
+      <div class="form-group">
+        <label class="toggle-switch">
+          <input type="checkbox" [(ngModel)]="config.modeMaintenance">
+          <span class="slider"></span>
+          <span class="toggle-label">Activer le mode maintenance</span>
+        </label>
+      </div>
+      <div class="form-group" *ngIf="config.modeMaintenance">
+        <div class="maintenance-banner">
+          ⚠️ Patients et médecins verront ce message à la connexion et ne pourront pas accéder à la plateforme.
+        </div>
+        <label>Message affiché aux utilisateurs</label>
+        <textarea [(ngModel)]="config.messageMaintenance" class="form-control" rows="3"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <div class="actions-footer">
+    <button class="btn-reset" (click)="resetConfig()">↺ Réinitialiser les valeurs par défaut</button>
+    <button class="btn-save" (click)="saveConfig()" [disabled]="!isTimeValid() || isSaving">
+      {{ isSaving ? 'Enregistrement...' : '💾 Enregistrer la configuration' }}
+    </button>
+  </div>
+
+  <div class="rgpd-note">
+    🛡️ Ces paramètres sont stockés globalement. Aucune donnée personnelle n'est concernée.
+  </div>
+
+  <div class="config-toast" *ngIf="toast" [class.success]="toast.type === 'success'" [class.error]="toast.type === 'error'">
+    {{ toast.message }}
+  </div>
+
+  <div class="modal-overlay" *ngIf="confirmModal" (click)="closeConfirmModal()">
+    <div class="confirm-modal glass" (click)="$event.stopPropagation()">
+      <div class="modal-header-icon">{{ confirmModal.icon }}</div>
+      <h3>{{ confirmModal.title }}</h3>
+      <p>{{ confirmModal.message }}</p>
+      <div class="changes-list" *ngIf="confirmModal.details && confirmModal.details.length > 0">
+        <h4>Modifications détectées :</h4>
+        <ul>
+          <li *ngFor="let detail of confirmModal.details">
+            <span class="change-bullet">•</span> {{ detail }}
+          </li>
+        </ul>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-cancel" (click)="closeConfirmModal()">Annuler</button>
+        <button class="btn-confirm" (click)="confirmModal.onConfirm()">Confirmer</button>
+      </div>
+    </div>
+  </div>
+</div>

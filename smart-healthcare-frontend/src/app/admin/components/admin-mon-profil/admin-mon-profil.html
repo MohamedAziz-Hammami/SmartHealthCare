@@ -1,0 +1,116 @@
+<div class="admin-profil">
+
+  <!-- Toast -->
+  <div *ngIf="toast" class="admin-toast" [class.toast-success]="toast.type==='success'" [class.toast-error]="toast.type==='error'">
+    {{ toast.message }}
+  </div>
+
+  <div class="section-header">
+    <h2>Mon Profil</h2>
+    <p class="section-sub">Informations de votre compte administrateur</p>
+  </div>
+
+  <div class="profil-card glass">
+    <div class="profil-header">
+      <div class="avatar-circle">{{ getInitials() }}</div>
+      <div class="profil-title">
+        <h3>{{ profil.nom || 'Administrateur' }}</h3>
+        <span class="role-badge">Administrateur</span>
+      </div>
+      <div class="profil-header-actions" *ngIf="!editMode">
+        <button class="admin-btn admin-btn-edit" (click)="startEdit()">✏️ Modifier</button>
+      </div>
+    </div>
+
+    <!-- VIEW MODE -->
+    <div class="profil-body" *ngIf="!editMode">
+      <div class="info-row"><span class="label">Email</span><span class="value">{{ profil.email || '—' }}</span></div>
+      <div class="info-row"><span class="label">Téléphone</span><span class="value">{{ profil.telephone || '—' }}</span></div>
+      <div class="security-admin-panel">
+        <div class="security-admin-card security-admin-primary">
+          <div class="security-admin-copy">
+            <span class="security-admin-kicker">Acces console</span>
+            <h4>Changer le mot de passe</h4>
+            <p>Securisez votre acces aux outils de supervision et de gestion globale.</p>
+          </div>
+          <button class="admin-btn admin-btn-pwd" (click)="openPasswordModal()">🔑 Changer le mot de passe</button>
+        </div>
+        <div class="security-admin-card security-admin-danger">
+          <div class="security-admin-copy">
+            <span class="security-admin-kicker">Action sensible</span>
+            <h4>Supprimer mon compte</h4>
+            <p>Fermez definitivement le compte administrateur et retirez l'acces a la console.</p>
+          </div>
+          <button class="admin-btn admin-btn-danger" (click)="openDeleteModal()">🗑️ Supprimer mon compte</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- EDIT MODE -->
+    <div class="profil-edit-form" *ngIf="editMode">
+      <div class="edit-field">
+        <label class="edit-label">Nom complet</label>
+        <input class="edit-input" [(ngModel)]="editData.nom" placeholder="Votre nom"/>
+      </div>
+      <div class="edit-field">
+        <label class="edit-label">Téléphone</label>
+        <input class="edit-input" [(ngModel)]="editData.telephone" placeholder="Téléphone"/>
+      </div>
+      <div class="edit-actions">
+        <button class="admin-btn admin-btn-save" (click)="saveEdit()">💾 Enregistrer</button>
+        <button class="admin-btn admin-btn-cancel" (click)="cancelEdit()">✖ Annuler</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Password Modal -->
+  <div class="modal-overlay" *ngIf="showPasswordModal" (click)="closePasswordModal()">
+    <div class="modal-box admin-modal-box" (click)="$event.stopPropagation()">
+      <h3>🔑 Changer le mot de passe</h3>
+      <div class="modal-field">
+        <label>Mot de passe actuel</label>
+        <div class="input-wrapper">
+          <input class="edit-input" [type]="showCurrentPassword ? 'text' : 'password'" [(ngModel)]="passwordData.currentPassword" placeholder="Mot de passe actuel"/>
+          <span class="password-toggle" [class.toggle-visible]="showCurrentPassword" (click)="togglePassword('current')"></span>
+        </div>
+      </div>
+      <div class="modal-field">
+        <label>Nouveau mot de passe</label>
+        <div class="input-wrapper">
+          <input class="edit-input" [type]="showNewPassword ? 'text' : 'password'" [(ngModel)]="passwordData.newPassword" placeholder="Nouveau mot de passe"/>
+          <span class="password-toggle" [class.toggle-visible]="showNewPassword" (click)="togglePassword('new')"></span>
+        </div>
+      </div>
+      <div class="modal-field">
+        <label>Confirmer</label>
+        <div class="input-wrapper">
+          <input class="edit-input" [type]="showConfirmPassword ? 'text' : 'password'" [(ngModel)]="passwordData.confirmPassword" placeholder="Confirmer"/>
+          <span class="password-toggle" [class.toggle-visible]="showConfirmPassword" (click)="togglePassword('confirm')"></span>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="admin-btn admin-btn-save" (click)="savePassword()">Enregistrer</button>
+        <button class="admin-btn admin-btn-cancel" (click)="closePasswordModal()">Annuler</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" *ngIf="showDeleteModal" (click)="closeDeleteModal()">
+    <div class="modal-box admin-modal-box admin-modal-danger" (click)="$event.stopPropagation()">
+      <h3>⚠️ Supprimer le compte</h3>
+      <p class="admin-modal-warning">Cette action supprimera definitivement votre compte administrateur et l'acces a la console.</p>
+      <div class="modal-field">
+        <label>Confirmez avec votre mot de passe</label>
+        <div class="input-wrapper">
+          <input class="edit-input" [type]="showDeletePassword ? 'text' : 'password'" [(ngModel)]="deletePassword" placeholder="Mot de passe"/>
+          <span class="password-toggle" [class.toggle-visible]="showDeletePassword" (click)="togglePassword('delete')"></span>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="admin-btn admin-btn-danger-solid" (click)="confirmDelete()">Supprimer definitivement</button>
+        <button class="admin-btn admin-btn-cancel" (click)="closeDeleteModal()">Annuler</button>
+      </div>
+    </div>
+  </div>
+
+</div>

@@ -1,0 +1,57 @@
+<div class="login-page" [class.signup-mode]="activeTab === 'signup'">
+
+  <!-- Animated Background -->
+  <div class="animated-bg">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="blob blob-4"></div>
+  </div>
+
+  <!-- Centered Card -->
+  <div class="login-card">
+
+    <!-- Brand Header -->
+    <div class="brand-header">
+      <div class="brand-logo">
+        <div class="cross-v"></div>
+        <div class="cross-h"></div>
+      </div>
+      <div class="brand-text">
+        <span class="brand-name">Smart<span class="brand-accent">Healthcare</span></span>
+        <span class="brand-tagline">Plateforme de Santé Intelligente</span>
+      </div>
+    </div>
+
+    <!-- Auth Tabs -->
+    <div class="auth-tabs">
+      <button class="tab-btn" [class.active]="activeTab === 'login'" (click)="switchTab('login')">
+        <span class="tab-icon">🔐</span>Se connecter
+      </button>
+      <button class="tab-btn" [class.active]="activeTab === 'signup'" (click)="switchTab('signup')">
+        <span class="tab-icon">✨</span>S'inscrire
+      </button>
+    </div>
+
+    <!-- Login Form -->
+    <div *ngIf="activeTab === 'login'" class="form-container">
+      <app-login-form
+        (switchToSignup)="switchTab('signup')"
+        (switchToForgot)="switchTab('forgot')">
+      </app-login-form>
+    </div>
+
+    <!-- Signup Form -->
+    <div *ngIf="activeTab === 'signup'" class="form-container">
+      <app-signup-form
+        (switchToLogin)="switchTab('login')">
+      </app-signup-form>
+    </div>
+
+    <!-- Forgot Password -->
+    <div *ngIf="activeTab === 'forgot'" class="form-container">
+      <app-password-form (switchToLogin)="switchTab('login')"></app-password-form>
+    </div>
+
+  </div>
+</div>

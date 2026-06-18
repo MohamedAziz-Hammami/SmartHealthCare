@@ -1,0 +1,46 @@
+<div class="content-section">
+  <div class="section-header">
+    <h3>🔍 Recherche de Médecins</h3>
+  </div>
+
+  <div class="filters">
+    <input type="text" class="filter-input" placeholder="🔍 Rechercher par spécialité..."
+      [(ngModel)]="searchSpecialite" (input)="filterMedecins()">
+    <input type="text" class="filter-input" placeholder="📍 Localisation..."
+      [(ngModel)]="searchLocation" (input)="filterMedecins()">
+  </div>
+
+  <div class="doctors-grid">
+    <div class="doctor-card" *ngFor="let medecin of filteredMedecins">
+
+      <div class="doctor-avatar" [style.background]="getAvatarGradient(medecin.nom)">
+        <div class="medical-cross">
+          <div class="cross-v"></div>
+          <div class="cross-h"></div>
+        </div>
+      </div>
+
+      <h4>Dr. {{ medecin.nom }}</h4>
+      <p class="doctor-specialty">{{ medecin.specialite || 'Médecine Générale' }}</p>
+
+      <div class="experience-badge">
+        <div class="experience-number">{{ medecin.anneesExperience || 0 }}</div>
+        <div class="experience-text">
+          <strong>ans</strong>
+          d'expérience
+        </div>
+      </div>
+
+      <div class="doctor-location">
+        📍 {{ medecin.adresseCabinet || 'Non précisé' }}
+      </div>
+
+      <button class="btn-primary" (click)="prendrRdv(medecin)">📅 Prendre RDV</button>
+    </div>
+
+    <div *ngIf="filteredMedecins.length === 0"
+         style="text-align:center; padding: 40px; color: #999; grid-column: 1/-1;">
+      <p>😔 Aucun médecin trouvé</p>
+    </div>
+  </div>
+</div>

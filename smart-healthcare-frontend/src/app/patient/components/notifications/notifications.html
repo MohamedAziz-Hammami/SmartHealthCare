@@ -1,0 +1,39 @@
+<div class="notif-container">
+  <div class="notif-header">
+    <div>
+      <h2>🔔 Notifications</h2>
+      <p class="notif-subtitle">{{ unreadCount }} notification(s) non lue(s)</p>
+    </div>
+    <button class="btn-mark-all" (click)="markAllAsRead()" *ngIf="unreadCount > 0">
+      ✓ Tout marquer comme lu
+    </button>
+  </div>
+
+  <div *ngIf="notifications.length === 0" class="empty-state">
+    <div class="empty-icon">🔔</div>
+    <h3>Aucune notification</h3>
+    <p>Vous n'avez pas encore de notifications</p>
+  </div>
+
+  <div class="notif-list">
+    <div class="notif-card" 
+         *ngFor="let notif of notifications"
+         [class.unread]="!notif.lu"
+         (click)="markAsRead(notif.id)">
+      
+      <div class="notif-icon-wrap" [class.bienvenue]="notif.type === 'BIENVENUE'"
+           [class.rdv]="notif.type === 'RDV_EN_ATTENTE'"
+           [class.confirme]="notif.type === 'RDV_CONFIRME'">
+        {{ getTypeIcon(notif.type) }}
+      </div>
+
+      <div class="notif-content">
+        <div class="notif-title">{{ notif.titre }}</div>
+        <div class="notif-message">{{ notif.message }}</div>
+        <div class="notif-time">{{ formatDate(notif.dateEnvoi) }}</div>
+      </div>
+
+      <div class="unread-dot" *ngIf="!notif.lu"></div>
+    </div>
+  </div>
+</div>

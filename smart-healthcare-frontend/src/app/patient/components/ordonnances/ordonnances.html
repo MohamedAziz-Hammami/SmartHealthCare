@@ -1,0 +1,279 @@
+<div class="ordonnances-container">
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- HEADER                                          -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div class="section-header">
+    <div class="header-left">
+      <div class="header-eyebrow">ESPACE PATIENT</div>
+      <h2>💊 Mes Ordonnances</h2>
+      <p>Toutes les ordonnances rédigées par vos médecins</p>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- STAT CARDS BAR                                  -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div class="stats-bar" *ngIf="!loading">
+    <div class="stat-card stat-total">
+      <div class="stat-card-glow"></div>
+      <span class="stat-num total-num">{{ totalOrdonnances }}</span>
+      <span class="stat-label">Total ordonnances</span>
+    </div>
+    <div class="stat-card stat-medecins">
+      <div class="stat-card-glow"></div>
+      <span class="stat-num medecins-num">{{ totalMedecins }}</span>
+      <span class="stat-label">Médecins différents</span>
+    </div>
+    <div class="stat-card stat-mois">
+      <div class="stat-card-glow"></div>
+      <span class="stat-num mois-num">{{ ordonnancesCeMois }}</span>
+      <span class="stat-label">Ordonnances ce mois</span>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- FILTER TOOLBAR                                  -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div class="filter-toolbar" *ngIf="!loading && ordonnances.length > 0">
+    <div class="filter-label">🔍 Filtrer par :</div>
+
+    <!-- Filter pills -->
+    <div class="filter-pills">
+      <button class="filter-pill" [class.active-recent]="filterMode === 'recent'" (click)="setFilter('recent')">
+        <span class="filter-pill-icon">🕐</span>
+        <span>Plus récentes</span>
+      </button>
+      <button class="filter-pill filter-pill-doctor" [class.active-doctor]="filterMode === 'by-doctor'"
+        (click)="setFilter('by-doctor')">
+        <span class="filter-pill-icon">👨‍⚕️</span>
+        <span>Par médecin</span>
+        <span class="filter-pill-badge" *ngIf="filterMode === 'by-doctor' && selectedDoctorFilter">1</span>
+      </button>
+    </div>
+
+    <!-- Doctor selector — Premium Grid Selection -->
+    <div class="doctor-selector" *ngIf="filterMode === 'by-doctor'">
+      <div class="ds-label">Choisir un médecin :</div>
+      <div class="doctor-selection-grid">
+        <div class="doctor-select-card" 
+             *ngFor="let doc of uniqueDoctors" 
+             [class.active]="selectedDoctorFilter === doc"
+             (click)="selectDoctor(doc)">
+          
+          <div class="card-icon-box" [innerHTML]="getSpecialtyIcon(getSpecialtyName(doc))"></div>
+          
+          <div class="card-info">
+            <div class="card-doc-name">Dr. {{ doc }}</div>
+            <div class="card-doc-specialty">{{ getSpecialtyName(doc) }}</div>
+          </div>
+
+          <div class="card-badge" *ngIf="countByDoctor(doc) > 0">
+            {{ countByDoctor(doc) }}
+          </div>
+        </div>
+      </div>
+      
+      <button class="ds-clear-btn" *ngIf="selectedDoctorFilter" (click)="selectedDoctorFilter = ''">
+        <span class="clear-icon">✕</span> Effacer le filtre
+      </button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- LOADING                                         -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div *ngIf="loading" class="loading-state">
+    <div class="spinner"></div>
+    <p>Chargement de vos ordonnances...</p>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- EMPTY                                           -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div *ngIf="!loading && ordonnances.length === 0" class="empty-state">
+    <div class="empty-icon">💊</div>
+    <h3>Aucune ordonnance pour le moment</h3>
+    <p>Vos ordonnances apparaîtront ici après vos consultations</p>
+  </div>
+
+  <!-- Empty filtered state (No matches found after picking a doctor) -->
+  <div
+    *ngIf="!loading && ordonnances.length > 0 && filterMode === 'by-doctor' && selectedDoctorFilter && filteredOrdonnances.length === 0"
+    class="empty-state">
+    <div class="empty-icon">🔍</div>
+    <h3>Aucune ordonnance trouvée</h3>
+    <p>Ce médecin n'a pas encore rédigé d'ordonnances pour vous.</p>
+  </div>
+
+  <!-- Instruction state (Waiting for doctor selection) -->
+  <div *ngIf="!loading && ordonnances.length > 0 && filterMode === 'by-doctor' && !selectedDoctorFilter"
+    class="empty-state instruction-state">
+    <div class="empty-icon">👨‍⚕️</div>
+    <h3>Sélectionnez un médecin</h3>
+    <p>Cliquez sur l'un des médecins ci-dessus pour voir ses ordonnances.</p>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- ORDONNANCES LIST                                -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div *ngIf="!loading && filteredOrdonnances.length > 0" class="ordonnances-list">
+
+    <!-- Results info strip -->
+    <div class="results-strip" *ngIf="filterMode === 'recent' || (filterMode === 'by-doctor' && selectedDoctorFilter)">
+
+      <span class="results-count">{{ filteredOrdonnances.length }} ordonnance(s)</span>
+      <span class="results-hint" *ngIf="filterMode === 'by-doctor' && selectedDoctorFilter">
+        — Dr. {{ selectedDoctorFilter }}
+      </span>
+      <span class="results-hint" *ngIf="filterMode === 'recent'">— triées par date</span>
+    </div>
+
+    <div class="ordonnance-card" *ngFor="let ord of filteredOrdonnances; let i = index"
+      [style.animation-delay]="(i * 0.05) + 's'" (click)="openDetail(ord)">
+
+      <div class="card-left">
+        <div class="pill-icon">💊</div>
+      </div>
+
+      <div class="card-body">
+        <div class="card-top-row">
+          <span class="doctor-name">Dr. {{ ord.medecinNom }}</span>
+          <span class="ord-date">{{ formatDate(ord.date) }}</span>
+        </div>
+        <div class="meds-preview">
+          <span class="med-chip" *ngFor="let m of ord.medicaments.slice(0, 3)">{{ m }}</span>
+          <span class="med-chip more" *ngIf="ord.medicaments.length > 3">+{{ ord.medicaments.length - 3 }}</span>
+        </div>
+        <div class="card-meta">
+          <span>⏰ {{ ord.posologie }}</span>
+          <span>📆 {{ ord.duree }}</span>
+        </div>
+      </div>
+
+      <div class="card-arrow">›</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- ORDONNANCE DETAIL MODAL                         -->
+<!-- ═══════════════════════════════════════════════ -->
+<div class="modal-overlay" *ngIf="selectedOrdonnance" (click)="closeDetail()">
+  <div class="modal-box" (click)="$event.stopPropagation()">
+
+    <!-- Modal Header (Compact & Floating) -->
+    <div class="modal-header">
+      <div class="modal-title-row">
+        <div class="modal-icon-container">
+          <div class="modal-pulse"></div>
+          <span class="modal-icon">💊</span>
+        </div>
+        <div>
+          <div class="modal-badge">SMARTHEALTHCARE</div>
+          <h2>Détails Ordonnance</h2>
+        </div>
+      </div>
+      <button class="btn-close-circle" (click)="closeDetail()">✕</button>
+    </div>
+
+    <!-- 📄 JAW-DROPPING MEDICAL DOCUMENT AREA -->
+    <div class="modal-body doc-canvas">
+
+      <!-- Main Info Row -->
+      <div class="doc-info-row">
+        <div class="doc-patient">
+          <label>PATIENT</label>
+          <div class="patient-name">Kilyan Mbappeée</div>
+          <div class="patient-meta">ID: SH-{{ patientId?.substring(0,6) || '29481' }}</div>
+        </div>
+        <div class="doc-date">
+          <label>DATE D'ÉMISSION</label>
+          <div class="date-val">{{ formatDate(selectedOrdonnance.date) }}</div>
+        </div>
+      </div>
+
+      <!-- Doctor Card (Simplified) -->
+      <div class="doc-doctor-card">
+        <div class="doc-avatar spec-avatar"
+          [innerHTML]="getSpecialtyIcon(selectedOrdonnance.specialite || 'Médecine Générale')">
+        </div>
+        <div class="doc-doctor-info">
+          <div class="doc-name">Dr. {{ selectedOrdonnance.medecinNom }}</div>
+          <div class="doc-spec">{{ selectedOrdonnance.specialite || 'Médecine Générale' }}</div>
+        </div>
+      </div>
+
+      <!-- Prescription Content -->
+      <div class="doc-content-section">
+        <div class="section-title">
+          <span class="st-icon">📦</span>
+          <span class="st-text">PRESCRIPTION MÉDICALE</span>
+        </div>
+
+        <div class="med-items-list">
+          <div class="med-modern-card" *ngFor="let m of selectedOrdonnance.medicaments; let i = index">
+            <!-- Header: Index + Name -->
+            <div class="med-card-header">
+              <div class="med-info-main">
+                <div class="med-number-tag">{{ i + 1 | number:'2.0' }}</div>
+                <div class="med-name">{{ m }}</div>
+              </div>
+            </div>
+
+            <!-- Meta Grid: Horizontal Pills -->
+            <div class="med-meta-grid">
+              <div class="med-pill">
+                <span class="mp-icon">⏰</span>
+                <div class="mp-content">
+                  <span class="mp-label">Posologie</span>
+                  <span class="mp-val">{{ selectedOrdonnance.posologie }}</span>
+                </div>
+              </div>
+              <div class="med-pill">
+                <span class="mp-icon">📆</span>
+                <div class="mp-content">
+                  <span class="mp-label">Durée</span>
+                  <span class="mp-val">{{ selectedOrdonnance.duree }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Notes Section -->
+      <div class="doc-notes-section" *ngIf="selectedOrdonnance.notes">
+        <div class="section-title">
+          <span class="st-icon">🖋️</span>
+          <span class="st-text">CONSIGNES DU MEDECIN</span>
+        </div>
+        <div class="notes-content pre-wrap">
+          {{ formatNotes(selectedOrdonnance.notes) }}
+        </div>
+      </div>
+
+      <!-- Digital Signature Footer -->
+      <div class="doc-footer">
+        <div class="digital-sign">
+          <div class="sign-line"></div>
+          <div class="sign-label">SIGNATURE ÉLECTRONIQUE SÉCURISÉE</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Modern Footer -->
+    <div class="doc-action-footer">
+      <button class="btn-action btn-secondary" (click)="closeDetail()">Fermer</button>
+      <button class="btn-action btn-primary" (click)="printOrdonnance()">
+        <span class="btn-icon">🖨️</span>
+        Imprimer l'ordonnance
+      </button>
+    </div>
+
+
+
+  </div>
+</div>

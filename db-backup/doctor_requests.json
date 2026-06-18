@@ -1,0 +1,68 @@
+[
+  {
+    "_id": {
+      "$oid": "6a0b4087eecbe278cae7c5cc"
+    },
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "type": "CONGE",
+    "details": {
+      "dateDebut": "2026-02-04",
+      "dateFin": "2026-04-02",
+      "motif": "svp docteur"
+    },
+    "status": "EN_ATTENTE",
+    "dateCreation": {
+      "$date": "2026-05-18T16:38:31.803Z"
+    },
+    "_class": "com.smarthealthcare1.backend.model.DoctorRequest"
+  },
+  {
+    "_id": {
+      "$oid": "6a0bc732b1bd76313a960670"
+    },
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "type": "CHANGEMENT_HORAIRE",
+    "details": {
+      "jour": "lundi",
+      "heureDebut": "01:00",
+      "heureFin": "23:00",
+      "applyMode": "cette_semaine",
+      "applyWeeks": 4,
+      "applyMonths": 1,
+      "dateDebutApp": "2026-05-25",
+      "dateFinApp": "2026-05-25",
+      "motif": ""
+    },
+    "status": "EN_ATTENTE",
+    "dateCreation": {
+      "$date": "2026-05-19T02:13:05.359Z"
+    },
+    "_class": "com.smarthealthcare1.backend.model.DoctorRequest"
+  },
+  {
+    "_id": {
+      "$oid": "6a0bc77eb1bd76313a960672"
+    },
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "type": "DEROGATION_HORAIRE",
+    "details": {
+      "jour": "samedi",
+      "heureDebut": "01:00",
+      "heureFin": "23:30",
+      "applyMode": "cette_semaine",
+      "applyWeeks": 4,
+      "applyMonths": 1,
+      "dateDebutApp": "2026-05-23",
+      "dateFinApp": "2026-05-23",
+      "motif": ""
+    },
+    "status": "EN_ATTENTE",
+    "dateCreation": {
+      "$date": "2026-05-19T02:14:22.990Z"
+    },
+    "_class": "com.smarthealthcare1.backend.model.DoctorRequest"
+  }
+]

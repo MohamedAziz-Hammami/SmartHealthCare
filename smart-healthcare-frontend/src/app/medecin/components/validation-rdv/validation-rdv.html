@@ -1,0 +1,676 @@
+<div class="validation-container">
+
+  <!-- HEADER -->
+  <div class="val-header">
+    <div class="val-header-left">
+      <div class="val-eyebrow">GESTION MÉDICALE</div>
+      <h2>Validation des Rendez-vous</h2>
+      <p class="val-subtitle">Gérez et suivez les demandes de consultation de vos patients</p>
+    </div>
+    <div class="header-stats">
+      <div class="hstat hstat-pending">
+        <span class="hstat-num pending-num">{{ pendingRdvs.length }}</span>
+        <span class="hstat-label">En attente</span>
+      </div>
+      <div class="hstat hstat-confirmed">
+        <span class="hstat-num confirmed-num">{{ confirmedRdvs.length }}</span>
+        <span class="hstat-label">Confirmés</span>
+      </div>
+      <div class="hstat hstat-annule">
+        <span class="hstat-num annule-num">{{ annuledRdvs.length }}</span>
+        <span class="hstat-label">Annulés</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs-row">
+    <div class="tab-btn" [class.active-pending]="activeTab === 'pending'" (click)="activeTab = 'pending'">
+      <span>⏳ En attente</span>
+      <span class="tab-badge" *ngIf="pendingRdvs.length > 0">{{ pendingRdvs.length }}</span>
+    </div>
+    <div class="tab-btn" [class.active-confirmed]="activeTab === 'confirmed'" (click)="activeTab = 'confirmed'">
+      <span>✅ Confirmés</span>
+      <span class="tab-badge confirmed-tab-badge" *ngIf="confirmedRdvs.length > 0">{{ confirmedRdvs.length }}</span>
+    </div>
+    <div class="tab-btn" [class.active-annules]="activeTab === 'annules'" (click)="activeTab = 'annules'">
+      <span>❌ Annulés</span>
+      <span class="tab-badge annule-tab-badge" *ngIf="annuledRdvs.length > 0">{{ annuledRdvs.length }}</span>
+    </div>
+  </div>
+
+  <!-- PENDING LIST -->
+  <div *ngIf="activeTab === 'pending'">
+    <div *ngIf="pendingRdvs.length === 0" class="empty-state">
+      <div class="empty-icon">🎉</div>
+      <h3>Aucune demande en attente</h3>
+      <p>Toutes les demandes ont été traitées</p>
+    </div>
+    <div class="rdv-list">
+      <ng-container *ngFor="let rdv of pendingRdvs; let i = index">
+
+        <!-- ════ REPORT PROPOSE CARD - EXACT PATIENT DEMANDE EN ATTENTE STYLE ════ -->
+        <div class="rdv-card report-propose-card" *ngIf="rdv.statut === 'REPORT_PROPOSE'"
+          [style.animation-delay]="(i * 0.05) + 's'" (click)="openDetail(rdv)">
+          <div class="rpc-orbit rpc-orbit-a"></div>
+          <div class="rpc-orbit rpc-orbit-b"></div>
+
+          <div class="rpc-spinner z-10">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+
+          <div class="rdv-info z-10">
+            <div class="rdv-status-chip report-propose-chip">⏳ EN ATTENTE DE RÉPONSE</div>
+            <h4>{{ rdv.patientNom }}</h4>
+            <div class="rdv-meta">
+              <span>🕐 {{ rdv.heure }}</span>
+              <span *ngIf="rdv.lieu">📍 {{ rdv.lieu }}</span>
+            </div>
+            <div class="rpc-msg">💬 Le patient a été informé de votre proposition. En attente de sa réponse.</div>
+          </div>
+
+          <div class="rdv-right z-10">
+            <div class="eta-capsule report-propose-eta">⏳ En attente</div>
+          </div>
+        </div>
+        <!-- ════ END REPORT PROPOSE CARD ════ -->
+
+        <!-- ════ REGULAR PENDING CARD ════ -->
+        <div class="rdv-card pending-card-pro" *ngIf="rdv.statut !== 'REPORT_PROPOSE'"
+          [style.animation-delay]="(i * 0.05) + 's'" (click)="openDetail(rdv)">
+          <div class="pending-orbit pending-orbit-a"></div>
+          <div class="pending-orbit pending-orbit-b"></div>
+
+          <div class="rdv-date-block z-10"
+            style="border-color: rgba(245,158,11,0.4); background: rgba(0,0,0,0.5); box-shadow: 0 0 16px rgba(245,158,11,0.15);">
+            <div class="rdv-day" style="color: #fcd34d;">{{ formatDateShort(rdv.date).day }}</div>
+            <div class="rdv-month" style="color: #fde68a;">{{ formatDateShort(rdv.date).month }}</div>
+          </div>
+
+          <div class="rdv-info z-10">
+            <div class="rdv-status-chip pending-chip">DEMANDE EN ATTENTE</div>
+            <h4>{{ rdv.patientNom }}</h4>
+            <div class="rdv-meta">
+              <span>🕐 {{ rdv.heure }}</span>
+              <span *ngIf="rdv.lieu">📍 {{ rdv.lieu }}</span>
+            </div>
+            <p class="rdv-motif">💬 Le patient attend votre validation pour ce rendez-vous.</p>
+          </div>
+
+          <div class="rdv-right z-10" (click)="$event.stopPropagation()">
+            <div class="eta-capsule eta-yellow">{{ getRdvEta(rdv) }}</div>
+            <div class="action-buttons">
+              <button class="btn-round-ok" (click)="confirmer(rdv)" title="Confirmer">✓</button>
+              <button class="btn-round-no" (click)="annulerAndClose(rdv)" title="Refuser">✗</button>
+            </div>
+          </div>
+        </div>
+        <!-- ════ END REGULAR PENDING CARD ════ -->
+
+      </ng-container>
+    </div>
+  </div>
+
+  <!-- CONFIRMED LIST -->
+  <div *ngIf="activeTab === 'confirmed'">
+    <div *ngIf="confirmedRdvs.length === 0" class="empty-state">
+      <div class="empty-icon">📅</div>
+      <h3>Aucun rendez-vous confirmé</h3>
+      <p>Les rendez-vous confirmés apparaîtront ici</p>
+    </div>
+
+    <ng-container *ngIf="upcomingConfirmedRdvs.length > 0">
+      <div class="section-title">📅 À VENIR <span class="section-badge">{{ upcomingConfirmedRdvs.length }}</span></div>
+      <div class="rdv-list mb-4">
+        <div class="rdv-card heartbeat-card" *ngFor="let rdv of upcomingConfirmedRdvs; let i = index"
+          [style.animation-delay]="(i * 0.05) + 's'" (click)="openDetail(rdv)">
+          <div class="heartbeat-overlay">
+            <svg class="heartbeat-line" viewBox="0 0 500 100" preserveAspectRatio="none">
+              <polyline points="0,50 200,50 220,20 240,80 260,10 280,60 300,50 500,50"></polyline>
+            </svg>
+          </div>
+          <div class="rdv-date-block">
+            <div class="rdv-day">{{ formatDateShort(rdv.date).day }}</div>
+            <div class="rdv-month">{{ formatDateShort(rdv.date).month }}</div>
+          </div>
+          <div class="rdv-info z-10">
+            <div class="rdv-status-chip confirmed-chip">CONFIRMÉ</div>
+            <h4>{{ rdv.patientNom }}</h4>
+            <div class="rdv-meta">
+              <span>🕐 {{ rdv.heure }}</span>
+              <span *ngIf="rdv.lieu">📍 {{ rdv.lieu }}</span>
+            </div>
+          </div>
+          <div class="rdv-right z-10">
+            <div class="eta-capsule eta-green">{{ getRdvEta(rdv) }}</div>
+            <div class="detail-hint">Voir les détails →</div>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+
+    <ng-container *ngIf="pastConfirmedRdvs.length > 0">
+      <div class="section-title">🕘 PASSÉS <span class="section-badge">{{ pastConfirmedRdvs.length }}</span></div>
+      <div class="rdv-list">
+        <div class="rdv-card" [ngClass]="rdv.statut === 'ABSENT' ? 'rdv-annule' : 'rdv-past'" *ngFor="let rdv of pastConfirmedRdvs; let i = index"
+          [style.animation-delay]="(i * 0.05) + 's'" (click)="openDetail(rdv)">
+          <div class="rdv-date-block">
+            <div class="rdv-day">{{ formatDateShort(rdv.date).day }}</div>
+            <div class="rdv-month">{{ formatDateShort(rdv.date).month }}</div>
+          </div>
+          <div class="rdv-info">
+            <div class="rdv-status-chip past-chip" *ngIf="rdv.statut === 'CONFIRME'">PASSÉ</div>
+            <div class="rdv-status-chip" style="background: rgba(239, 68, 68, 0.2); color: #f87171; border-color: rgba(239, 68, 68, 0.4);" *ngIf="rdv.statut === 'ABSENT'">ABSENT</div>
+            <h4>{{ rdv.patientNom }}</h4>
+            <div class="rdv-meta">
+              <span>🕐 {{ rdv.heure }}</span>
+              <span *ngIf="rdv.lieu">📍 {{ rdv.lieu }}</span>
+            </div>
+          </div>
+          <div class="rdv-right" (click)="$event.stopPropagation()">
+            <div class="eta-capsule eta-past">{{ getRdvEta(rdv) }}</div>
+            <button class="btn-absent" 
+                    [disabled]="rdv.statut === 'ABSENT'"
+                    [style.filter]="rdv.statut === 'ABSENT' ? 'grayscale(100%)' : 'none'"
+                    [style.opacity]="rdv.statut === 'ABSENT' ? '0.5' : '1'"
+                    [style.cursor]="rdv.statut === 'ABSENT' ? 'not-allowed' : 'pointer'"
+                    (click)="rdv.statut !== 'ABSENT' && openAbsenceModal(rdv)" 
+                    title="Signaler une absence">
+              🚨 Signaler l'absence
+            </button>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+  </div>
+
+  <!-- ANNULÉS LIST -->
+  <div *ngIf="activeTab === 'annules'">
+    <div *ngIf="annuledRdvs.length === 0" class="empty-state">
+      <div class="empty-icon">🗑️</div>
+      <h3>Aucun rendez-vous annulé</h3>
+      <p>L'historique des annulations est vide</p>
+    </div>
+    <div class="rdv-list">
+      <div class="rdv-card rdv-annule" *ngFor="let rdv of annuledRdvs; let i = index"
+        [style.animation-delay]="(i * 0.05) + 's'" (click)="openDetail(rdv)">
+        <div class="rdv-date-block">
+          <div class="rdv-day">{{ formatDateShort(rdv.date).day }}</div>
+          <div class="rdv-month">{{ formatDateShort(rdv.date).month }}</div>
+        </div>
+        <div class="rdv-info">
+          <div class="rdv-status-chip annule-chip">RENDEZ-VOUS ANNULÉ</div>
+          <h4>{{ rdv.patientNom }}</h4>
+          <div class="rdv-meta">
+            <span>🕐 {{ rdv.heure }}</span>
+            <span *ngIf="rdv.lieu">📍 {{ rdv.lieu }}</span>
+          </div>
+          <p class="rdv-motif" *ngIf="rdv.motif">💬 {{ rdv.motif }}</p>
+        </div>
+        <div class="rdv-right">
+          <div class="status-pill annule-pill">✗ Annulé</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════ DETAIL MODAL v2 ══════════════════════ -->
+<div class="rdv-modal-overlay" *ngIf="selectedRdv" (click)="closeDetail()">
+  <div class="rdv-modal modal-v2" (click)="$event.stopPropagation()">
+
+    <!-- HEADER -->
+    <div class="mv2-header">
+      <div class="mv2-header-left">
+        <div class="mv2-eyebrow">DOSSIER RENDEZ-VOUS</div>
+        <h2 class="mv2-title">Détails de Consultation</h2>
+      </div>
+      <button class="mv2-close" (click)="closeDetail()">✕</button>
+    </div>
+
+    <!-- PATIENT BANNER -->
+    <div class="mv2-patient-banner">
+      <div class="mv2-avatar"
+        [class.mv2-av-pending]="selectedRdv.statut==='EN_ATTENTE'"
+        [class.mv2-av-confirmed]="selectedRdv.statut==='CONFIRME'"
+        [class.mv2-av-report]="selectedRdv.statut==='REPORT_PROPOSE'"
+        [class.mv2-av-annule]="selectedRdv.statut==='ANNULE'">
+        {{ selectedRdv.patientNom?.charAt(0)?.toUpperCase() || 'P' }}
+      </div>
+      <div class="mv2-patient-info">
+        <div class="mv2-patient-name">{{ selectedRdv.patientNom }}</div>
+        <div class="mv2-patient-sub">Patient · Fiche détaillée</div>
+      </div>
+      <div class="mv2-status-pill"
+        [class.mv2-pill-pending]="selectedRdv.statut==='EN_ATTENTE'"
+        [class.mv2-pill-confirmed]="selectedRdv.statut==='CONFIRME'"
+        [class.mv2-pill-report]="selectedRdv.statut==='REPORT_PROPOSE'"
+        [class.mv2-pill-annule]="selectedRdv.statut==='ANNULE'">
+        {{ selectedRdv.statut === 'EN_ATTENTE' ? '⏳ En attente' :
+           selectedRdv.statut === 'CONFIRME'   ? '✅ Confirmé' :
+           selectedRdv.statut === 'REPORT_PROPOSE' ? '⏳ Report proposé' : '❌ Annulé' }}
+      </div>
+    </div>
+
+    <!-- QUICK ACTION LINKS (📄 / 💊) -->
+    <div class="mv2-links">
+      <button class="mv2-link mv2-link-blue" (click)="goToDossier(selectedRdv.patientId, selectedRdv.patientNom)">
+        <div class="mv2-link-ico">📄</div>
+        <div class="mv2-link-body">
+          <span class="mv2-link-title">Voir dossier du patient</span>
+          <span class="mv2-link-sub">Dossier médical complet</span>
+        </div>
+        <span class="mv2-link-arr">→</span>
+      </button>
+      <button class="mv2-link mv2-link-pink" (click)="goToPrescription(selectedRdv.patientId, selectedRdv.patientNom)">
+        <div class="mv2-link-ico">💊</div>
+        <div class="mv2-link-body">
+          <span class="mv2-link-title">Voir prescription</span>
+          <span class="mv2-link-sub">Traitements et historique</span>
+        </div>
+        <span class="mv2-link-arr">→</span>
+      </button>
+    </div>
+
+    <!-- INFO CHIPS (Date / Heure / Lieu) -->
+    <div class="mv2-chips">
+      <div class="mv2-chip">
+        <div class="mv2-chip-lbl">📅 DATE</div>
+        <div class="mv2-chip-val">{{ formatDate(selectedRdv.statut==='REPORT_PROPOSE' ? selectedRdv.oldDate : selectedRdv.date) }}</div>
+      </div>
+      <div class="mv2-chip">
+        <div class="mv2-chip-lbl">🕐 HEURE</div>
+        <div class="mv2-chip-val">{{ (selectedRdv.statut==='REPORT_PROPOSE' ? selectedRdv.oldHeure : selectedRdv.heure) || '—' }}</div>
+      </div>
+      <div class="mv2-chip" *ngIf="selectedRdv.lieu">
+        <div class="mv2-chip-lbl">📍 LIEU</div>
+        <div class="mv2-chip-val">{{ selectedRdv.lieu }}</div>
+      </div>
+    </div>
+
+    <!-- REPORT PROPOSE BLOCK -->
+    <div class="mv2-report" *ngIf="selectedRdv.statut==='REPORT_PROPOSE'">
+      <div class="mv2-report-top">
+        <div class="mv2-report-ico">
+          <svg class="mv2-spin-svg" viewBox="0 0 50 50">
+            <circle class="mv2-spin-path" cx="25" cy="25" r="20" fill="none" stroke-width="4"></circle>
+          </svg>
+        </div>
+        <div class="mv2-report-texts">
+          <div class="mv2-report-title">En attente de réponse du patient</div>
+          <div class="mv2-report-desc">Vous avez proposé un nouveau créneau. Le patient doit accepter ou refuser cette proposition.</div>
+        </div>
+      </div>
+      <div class="mv2-compare">
+        <div class="mv2-cmp-box mv2-cmp-old">
+          <div class="mv2-cmp-lbl">PRÉCÉDEMMENT PRÉVU</div>
+          <div class="mv2-cmp-val">Consultation avec<br><strong>{{ selectedRdv.patientNom }}</strong></div>
+        </div>
+        <div class="mv2-cmp-arrow">→</div>
+        <div class="mv2-cmp-box mv2-cmp-new">
+          <div class="mv2-cmp-lbl">NOUVELLE DATE PROPOSÉE</div>
+          <div class="mv2-cmp-val mv2-cmp-gold">✨ {{ formatDate(selectedRdv.date) }} à {{ selectedRdv.heure }}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MOTIF / NOTES -->
+    <div class="mv2-note" *ngIf="selectedRdv.motif">
+      <div class="mv2-note-lbl">💬 Motif</div>
+      <div class="mv2-note-txt">{{ selectedRdv.motif }}</div>
+    </div>
+    <div class="mv2-note" *ngIf="selectedRdv.notes">
+      <div class="mv2-note-lbl">📝 Notes</div>
+      <div class="mv2-note-txt">{{ selectedRdv.notes }}</div>
+    </div>
+
+    <!-- ACTIONS: EN_ATTENTE -->
+    <div class="mv2-actions" *ngIf="selectedRdv.statut==='EN_ATTENTE' && !isPastRdvDateTime(selectedRdv)">
+      <button class="mv2-btn mv2-btn-confirm" (click)="confirmerAndClose(selectedRdv)">
+        <div class="mv2-btn-circle mv2-c-green">✓</div>
+        <div class="mv2-btn-body">
+          <strong>Confirmer le rendez-vous</strong>
+          <small>Valider ce créneau maintenant</small>
+        </div>
+      </button>
+      <button class="mv2-btn mv2-btn-reject" (click)="annulerAndClose(selectedRdv)">
+        <div class="mv2-btn-circle mv2-c-red">✗</div>
+        <div class="mv2-btn-body">
+          <strong>Refuser</strong>
+          <small>Proposer une alternative</small>
+        </div>
+      </button>
+    </div>
+
+    <!-- ACTIONS: CONFIRME -->
+    <div class="mv2-actions" *ngIf="selectedRdv.statut==='CONFIRME' && !isPastRdvDateTime(selectedRdv)">
+      <button class="mv2-btn mv2-btn-reject mv2-btn-full" (click)="annulerAndClose(selectedRdv)">
+        <div class="mv2-btn-circle mv2-c-red">✗</div>
+        <div class="mv2-btn-body">
+          <strong>Annuler ce rendez-vous</strong>
+          <small>Cette action est irréversible</small>
+        </div>
+      </button>
+    </div>
+
+    <!-- STATUS BANNERS -->
+    <div class="mv2-done mv2-done-green" *ngIf="selectedRdv.statut==='CONFIRME' && isPastRdvDateTime(selectedRdv)">
+      <div style="display:flex; justify-content:space-between; align-items:center; width:100%">
+        <span>✅ Ce rendez-vous est passé</span>
+        <button class="btn-absent" 
+                [disabled]="selectedRdv.statut === 'ABSENT'"
+                [style.filter]="selectedRdv.statut === 'ABSENT' ? 'grayscale(100%)' : 'none'"
+                [style.opacity]="selectedRdv.statut === 'ABSENT' ? '0.5' : '1'"
+                [style.cursor]="selectedRdv.statut === 'ABSENT' ? 'not-allowed' : 'pointer'"
+                (click)="selectedRdv.statut !== 'ABSENT' && openAbsenceModal(selectedRdv)">
+          🚨 Signaler l'absence
+        </button>
+      </div>
+    </div>
+    <div class="mv2-done mv2-done-red" *ngIf="selectedRdv.statut==='ANNULE'">
+      ❌ Ce rendez-vous a été annulé
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════ CANCEL CHOICE MODAL ══════════════════════ -->
+<div class="rdv-modal-overlay" *ngIf="showCancelChoiceModal" (click)="closeCancelChoice()">
+  <div class="premium-choice-modal" (click)="$event.stopPropagation()">
+    <div class="ambient-glow ag-red"></div>
+    <div class="ambient-glow ag-gold"></div>
+    <button class="choice-close-btn" (click)="closeCancelChoice()">✕</button>
+    <div class="choice-header">
+      <div class="ch-icon-wrapper">
+        <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2" fill="none"
+          stroke-linecap="round" stroke-linejoin="round" class="text-red-500">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+      </div>
+      <h3>Action requise</h3>
+      <p>Vous êtes sur le point de refuser ce rendez-vous. Que souhaitez-vous faire ?</p>
+    </div>
+    <div class="premium-choice-grid">
+      <button class="choice-card propose-choice" (click)="openProposeModal()">
+        <div class="cc-bg-layer"></div>
+        <div class="cc-content">
+          <div class="cc-icon gold-icon">📅</div>
+          <div class="cc-texts">
+            <div class="cc-title">Proposer nouveau créneau</div>
+            <div class="cc-desc">Maintenez le lien avec le patient en suggérant une date alternative depuis votre
+              planning.</div>
+          </div>
+          <div class="cc-arrow">→</div>
+        </div>
+      </button>
+      <button class="choice-card cancel-choice" (click)="confirmDefinitiveCancel()">
+        <div class="cc-bg-layer"></div>
+        <div class="cc-content">
+          <div class="cc-icon red-icon">✕</div>
+          <div class="cc-texts">
+            <div class="cc-title">Annuler définitivement</div>
+            <div class="cc-desc">Refuser sans proposer d'alternative. Le patient devra reprendre rendez-vous lui-même.
+            </div>
+          </div>
+        </div>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════ PROPOSE MODAL v2 ══════════════════════ -->
+<div class="rdv-modal-overlay" *ngIf="showProposeModal" (click)="closeProposeModal()">
+  <div class="ppm2-modal" (click)="$event.stopPropagation()">
+
+    <!-- HEADER -->
+    <div class="ppm2-header">
+      <div class="ppm2-header-left">
+        <div class="ppm2-eyebrow">REPORT DE RENDEZ-VOUS</div>
+        <h2 class="ppm2-title">Proposer une alternative</h2>
+        <div class="ppm2-patient-tag">
+          <span class="ppm2-pt-dot"></span>
+          Patient : <strong>{{ proposeTargetRdv?.patientNom }}</strong>
+        </div>
+      </div>
+      <button class="ppm2-close" (click)="closeProposeModal()">✕</button>
+    </div>
+
+    <!-- TWO-COLUMN BODY -->
+    <div class="ppm2-body">
+
+      <!-- LEFT: Calendar -->
+      <div class="ppm2-col-cal">
+        <div class="ppm2-col-label">📅 Sélectionner une date</div>
+        <div class="ppm2-cal">
+          <div class="ppm2-cal-nav">
+            <button class="ppm2-nav-btn" (click)="prevMonth()">
+              <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+            <div class="ppm2-month">{{ currentMonth | date:'MMMM yyyy':'':'fr' | uppercase }}</div>
+            <button class="ppm2-nav-btn" (click)="nextMonth()">
+              <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          </div>
+          <div class="ppm2-weekdays">
+            <div class="ppm2-wd">L</div><div class="ppm2-wd">M</div>
+            <div class="ppm2-wd">M</div><div class="ppm2-wd">J</div>
+            <div class="ppm2-wd">V</div><div class="ppm2-wd">S</div>
+            <div class="ppm2-wd">D</div>
+          </div>
+          <div class="ppm2-days">
+            <div class="ppm2-day"
+              *ngFor="let day of calendarDays"
+              [class.ppm2-empty]="day.empty"
+              [class.ppm2-past]="day.past"
+              [class.ppm2-sel]="day.dateString === selectedProposeDate"
+              (click)="selectProposeDate(day)">
+              <span *ngIf="!day.empty">{{ day.dayNum }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Slots + Message + Actions -->
+      <div class="ppm2-col-right">
+        <div class="ppm2-col-label">🕐 Créneaux disponibles</div>
+
+        <div class="ppm2-slots-panel">
+          <div class="ppm2-empty-state" *ngIf="!selectedProposeDate">
+            <div class="ppm2-es-ico">📅</div>
+            <div class="ppm2-es-txt">Sélectionnez une date dans le calendrier</div>
+          </div>
+          <div class="ppm2-empty-state" *ngIf="selectedProposeDate && availableSlots.length === 0">
+            <div class="ppm2-es-ico">∅</div>
+            <div class="ppm2-es-txt">Aucun créneau disponible pour cette date</div>
+          </div>
+          <div *ngIf="selectedProposeDate && availableSlots.length > 0">
+            <div *ngIf="getSlotsMatin().length > 0" class="ppm2-slot-group">
+              <div class="ppm2-slot-label">☀️ Matin</div>
+              <div class="ppm2-slot-grid">
+                <button class="ppm2-slot" *ngFor="let slot of getSlotsMatin()"
+                  [class.ppm2-slot-sel]="selectedSlot === slot"
+                  (click)="selectSlot(slot)">{{ slot }}</button>
+              </div>
+            </div>
+            <div *ngIf="getSlotsApresMidi().length > 0" class="ppm2-slot-group">
+              <div class="ppm2-slot-label">🌤️ Après-midi</div>
+              <div class="ppm2-slot-grid">
+                <button class="ppm2-slot" *ngFor="let slot of getSlotsApresMidi()"
+                  [class.ppm2-slot-sel]="selectedSlot === slot"
+                  (click)="selectSlot(slot)">{{ slot }}</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ppm2-summary" *ngIf="selectedSlot && selectedProposeDate">
+          ✅ Proposition choisie : <strong>{{ formatDate(selectedProposeDate) }} à {{ selectedSlot }}</strong>
+        </div>
+
+        <div class="ppm2-msg-wrap">
+          <div class="ppm2-msg-label">💬 Message au patient</div>
+          <textarea class="ppm2-textarea" [(ngModel)]="notePatient"
+            placeholder="Ex: Je ne serai pas disponible à la date initiale. Pouvez-vous accepter ce nouveau créneau ?">
+          </textarea>
+        </div>
+
+        <div class="ppm2-actions">
+          <button class="ppm2-btn-cancel" (click)="closeProposeModal()">Annuler</button>
+          <button class="ppm2-btn-submit" [disabled]="!selectedSlot" (click)="submitProposal()">
+            📤 Envoyer la proposition
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+<!-- TOAST -->
+
+<div class="toast-notif" *ngIf="toast" [class.toast-success]="toast.type === 'success'"
+  [class.toast-error]="toast.type === 'error'">
+  <div class="toast-title">{{ toast.title }}</div>
+  <div class="toast-msg">{{ toast.message }}</div>
+</div>
+
+<!-- ══════════════════════ ABSENCE MODAL ══════════════════════ -->
+<div class="rdv-modal-overlay" *ngIf="showAbsenceModal" (click)="closeAbsenceModal()">
+  <div class="absence-modal" (click)="$event.stopPropagation()">
+    <div class="am-glow"></div>
+
+    <!-- Header -->
+    <div class="am-header">
+      <div class="am-icon-ring">
+        <span class="am-icon">🚨</span>
+      </div>
+      <div class="am-header-text">
+        <div class="am-eyebrow">SIGNALEMENT D'ABSENCE</div>
+        <h2 class="am-title">Confirmer l'absence</h2>
+      </div>
+      <button class="am-close" (click)="closeAbsenceModal()">&#x2715;</button>
+    </div>
+
+    <!-- Patient info -->
+    <div class="am-patient-row" *ngIf="absenceModalRdv">
+      <div class="am-avatar">{{ absenceModalRdv.patientNom?.charAt(0)?.toUpperCase() || 'P' }}</div>
+      <div class="am-patient-info">
+        <div class="am-patient-name">{{ absenceModalRdv.patientNom }}</div>
+        <div class="am-patient-sub">
+          RDV du {{ absenceModalRdv.date }} à {{ absenceModalRdv.heure }}
+        </div>
+        <div class="am-history-tag" *ngIf="absenceModalData">
+          📊 Historique d'absences : <strong>{{ absenceModalData.historyCount }}</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- Strike info block -->
+    <div class="am-strike-block" *ngIf="absenceModalData">
+      <ng-container *ngIf="absenceModalData.currentStrikes < absenceModalData.maxStrikes">
+        <div class="am-strike-header warn">
+          <span class="am-strike-icon">⚠️</span>
+          <span>Avertissement — {{ absenceModalData.currentStrikes }}/{{ absenceModalData.maxStrikes }} absences</span>
+        </div>
+        <div class="am-strike-progress">
+          <div class="am-strike-bar">
+            <div class="am-strike-fill warn"
+              [style.width]="(absenceModalData.currentStrikes / absenceModalData.maxStrikes * 100) + '%'">
+            </div>
+          </div>
+          <span class="am-strike-label">{{ absenceModalData.maxStrikes - absenceModalData.currentStrikes }} absence(s) restante(s) avant la suspension</span>
+        </div>
+        <p class="am-strike-desc">En confirmant cette absence, le patient recevra son
+          <strong>{{ absenceModalData.currentStrikes }}e avertissement</strong>.
+          Après <strong>{{ absenceModalData.maxStrikes }}</strong> absences, son compte sera suspendu
+          pour <strong>{{ absenceModalData.banMonths }} mois</strong>.
+        </p>
+      </ng-container>
+      <ng-container *ngIf="absenceModalData.currentStrikes >= absenceModalData.maxStrikes">
+        <div class="am-strike-header ban">
+          <span class="am-strike-icon">⛔</span>
+          <span>DERNIÈRE ABSENCE — SUSPENSION IMMINENTE</span>
+        </div>
+        <div class="am-strike-progress">
+          <div class="am-strike-bar">
+            <div class="am-strike-fill ban" style="width: 100%"></div>
+          </div>
+        </div>
+        <p class="am-strike-desc am-strike-ban-msg">
+          Attention ! Cette absence est la <strong>{{ absenceModalData.currentStrikes }}e sur {{ absenceModalData.maxStrikes }}</strong>.
+          Confirmer cette action <strong>suspendra automatiquement</strong> la prise de RDV en ligne
+          du patient pour <strong>{{ absenceModalData.banMonths }} mois</strong>.
+        </p>
+      </ng-container>
+    </div>
+
+    <!-- Actions -->
+    <div class="am-actions">
+      <button class="am-btn-cancel" (click)="closeAbsenceModal()">
+        Annuler
+      </button>
+      <button class="am-btn-confirm" (click)="confirmAbsence()">
+        🚨 Confirmer l'absence
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ ABSENCE SUCCESS MODAL ══════════════ -->
+<div class="rdv-modal-overlay" *ngIf="showAbsenceSuccess" (click)="closeAbsenceSuccess()">
+  <div class="absence-modal" (click)="$event.stopPropagation()" 
+       style="border-color: #ef4444; box-shadow: 0 30px 80px rgba(0,0,0,0.6), 0 0 60px rgba(239,68,68,0.1);">
+    <div class="am-glow" style="background: radial-gradient(circle, rgba(239,68,68,0.15) 0%, transparent 70%);"></div>
+    <div class="am-header">
+      <div class="am-icon-ring" style="border-color: #ef4444; background: rgba(239,68,68,0.1); box-shadow: 0 0 20px rgba(239,68,68,0.2);">
+        <span>🚨</span>
+      </div>
+      <div class="am-header-text">
+        <div class="am-eyebrow" style="color: #f87171;">SIGNALEMENT RÉUSSI</div>
+        <h2 class="am-title">Absence confirmée</h2>
+      </div>
+      <button class="am-close" (click)="closeAbsenceSuccess()">&#x2715;</button>
+    </div>
+
+    <div class="am-strike-block" *ngIf="absenceSuccessInfo" style="border-color: rgba(239,68,68,0.2); background: rgba(239,68,68,0.05);">
+      <div class="am-strike-header" style="color: #f87171; margin-bottom: 16px;">
+        <span>🚀 Action effectuée avec succès</span>
+      </div>
+      
+      <p class="am-strike-desc" style="color: white; font-size: 15px; margin-bottom: 12px;">
+        Le patient <strong>{{ absenceSuccessInfo.patientName }}</strong> a été marqué comme absent.
+      </p>
+
+      <div *ngIf="!absenceSuccessInfo.isBanned" class="am-strike-desc">
+        Il totalise désormais <strong>{{ absenceSuccessInfo.absences }}</strong> absence(s). 
+        Une notification d'avertissement lui a été envoyée.
+      </div>
+
+      <div *ngIf="absenceSuccessInfo.isBanned" 
+           style="background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.3); border-radius: 10px; padding: 15px; margin-top: 10px;">
+        <div style="color: #f87171; font-weight: 800; display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+          <span>⛔ COMPTE SUSPENDU</span>
+        </div>
+        <p class="am-strike-desc" style="color: #fca5a5; margin: 0;">
+          Le patient a atteint la limite d'absences. Son compte est désormais 
+          <strong>banni pour une période de {{ absenceSuccessInfo.banMonths }} mois</strong>.
+        </p>
+      </div>
+    </div>
+
+    <div class="am-actions">
+      <button class="am-btn-confirm" (click)="closeAbsenceSuccess()" 
+              style="background: linear-gradient(135deg, #ef4444, #dc2626); box-shadow: 0 6px 20px rgba(239,68,68,0.35);">
+        Compris
+      </button>
+    </div>
+  </div>
+</div>

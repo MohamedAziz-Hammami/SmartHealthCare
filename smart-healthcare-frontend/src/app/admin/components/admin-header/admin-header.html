@@ -1,0 +1,47 @@
+<header class="admin-header">
+  <div class="logo">
+    <div class="logo-icon">👑</div>
+    <h1>Smart Healthcare <span>— Administration</span></h1>
+  </div>
+
+  <div class="header-right">
+    <div class="notif-bell-wrapper">
+      <div class="notif-bell" (click)="toggleDropdown()">
+        🔔
+        <span class="notif-badge" *ngIf="unreadCount > 0">{{ unreadCount > 99 ? '99+' : unreadCount }}</span>
+      </div>
+      <div class="notif-dropdown" *ngIf="showDropdown">
+        <div class="notif-drop-header">
+          <h3>🔔 Notifications</h3>
+          <div class="notif-drop-actions">
+            <span class="mark-all" (click)="markAllAsRead()" *ngIf="unreadCount > 0">✓ Tout lire</span>
+            <span class="see-all" (click)="goToNotifPage()">Voir tout →</span>
+          </div>
+        </div>
+        <div class="notif-drop-list">
+          <div *ngIf="notifications.length === 0" class="notif-empty">Aucune notification</div>
+          <div class="notif-drop-item" *ngFor="let notif of notifications" [class.unread]="!notif.lu" (click)="onNotifClick(notif)">
+            <div class="notif-drop-icon">{{ getTypeIcon(notif.type) }}</div>
+            <div class="notif-drop-content">
+              <div class="notif-drop-title">{{ notif.titre || notif.title }}</div>
+              <div class="notif-drop-msg">{{ notif.message || notif.contenu }}</div>
+              <div class="notif-drop-time">{{ formatDate(notif.dateEnvoi || notif.createdAt) }}</div>
+            </div>
+            <div class="notif-unread-dot" *ngIf="!notif.lu"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-date">{{ today | date:'EEEE d MMMM yyyy' }}</div>
+    <div class="user-profile" (click)="navigateTo.emit('profile')">
+      <div class="user-avatar">{{ getInitials() }}</div>
+      <div class="user-info">
+        <div class="user-name">{{ adminNom }}</div>
+        <div class="user-role">Administrateur</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="overlay" *ngIf="showDropdown" (click)="showDropdown = false"></div>

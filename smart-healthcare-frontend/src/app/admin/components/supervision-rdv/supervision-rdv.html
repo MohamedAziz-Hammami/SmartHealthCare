@@ -1,0 +1,189 @@
+<div class="page-wrapper">
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div>
+      <h2 class="page-title"><span class="title-icon">📅</span> Supervision des Rendez-vous</h2>
+      <p class="page-subtitle">Statistiques globales des rendez-vous</p>
+      <span class="period-badge">Période : Année 2026</span>
+    </div>
+    <div style="display: flex; gap: 12px; align-items: center;">
+      <button class="refresh-btn" (click)="loadRdv()">
+        <span *ngIf="!loading">↻ Actualiser les données</span>
+        <span *ngIf="loading">⏳ Chargement...</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- FILTER BAR -->
+  <div class="filter-bar" style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-bottom: 24px;">
+    <div class="filter-pills" style="display: flex; gap: 8px; flex-wrap: wrap;">
+      <button [class.active]="filterRange === 'year'" (click)="setFilterRange('year')">Cette année</button>
+      <button [class.active]="filterRange === 'month'" (click)="setFilterRange('month')">Ce mois</button>
+      <button [class.active]="filterRange === 'week'" (click)="setFilterRange('week')">Cette semaine</button>
+      <button [class.active]="filterRange === 'today'" (click)="setFilterRange('today')">Aujourd'hui</button>
+      <button [class.active]="filterRange === 'all'" (click)="setFilterRange('all')">Tout</button>
+      <button [class.active]="filterRange === 'custom'" (click)="setFilterRange('custom')">Personnalisé</button>
+    </div>
+    <div class="custom-picker" *ngIf="filterRange === 'custom'" style="animation: fadeIn 0.3s ease; display: flex; gap: 8px; background: rgba(255,255,255,0.02); padding: 8px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.06);">
+      <select [(ngModel)]="customYear" (change)="applyFilters()" style="background:#1a2332; border:1px solid rgba(255,255,255,0.1); color:#e2e8f0; border-radius:6px; padding:6px 10px; outline:none;">
+        <option value="">Année</option>
+        <option *ngFor="let y of yearsList" [value]="y">{{y}}</option>
+      </select>
+      
+      <select [(ngModel)]="customMonth" (change)="applyFilters()" style="background:#1a2332; border:1px solid rgba(255,255,255,0.1); color:#e2e8f0; border-radius:6px; padding:6px 10px; outline:none;">
+        <option value="">Tous les mois</option>
+        <option *ngFor="let m of monthsList" [value]="m.val">{{m.lbl}}</option>
+      </select>
+      
+      <select [(ngModel)]="customDay" (change)="applyFilters()" style="background:#1a2332; border:1px solid rgba(255,255,255,0.1); color:#e2e8f0; border-radius:6px; padding:6px 10px; outline:none;">
+        <option value="">Tous les jours</option>
+        <option *ngFor="let d of daysList" [value]="d">{{d}}</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- STATS ROW -->
+  <div class="stats-row stats-main" style="margin-bottom: 24px;">
+    <!-- Total RDV -->
+    <div class="stat-card glass">
+      <div class="stat-glow stat-glow-1"></div>
+      <div class="stat-content">
+        <div class="stat-icon-wrap si-rdv">📅</div>
+        <div class="stat-text">
+          <span class="stat-label">Total RDV</span>
+          <span class="stat-value">{{ totalRdv }}</span>
+          <span class="stat-hint">Volume de la période</span>
+        </div>
+      </div>
+    </div>
+    
+    <!-- RDV Ce Mois -->
+    <div class="stat-card glass">
+      <div class="stat-glow stat-glow-3"></div>
+      <div class="stat-content">
+        <div class="stat-icon-wrap" style="background: rgba(139,92,246,0.25); border: 1px solid rgba(139,92,246,0.35); color: #c4b5fd;">⏱️</div>
+        <div class="stat-text">
+          <span class="stat-label">RDV Ce Mois</span>
+          <span class="stat-value">{{ totalMonth }}</span>
+          <span class="stat-hint">Dans l'année filtrée</span>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Confirmés -->
+    <div class="stat-card glass">
+      <div class="stat-glow stat-glow-2"></div>
+      <div class="stat-content">
+        <div class="stat-icon-wrap si-ok">✅</div>
+        <div class="stat-text">
+          <span class="stat-label">Confirmés</span>
+          <span class="stat-value ok">{{ totalConfirmed }}</span>
+          <span class="stat-hint">Taux: {{ totalRdv > 0 ? (totalConfirmed * 100 / totalRdv | number:'1.0-0') : 0 }}%</span>
+        </div>
+      </div>
+    </div>
+    
+    <!-- En Attente -->
+    <div class="stat-card glass">
+      <div class="stat-glow stat-glow-4"></div>
+      <div class="stat-content">
+        <div class="stat-icon-wrap si-wait">⏳</div>
+        <div class="stat-text">
+          <span class="stat-label">En Attente</span>
+          <span class="stat-value">{{ totalPending }}</span>
+          <span class="stat-hint">À traiter</span>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Annulés -->
+    <div class="stat-card glass">
+      <div class="stat-glow stat-glow-4" style="background: #ef4444;"></div>
+      <div class="stat-content">
+        <div class="stat-icon-wrap" style="background: rgba(239,68,68,0.25); border: 1px solid rgba(239,68,68,0.35);">❌</div>
+        <div class="stat-text">
+          <span class="stat-label">Annulés</span>
+          <span class="stat-value" style="color: #fca5a5;">{{ totalCancelled }}</span>
+          <span class="stat-hint">Taux: {{ totalRdv > 0 ? (totalCancelled * 100 / totalRdv | number:'1.0-0') : 0 }}%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHARTS ROW -->
+  <div class="charts-row">
+    <!-- Donut Card -->
+    <div class="chart-card donut-card">
+      <div class="card-header">
+        <h3>Répartition par Spécialité</h3>
+        <span class="specialty-count-badge">{{ specialtiesData.length }} spécialités</span>
+      </div>
+      <div class="donut-wrapper" style="filter: drop-shadow(0 0 25px rgba(20,184,166,0.25)) drop-shadow(0 0 10px rgba(0,0,0,0.8)); margin-top: 10px;">
+        <div class="canvas-container">
+          <canvas id="specialtyDonutChart"></canvas>
+          <div class="donut-center-label">
+            <span class="donut-total">{{ totalRdv }}</span>
+            <span class="donut-total-text">TOTAL</span>
+          </div>
+        </div>
+      </div>
+      <div class="specialty-list">
+        <!-- Dynamic Specialty Items -->
+        <div class="specialty-item" *ngFor="let spec of specialtiesData">
+          <div class="specialty-dot" [style.color]="spec.color"></div>
+          <div class="specialty-name">{{ spec.name }}</div>
+          <div class="specialty-count">{{ spec.count }}</div>
+          <div class="specialty-bar-track">
+            <div class="specialty-bar-fill" [style.width]="spec.percent + '%'" [style.color]="spec.color" style="background: currentColor;"></div>
+          </div>
+        </div>
+        
+        <!-- Empty State -->
+        <div *ngIf="specialtiesData.length === 0" style="text-align: center; color: #64748b; font-size: 13px; margin-top: 20px;">
+          Aucune donnée de spécialité disponible pour cette période.
+        </div>
+      </div>
+    </div>
+
+    <!-- Line Card -->
+    <div class="chart-card line-card">
+      <div class="card-header">
+        <h3>Évolution des RDV — 2026</h3>
+        <span class="peak-badge">Pic: {{ peakMonthText }}</span>
+      </div>
+      <div class="line-canvas-container">
+        <canvas id="evolutionLineChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- INFO CARDS ROW -->
+  <div class="info-cards-row">
+    <div class="info-card">
+      <div class="info-card-header">
+        <span class="info-icon">🏆</span>
+        <span class="info-title">SPÉCIALITÉ DOMINANTE</span>
+      </div>
+      <div class="info-main">{{ specialtiesData.length > 0 ? specialtiesData[0].name : 'Aucune' }}</div>
+      <div class="info-sub">{{ specialtiesData.length > 0 ? specialtiesData[0].count + ' rendez-vous enregistrés' : '—' }}</div>
+    </div>
+    
+    <div class="info-card">
+      <div class="info-card-header">
+        <span class="info-icon">📈</span>
+        <span class="info-title">MOIS LE PLUS ACTIF</span>
+      </div>
+      <div class="info-main">{{ peakMonthText }}</div>
+      <div class="info-sub">Période avec le plus de RDV</div>
+    </div>
+    
+    <div class="info-card">
+      <div class="info-card-header">
+        <span class="info-icon">⏱️</span>
+        <span class="info-title">DERNIÈRE ACTUALISATION</span>
+      </div>
+      <div class="info-main">{{ lastUpdate }}</div>
+      <div class="info-sub">Synchronisation API admin</div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,258 @@
+<div class="ai-prefill-banner" *ngIf="showAiBanner && pendingAiSuggestion">
+  <div class="ai-banner-header">
+    <span>🤖 Suggestion IA — <strong>{{ aiBannerDisease }}</strong></span>
+    <button class="ai-banner-close" (click)="showAiBanner=false">×</button>
+  </div>
+  <div class="ai-banner-meds" *ngIf="pendingAiSuggestion?.medications?.length">
+    <span class="ai-banner-label">Médicaments suggérés :</span>
+    <span class="ai-med-chip" *ngFor="let m of pendingAiSuggestion.medications">
+      <strong>{{ m.name }}</strong>
+      <span *ngIf="m.dose"> — {{ m.dose }}</span>
+      <span *ngIf="m.frequency"> · {{ m.frequency }}</span>
+      <span *ngIf="m.duration"> · {{ m.duration }}</span>
+    </span>
+  </div>
+  <p class="ai-banner-warning">⚠️ Vérifiez et ajustez avant de sauvegarder — Révision médicale obligatoire</p>
+</div>
+
+<div class="presc-wrap">
+
+  <!-- ══════════════════════════════════════
+       STATS BAR
+  ══════════════════════════════════════ -->
+  <div class="presc-stats" *ngIf="!loading">
+    <div class="stat-card">
+      <div class="stat-icon gold">💊</div>
+      <div class="stat-info">
+        <div class="stat-val">{{ totalCount }}</div>
+        <div class="stat-lbl">Total ordonnances</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon green">📅</div>
+      <div class="stat-info">
+        <div class="stat-val">{{ thisMonthCount }}</div>
+        <div class="stat-lbl">Ce mois-ci</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon blue">👥</div>
+      <div class="stat-info">
+        <div class="stat-val">{{ uniquePatientCount }}</div>
+        <div class="stat-lbl">Patients traités</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon pink">🗓️</div>
+      <div class="stat-info">
+        <div class="stat-val">{{ thisWeekCount }}</div>
+        <div class="stat-lbl">Cette semaine</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       MAIN CARD
+  ══════════════════════════════════════ -->
+  <div class="presc-card-main">
+
+    <!-- Header -->
+    <div class="presc-header">
+      <div class="presc-header-left">
+        <h2>💊 Mes Prescriptions</h2>
+        <p>Toutes les ordonnances que vous avez rédigées</p>
+      </div>
+      <div class="header-right">
+        <span class="total-pill" *ngIf="!loading">
+          {{ filteredCount }} / {{ totalCount }} ordonnance(s)
+        </span>
+      </div>
+    </div>
+
+    <!-- Active patient filter banner (from dossier navigation) -->
+    <div class="patient-filter-banner" *ngIf="activePatientFilter">
+      <span class="pfb-icon">👤</span>
+      <span class="pfb-text">
+        Filtré pour : <span>{{ activePatientFilter.nom }}</span>
+      </span>
+      <button class="pfb-clear" (click)="clearPatientFilter()">✕ Tout voir</button>
+    </div>
+
+    <!-- Controls: date tabs + search -->
+    <div class="controls-row" *ngIf="!loading && totalCount > 0">
+      <div class="filter-tabs">
+        <button class="filter-tab" [class.active]="activeDateFilter === 'tout'"
+                (click)="setDateFilter('tout')">📋 Tout</button>
+        <button class="filter-tab" [class.active]="activeDateFilter === 'mois'"
+                (click)="setDateFilter('mois')">📅 Ce mois</button>
+        <button class="filter-tab" [class.active]="activeDateFilter === 'semaine'"
+                (click)="setDateFilter('semaine')">🗓️ Cette semaine</button>
+      </div>
+
+      <div class="search-bar">
+        <span class="search-icon">🔍</span>
+        <input type="text" [(ngModel)]="searchQuery" (input)="onSearch()"
+               placeholder="Rechercher par patient..."
+               class="search-input"/>
+        <button class="clear-btn" *ngIf="searchQuery" (click)="clearSearch()">✕</button>
+      </div>
+    </div>
+
+    <!-- Loading -->
+    <div *ngIf="loading" class="loading-state">
+      <div class="spinner"></div>
+      <p>Chargement des prescriptions...</p>
+    </div>
+
+    <!-- Empty — aucune ordonnance -->
+    <div *ngIf="!loading && totalCount === 0" class="empty-state">
+      <span class="empty-icon">💊</span>
+      <h3>Aucune ordonnance rédigée</h3>
+      <p>Vos ordonnances apparaîtront ici après les avoir rédigées depuis les dossiers patients</p>
+    </div>
+
+    <!-- Empty — no search results -->
+    <div *ngIf="!loading && totalCount > 0 && filteredCount === 0" class="empty-state">
+      <span class="empty-icon">🔍</span>
+      <h3>Aucun résultat</h3>
+      <p>Essayez un autre filtre ou nom de patient</p>
+    </div>
+
+    <!-- List -->
+    <div class="presc-list" *ngIf="!loading && filteredCount > 0">
+      <div class="presc-item"
+           *ngFor="let p of filtered"
+           (click)="openDetail(p)">
+
+        <div class="patient-avatar">{{ getInitial(p.patientNom) }}</div>
+
+        <div class="item-body">
+          <div class="item-top">
+            <span class="patient-name">{{ p.patientNom }}</span>
+            <span class="presc-date">{{ formatDate(p.date) }}</span>
+          </div>
+          <div class="meds-preview">
+            <span class="med-chip" *ngFor="let m of p.medicaments.slice(0, 3)">{{ m }}</span>
+            <span class="med-chip more" *ngIf="p.medicaments.length > 3">
+              +{{ p.medicaments.length - 3 }} autre(s)
+            </span>
+          </div>
+          <div class="item-meta">
+            <span>⏰ {{ p.posologie }}</span>
+            <span>📆 {{ p.duree }}</span>
+          </div>
+        </div>
+
+        <div class="item-arrow">›</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     DETAIL MODAL
+══════════════════════════════════════════════ -->
+<div class="modal-overlay" *ngIf="selectedPrescription" (click)="closeDetail()">
+  <div class="modal-box premium-ordo" (click)="$event.stopPropagation()">
+
+    <!-- Delete confirm layer -->
+    <div *ngIf="showDeleteConfirm" class="delete-confirm-layer">
+      <div class="dc-icon-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+      </div>
+      <h3>Supprimer l'ordonnance ?</h3>
+      <p>Cette action est irréversible. Le document de <strong>{{ selectedPrescription.patientNom }}</strong> sera définitivement effacé.</p>
+      <div class="delete-confirm-actions">
+        <button class="btn-cancel-delete" (click)="cancelDelete()">Conserver</button>
+        <button class="btn-confirm-delete" (click)="deletePrescription()" [disabled]="deleteLoading">
+          {{ deleteLoading ? 'Suppression...' : 'Supprimer définitivement' }}
+        </button>
+      </div>
+    </div>
+
+    <!-- Normal detail -->
+    <div *ngIf="!showDeleteConfirm">
+
+      <div class="ordo-header">
+        <div class="ordo-doctor-info">
+          <div class="ordo-doc-avatar" [innerHTML]="getSpecialtyIcon(medecinSpecialite)"></div>
+          <div class="ordo-doc-texts">
+            <h3>Dr. {{ medecinNom }}</h3>
+            <p>{{ medecinSpecialite }}</p>
+          </div>
+        </div>
+        <button class="ordo-close-top" (click)="closeDetail()">✕</button>
+      </div>
+
+      <div class="ordo-patient-banner">
+        <div class="opb-item">
+          <span class="opb-lbl">PATIENT</span>
+          <span class="opb-val">{{ selectedPrescription.patientNom }}</span>
+        </div>
+        <div class="opb-divider"></div>
+        <div class="opb-item">
+          <span class="opb-lbl">DATE D'ÉMISSION</span>
+          <span class="opb-val">{{ formatDate(selectedPrescription.date) }}</span>
+        </div>
+      </div>
+
+      <div class="ordo-body">
+        <div class="ordo-section">
+          <div class="os-header">
+            <span class="os-icon">💊</span>
+            <span class="os-title">Médicaments & Traitement</span>
+          </div>
+          <div class="ordo-meds-list">
+            <div class="om-item" *ngFor="let m of selectedPrescription.medicaments; let i = index">
+              <div class="om-index">{{ i + 1 }}</div>
+              <div class="om-name">{{ m }}</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ordo-details-grid">
+          <div class="ordo-section">
+            <div class="os-header">
+              <span class="os-icon">⏰</span>
+              <span class="os-title">Posologie</span>
+            </div>
+            <div class="os-content">{{ selectedPrescription.posologie }}</div>
+          </div>
+          <div class="ordo-section">
+            <div class="os-header">
+              <span class="os-icon">📆</span>
+              <span class="os-title">Durée du traitement</span>
+            </div>
+            <div class="os-content">{{ selectedPrescription.duree }}</div>
+          </div>
+        </div>
+
+        <div class="ordo-section" *ngIf="selectedPrescription.notes">
+          <div class="os-header">
+            <span class="os-icon">📝</span>
+            <span class="os-title">Notes & Recommandations</span>
+          </div>
+          <div class="os-content notes-content">{{ selectedPrescription.notes }}</div>
+        </div>
+      </div>
+
+      <div class="ordo-footer">
+        <div class="ordo-footer-left">
+          <button class="btn-ordo-delete" (click)="confirmDelete()">
+            <span class="btn-icon">🗑️</span> Supprimer
+          </button>
+          <button class="btn-ordo-print" (click)="printPrescription(selectedPrescription)">
+            <span class="btn-icon">🖨️</span> Imprimer
+          </button>
+        </div>
+        <div class="ordo-footer-right">
+          <button class="btn-ordo-new-primary" (click)="redigerNouveau(selectedPrescription)">
+            <span class="btn-icon">✍️</span> Nouvelle ordonnance
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

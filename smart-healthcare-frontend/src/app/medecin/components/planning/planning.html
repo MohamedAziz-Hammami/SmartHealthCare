@@ -1,0 +1,257 @@
+<div class="planning-container">
+
+  <!-- ═══════════════════════════════════════════
+       HEADER CARD
+  ═══════════════════════════════════════════ -->
+  <div class="planning-header-card">
+    <div class="planning-title">
+      <h2>📅 Planning &amp; Disponibilités</h2>
+      <p>Cliquez sur un jour pour définir vos créneaux disponibles</p>
+    </div>
+    <div class="legend">
+      <span class="leg-item"><span class="leg-dot available-dot"></span> Disponible</span>
+      <span class="leg-item"><span class="leg-dot unavailable-dot"></span> Non défini</span>
+      <span class="leg-item"><span class="leg-dot today-dot"></span> Aujourd'hui</span>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       MODÈLE HEBDOMADAIRE  (between header and calendar)
+  ═══════════════════════════════════════════ -->
+  <div class="template-card">
+    <div class="template-header" (click)="toggleTemplate()">
+      <div class="template-title">
+        <span class="template-icon">⚙️</span>
+        <h3>Modèle Hebdomadaire</h3>
+      </div>
+      <div class="template-header-right">
+        <div class="template-mini-info">
+          <span class="mini-tag">⏰ {{ sysConfig.heureOuverture }}–{{ sysConfig.heureFermeture }}</span>
+          <span class="mini-tag">⏱️ {{ slotDurationLabel }}</span>
+          <span class="mini-tag">🚫 Annulation {{ cancellationLabel }}</span>
+        </div>
+        <button class="collapse-btn">{{ templateOpen ? '▲' : '▼' }}</button>
+      </div>
+    </div>
+
+    <div class="template-body" *ngIf="templateOpen">
+      <p class="template-hint">Définissez vos horaires types pour les appliquer sur plusieurs semaines.</p>
+
+      <div class="template-rows">
+        <div class="template-row" *ngFor="let day of weekTemplate" [class.row-inactive]="!day.active">
+
+          <!-- Inactive day row (blacked-out by admin config) -->
+          <div class="inactive-overlay" *ngIf="!day.active">
+            <span class="inactive-label">{{ day.label }}</span>
+            <div class="inactive-center-text">
+              Jour non travaillé (Config. Admin)
+            </div>
+            <div class="inactive-actions">
+              <button type="button" class="btn-unlock-day" (click)="goToDemandes('DEROGATION_HORAIRE', day.key, $event)">
+                <span class="lock-icon">
+                  <span class="lock-closed">🔒</span>
+                  <span class="lock-open">🔓</span>
+                </span>
+                <span class="unlock-action">Demander déblocage</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Active day controls -->
+          <ng-container *ngIf="day.active">
+            <span class="day-label">{{ day.label }}</span>
+            <div class="active-right-controls">
+              <div class="time-selects">
+                <span class="time-lbl">De</span>
+
+                <!-- Wrap De select so suggestion popup positions relative to it -->
+                <div class="sel-wrap">
+                  <select class="time-sel" [(ngModel)]="day.from" (ngModelChange)="onDayFromChange(day)">
+                    <option *ngFor="let t of timeOptions" [value]="t">{{ t }}</option>
+                  </select>
+
+                  <!-- 💡 Intelligent suggestion popup (Lundi only) -->
+                  <div class="suggestion-popup" *ngIf="showSuggestion && day.key === 'lundi'"
+                    (click)="$event.stopPropagation()">
+                    <div class="sug-header">
+                      <span class="sug-icon">💡</span>
+                      <span class="sug-title">Suggestion intelligente</span>
+                      <button class="sug-close" (click)="dismissSuggestion()">✕</button>
+                    </div>
+                    <p class="sug-body">Appliquer <strong>{{ suggestionDay?.from }} – {{ suggestionDay?.to }}</strong> à
+                      tous les jours de semaine (Lun–Ven) ?</p>
+                    <div class="sug-actions">
+                      <button class="sug-btn-yes" (click)="applySuggestionToWeekdays()">✅ Oui, appliquer</button>
+                      <button class="sug-btn-no" (click)="dismissSuggestion()">Non</button>
+                    </div>
+                  </div>
+                </div>
+
+                <span class="time-lbl">À</span>
+                <select class="time-sel" [(ngModel)]="day.to" (ngModelChange)="onDayToChange(day)"
+                  [disabled]="day.from === 'Fermé'">
+                  <option *ngFor="let t of timeOptionsTo(day.from)" [value]="t">{{ t }}</option>
+                </select>
+              </div>
+              <button type="button" *ngIf="day.key === 'lundi'" class="btn-extend-hours" (click)="goToDemandes('CHANGEMENT_HORAIRE', day.key, $event)" title="Demander des horaires en dehors des limites">
+                <span class="extend-icon">⏳</span>
+                <span class="extend-text">Autre horaire</span>
+              </button>
+            </div>
+          </ng-container>
+        </div>
+      </div>
+
+      <!-- Application period panel -->
+      <div class="apply-panel">
+        <div class="apply-tabs">
+          <button class="apply-tab" [class.active]="applyMode === 'weeks'"
+            (click)="applyMode = 'weeks'">Semaines</button>
+          <button class="apply-tab" [class.active]="applyMode === 'months'" (click)="applyMode = 'months'">Mois</button>
+          <button class="apply-tab" [class.active]="applyMode === 'years'" (click)="applyMode = 'years'">Années</button>
+          <button class="apply-tab" [class.active]="applyMode === 'range'" (click)="applyMode = 'range'">Plage</button>
+        </div>
+
+        <div class="apply-options" *ngIf="applyMode === 'weeks'">
+          <label class="apply-lbl">Nombre de semaines :</label>
+          <div class="stepper">
+            <button class="step-btn" (click)="applyWeeks = max(1, applyWeeks - 1)">−</button>
+            <span class="step-val">{{ applyWeeks }}</span>
+            <button class="step-btn" (click)="applyWeeks = applyWeeks + 1">+</button>
+          </div>
+          <span class="apply-range-lbl">{{ computedRangeLabel }}</span>
+        </div>
+
+        <div class="apply-options" *ngIf="applyMode === 'months'">
+          <label class="apply-lbl">Nombre de mois :</label>
+          <div class="stepper">
+            <button class="step-btn" (click)="applyMonths = max(1, applyMonths - 1)">−</button>
+            <span class="step-val">{{ applyMonths }}</span>
+            <button class="step-btn" (click)="applyMonths = applyMonths + 1">+</button>
+          </div>
+          <span class="apply-range-lbl">{{ computedRangeLabel }}</span>
+        </div>
+
+        <div class="apply-options" *ngIf="applyMode === 'years'">
+          <label class="apply-lbl">Nombre d'années :</label>
+          <div class="stepper">
+            <button class="step-btn" (click)="applyYears = max(1, applyYears - 1)">−</button>
+            <span class="step-val">{{ applyYears }}</span>
+            <button class="step-btn" (click)="applyYears = applyYears + 1">+</button>
+          </div>
+          <span class="apply-range-lbl">{{ computedRangeLabel }}</span>
+        </div>
+
+        <div class="apply-options" *ngIf="applyMode === 'range'">
+          <div class="date-range-row">
+            <label class="apply-lbl">Du</label>
+            <input type="date" class="date-input" [(ngModel)]="rangeFrom" />
+            <label class="apply-lbl">au</label>
+            <input type="date" class="date-input" [(ngModel)]="rangeTo" />
+          </div>
+          <span class="apply-range-lbl" *ngIf="rangeFrom && rangeTo">{{ rangeFrom }} → {{ rangeTo }}</span>
+        </div>
+
+        <button class="btn-apply" (click)="applyTemplate()">▶ Appliquer</button>
+      </div>
+
+      <div class="template-footer">
+        <button class="btn-save-template" (click)="saveTemplate()">🗓️ Sauvegarder modèle</button>
+        <div class="template-rules-row">
+          <span class="rule-chip">🚫 Annulation min. {{ cancellationLabel }}</span>
+          <span class="rule-chip">⌛ Délai réserv. {{ bookingDelayLabel }}</span>
+          <span class="rule-chip">👤 Limite/patient {{ maxPerPatientLabel }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- APPROVED EXCEPTIONS BANNER -->
+  <div class="exceptions-banner" *ngIf="approvedExceptions.length > 0">
+    <span class="ex-icon">🔓</span>
+    <div class="ex-text">
+      <strong>Vous avez {{ approvedExceptions.length }} exception(s) de jour approuvée(s) !</strong><br>
+      Ces jours spécifiques sont désormais débloqués et cliquables dans le calendrier ci-dessous.
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       CALENDAR
+  ═══════════════════════════════════════════ -->
+  <div class="calendar-card">
+    <div class="cal-nav">
+      <button class="nav-btn" (click)="prevMonth()">‹</button>
+      <h3>{{ monthLabel }}</h3>
+      <button class="nav-btn" (click)="nextMonth()">›</button>
+    </div>
+
+    <div class="cal-grid">
+      <div class="cal-weekday" *ngFor="let d of ['Lun','Mar','Mer','Jeu','Ven','Sam','Dim']">{{ d }}</div>
+
+      <div *ngFor="let day of calendarDays" class="cal-day" [class.empty-day]="day.empty"
+        [class.past-day]="day.isPast && !day.empty" [class.today-day]="day.isToday"
+        [class.available-day]="day.hasSlots && !day.isPast && day.dayIsActive"
+        [class.inactive-day]="!day.empty && !day.dayIsActive"
+        [class.clickable]="!day.isPast && !day.empty && day.dayIsActive" (click)="openSlotModal(day)">
+        <span *ngIf="!day.empty" class="day-num">{{ day.day }}</span>
+        <span *ngIf="day.hasSlots && !day.isPast && day.dayIsActive" class="slot-count">{{ day.creneaux.length }} créneaux</span>
+        <span *ngIf="!day.empty && !day.dayIsActive" class="day-closed">Fermé</span>
+        <span *ngIf="day.exception" class="day-exception" title="Jour exceptionnellement débloqué">🔓</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- UPCOMING DISPONIBILITÉS -->
+  <div class="upcoming-card" *ngIf="disponibilites.length > 0">
+    <h3>📋 Disponibilités à venir</h3>
+    <div class="dispo-list">
+      <div class="dispo-row" *ngFor="let d of disponibilites.slice(0, 10)">
+        <div class="dispo-date">📅 {{ d.date }}</div>
+        <div class="dispo-slots">
+          <span class="slot-chip" *ngFor="let c of d.creneaux">{{ c }}</span>
+        </div>
+        <button class="btn-clear" (click)="clearDay({dateStr: d.date})">🗑️</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- SLOT MODAL -->
+<div class="modal-overlay" *ngIf="showSlotModal" (click)="showSlotModal = false">
+  <div class="modal-box" (click)="$event.stopPropagation()">
+    <div class="modal-head">
+      <h3>📅 Créneaux pour le {{ selectedDay?.dateStr }}</h3>
+      <span class="close-btn" (click)="showSlotModal = false">✕</span>
+    </div>
+
+    <div class="modal-config-info">
+      <span>⏱️ {{ slotDurationLabel }} / créneau</span>
+    </div>
+
+    <p class="modal-hint">Sélectionnez vos créneaux disponibles :</p>
+
+    <p class="drag-hint">💡 Cliquez ou faites glisser pour sélectionner plusieurs créneaux</p>
+
+    <div class="slots-grid" (mouseleave)="onDragEnd()" (mouseup)="onDragEnd()">
+      <div *ngFor="let slot of allSlots" class="slot-item" [class.slot-selected]="isSlotSelected(slot)"
+        [class.slot-disabled]="isSlotDisabled(slot)" (mousedown)="onSlotMouseDown(slot, $event)"
+        (mouseenter)="onSlotMouseEnter(slot)" (mouseup)="onDragEnd()" (click)="$event.preventDefault()">
+        {{ slot }}
+      </div>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn-save-slots" (click)="saveSlots()">
+        💾 Enregistrer ({{ selectedSlots.length }} créneaux)
+      </button>
+      <button class="btn-cancel-slots" (click)="showSlotModal = false">Annuler</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast-notif" *ngIf="toast" [class.toast-success]="toast.type === 'success'"
+  [class.toast-error]="toast.type === 'error'">
+  {{ toast.message }}
+</div>

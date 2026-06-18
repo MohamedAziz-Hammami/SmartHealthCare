@@ -1,0 +1,393 @@
+<div class="profile-container">
+
+  <!-- Toast -->
+  <div *ngIf="toast" class="toast-notif" [class.toast-success]="toast.type==='success'" [class.toast-error]="toast.type==='error'">
+    {{ toast.message }}
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       MODAL 1: NAME CHANGE CONFIRMATION
+  ══════════════════════════════════════════ -->
+  <div class="modal-overlay name-confirm-overlay" *ngIf="showNameConfirmModal" (click)="cancelNameChange()">
+    <div class="modal-box name-confirm-box" (click)="$event.stopPropagation()">
+      <div class="ncm-header">
+        <div class="ncm-icon-wrap"><span class="ncm-icon">🪪</span></div>
+        <h2 class="ncm-title">Changement d'identité</h2>
+        <p class="ncm-subtitle">Confirmation requise</p>
+      </div>
+      <div class="ncm-body">
+        <div class="ncm-name-change">
+          <div class="ncm-old">
+            <span class="ncm-change-label">Identité Actuelle</span>
+            <span class="ncm-change-val old">{{ profil.nom }}</span>
+          </div>
+          <div class="ncm-arrow">→</div>
+          <div class="ncm-new">
+            <span class="ncm-change-label">Nouvelle Identité</span>
+            <span class="ncm-change-val new">{{ pendingEditData?.nom }}</span>
+          </div>
+        </div>
+        <div class="ncm-warning">
+          <div class="ncm-warn-icon">⚠️</div>
+          <div class="ncm-warn-text">
+            Après cette modification, vous devrez patienter <strong>3 mois</strong> avant toute nouvelle modification.
+            Il vous restera <strong>{{ getRemainingChanges() - 1 }}</strong> modification(s) disponible(s).
+          </div>
+        </div>
+      </div>
+      <div class="ncm-actions">
+        <button class="btn-ncm-cancel" (click)="cancelNameChange()">Annuler</button>
+        <button class="btn-ncm-confirm" (click)="confirmNameChange()">Confirmer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       MODAL: GENERAL SAVE CONFIRMATION
+  ══════════════════════════════════════════ -->
+  <div class="modal-overlay" *ngIf="showGeneralConfirmModal" (click)="cancelGeneralSave()">
+    <div class="modal-box" (click)="$event.stopPropagation()">
+      <div class="ncm-header">
+        <div class="ncm-icon-wrap"><span class="ncm-icon">💾</span></div>
+        <h2 class="ncm-title">Enregistrer les modifications</h2>
+        <p class="ncm-subtitle">Mise à jour du profil</p>
+      </div>
+      <div class="ncm-body">
+        <p class="ncm-warn-text" style="text-align: center; font-size: 14px;">
+          Voulez-vous vraiment enregistrer ces modifications dans votre dossier médical ?
+        </p>
+      </div>
+      <div class="ncm-actions">
+        <button class="btn-ncm-cancel" (click)="cancelGeneralSave()">Annuler</button>
+        <button class="btn-ncm-confirm" (click)="confirmGeneralSave()">Enregistrer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       MODAL 2: NAME LOCKED
+  ══════════════════════════════════════════ -->
+  <div class="modal-overlay name-confirm-overlay" *ngIf="showNameLockedModal" (click)="closeNameLockedModal()">
+    <div class="modal-box name-locked-box" (click)="$event.stopPropagation()">
+      <div class="nlm-header">
+        <div class="nlm-icon-wrap">
+          <span class="nlm-icon">🔒</span>
+        </div>
+        <h2 class="nlm-title">Identité Sécurisée</h2>
+        <p class="nlm-subtitle" *ngIf="(profil.nameChangeCount || 0) < 3">Délai de sécurité actif</p>
+        <p class="nlm-subtitle" *ngIf="(profil.nameChangeCount || 0) >= 3">Verrouillage définitif</p>
+      </div>
+      <div class="nlm-body">
+        <ng-container *ngIf="(profil.nameChangeCount || 0) < 3">
+          <div class="nlm-countdown">
+            <div class="nlm-days">{{ getDaysUntilNextChange() }}</div>
+            <div class="nlm-days-label">jours restants</div>
+          </div>
+          <p class="nlm-text">
+            Pour garantir l'intégrité de votre dossier, un délai de <strong>90 jours</strong> est requis entre chaque modification d'identité.
+          </p>
+          <div class="nlm-next-date">
+            Prochaine modification disponible le <strong>{{ getNextChangeDate() }}</strong>
+          </div>
+          <div class="nlm-counter">
+            <div class="nlm-counter-item" *ngFor="let i of [1,2,3]; let idx = index">
+              <div class="nlm-dot" [class.used]="idx < (profil.nameChangeCount || 0)"></div>
+            </div>
+            <span class="nlm-counter-label">{{ profil.nameChangeCount || 0 }}/3 autorisations</span>
+          </div>
+        </ng-container>
+        <ng-container *ngIf="(profil.nameChangeCount || 0) >= 3">
+          <p class="nlm-text">
+            Vous avez utilisé vos <strong>3 modifications autorisées</strong>. Votre identité est désormais verrouillée de façon permanente pour des raisons de conformité médicale.
+          </p>
+          <div class="nlm-permanent-badge">Identité Médicale Certifiée</div>
+        </ng-container>
+      </div>
+      <div class="nlm-actions">
+        <button class="btn-nlm-ok" (click)="closeNameLockedModal()">Compris</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO BANNER -->
+  <div class="hero-banner">
+    <div class="hero-content">
+      <div class="hero-avatar-wrapper">
+        <div class="hero-avatar">{{ getInitials() }}</div>
+      </div>
+      <div class="hero-text">
+        <h1 class="hero-name">{{ profil.nom || 'Patient' }}</h1>
+        <div class="hero-badges">
+          <span class="badge-role">{{ profil.role || 'Patient' }}</span>
+          <span class="badge-status">
+            <span class="status-dot"></span>
+            {{ profil.statut || 'Actif' }}
+          </span>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <button class="btn-hero btn-edit" *ngIf="!editMode" (click)="startEdit()">
+          Modifier Profil
+        </button>
+        <button class="btn-hero btn-save" *ngIf="editMode" (click)="requestSave()">
+          Enregistrer
+        </button>
+        <button class="btn-hero btn-cancel" *ngIf="editMode" (click)="cancelEdit()">
+          Annuler
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BENTO BOX LAYOUT -->
+  <div class="bento-grid">
+    
+    <!-- LEFT COLUMN: Personal Info -->
+    <div class="bento-card bento-personal">
+      <div class="bento-header">
+        <div class="bento-icon-wrapper"><span class="bento-icon">👤</span></div>
+        <h3>Informations Personnelles</h3>
+      </div>
+      
+      <div class="bento-body" *ngIf="!editMode">
+        <div class="info-block">
+          <span class="info-label">Nom complet</span>
+          <span class="info-value info-highlight">{{ profil.nom || '-' }}</span>
+        </div>
+        <div class="info-block">
+          <span class="info-label">Email Professionnel</span>
+          <span class="info-value">{{ profil.email || '-' }}</span>
+        </div>
+        <div class="info-block">
+          <span class="info-label">Téléphone</span>
+          <span class="info-value">{{ profil.telephone || '-' }}</span>
+        </div>
+        <div class="info-block">
+          <span class="info-label">Date de naissance</span>
+          <span class="info-value">{{ profil.dateNaissance || '-' }}</span>
+        </div>
+        <div class="info-block">
+          <span class="info-label">Sexe biologique</span>
+          <span class="info-value">{{ profil.sexe || '-' }}</span>
+        </div>
+        <div class="info-block">
+          <span class="info-label">Membre depuis</span>
+          <span class="info-value">Mai 2026</span>
+        </div>
+      </div>
+
+      <!-- EDIT MODE: Personal -->
+      <div class="bento-body edit-body" *ngIf="editMode">
+        
+        <div class="edit-field" [class.field-locked]="isNameLocked()">
+          <div class="edit-label-col">
+            <label class="edit-label">Nom complet</label>
+          </div>
+          <div class="edit-input-col">
+            <div class="input-lock-wrapper" (click)="isNameLocked() ? showNameLockedModal = true : null">
+              <input class="edit-input" [(ngModel)]="editData.nom" [disabled]="isNameLocked()" [placeholder]="isNameLocked() ? 'Modification verrouillée' : 'Votre nom complet'"/>
+            </div>
+            <!-- Identity cooldown helper text completely below the input -->
+            <div class="field-helper" *ngIf="!canEditName() && (profil.nameChangeCount || 0) < 3">
+              Modifié le {{ getLastChangeDate() }}. Disponible le {{ getNextChangeDate() }}.
+            </div>
+            <div class="field-helper field-helper-locked" *ngIf="(profil.nameChangeCount || 0) >= 3">
+              Identité verrouillée définitivement (3/3).
+            </div>
+          </div>
+        </div>
+
+        <div class="edit-field">
+          <div class="edit-label-col">
+            <label class="edit-label">Téléphone</label>
+          </div>
+          <div class="edit-input-col">
+            <input class="edit-input" [(ngModel)]="editData.telephone" placeholder="Téléphone"/>
+          </div>
+        </div>
+
+        <div class="edit-field" [class.field-locked]="isFieldLocked('dateNaissance')">
+          <div class="edit-label-col">
+            <label class="edit-label">Date de naissance</label>
+          </div>
+          <div class="edit-input-col">
+            <div class="input-lock-wrapper">
+              <input class="edit-input" type="date" [(ngModel)]="editData.dateNaissance" [disabled]="isFieldLocked('dateNaissance')"/>
+              <span class="lock-icon" *ngIf="isFieldLocked('dateNaissance')">🔒</span>
+            </div>
+            <div class="field-helper" *ngIf="isFieldLocked('dateNaissance')">Non modifiable.</div>
+          </div>
+        </div>
+
+        <div class="edit-field" [class.field-locked]="isFieldLocked('sexe')">
+          <div class="edit-label-col">
+            <label class="edit-label">Sexe biologique</label>
+          </div>
+          <div class="edit-input-col">
+            <div class="input-lock-wrapper">
+              <select class="edit-input" [(ngModel)]="editData.sexe" [disabled]="isFieldLocked('sexe')">
+                <option value="">-- Sélectionner --</option>
+                <option value="Homme">Homme</option>
+                <option value="Femme">Femme</option>
+              </select>
+              <span class="lock-icon" *ngIf="isFieldLocked('sexe')">🔒</span>
+            </div>
+            <div class="field-helper" *ngIf="isFieldLocked('sexe')">Non modifiable.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN TOP: Medical Info -->
+    <div class="bento-card bento-medical">
+      <div class="bento-header">
+        <div class="bento-icon-wrapper medical-icon"><span class="bento-icon">🏥</span></div>
+        <h3>Données Médicales</h3>
+      </div>
+      
+      <div class="bento-body" *ngIf="!editMode">
+        <div class="medical-grid">
+          <div class="medical-block">
+            <span class="medical-label">Groupe Sanguin</span>
+            <span class="medical-value blood-type">{{ profil.groupeSanguin || 'N/A' }}</span>
+          </div>
+          <div class="medical-block">
+            <span class="medical-label">Adresse Domicilière</span>
+            <span class="medical-value">{{ profil.adresse || '-' }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- EDIT MODE: Medical -->
+      <div class="bento-body edit-body" *ngIf="editMode">
+        <div class="edit-field">
+          <div class="edit-label-col">
+            <label class="edit-label">Adresse Domicilière</label>
+          </div>
+          <div class="edit-input-col">
+            <input class="edit-input" [(ngModel)]="editData.adresse" placeholder="Adresse complète"/>
+          </div>
+        </div>
+        
+        <div class="edit-field" [class.field-locked]="isFieldLocked('groupeSanguin')">
+          <div class="edit-label-col">
+            <label class="edit-label">Groupe sanguin</label>
+          </div>
+          <div class="edit-input-col">
+            <div class="input-lock-wrapper">
+              <select class="edit-input" [(ngModel)]="editData.groupeSanguin" [disabled]="isFieldLocked('groupeSanguin')">
+                <option value="">-- Sélectionner --</option>
+                <option value="A+">A+</option><option value="A-">A-</option>
+                <option value="B+">B+</option><option value="B-">B-</option>
+                <option value="AB+">AB+</option><option value="AB-">AB-</option>
+                <option value="O+">O+</option><option value="O-">O-</option>
+              </select>
+              <span class="lock-icon" *ngIf="isFieldLocked('groupeSanguin')">🔒</span>
+            </div>
+            <div class="field-helper" *ngIf="isFieldLocked('groupeSanguin')">Non modifiable.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN BOTTOM: Identity Status (View Mode Only) -->
+    <div class="bento-card bento-identity identity-status-card" *ngIf="!editMode">
+      <div class="bento-header">
+        <div class="bento-icon-wrapper identity-icon"><span class="bento-icon">🪪</span></div>
+        <h3>Statut d'Identité</h3>
+      </div>
+      <div class="bento-body">
+        <div class="identity-status-row">
+          <div class="id-slots">
+            <div class="id-slot" *ngFor="let i of [1,2,3]; let idx = index"
+                 [class.slot-used]="idx < (profil.nameChangeCount || 0)"
+                 [class.slot-free]="idx >= (profil.nameChangeCount || 0)">
+              <span>{{ idx < (profil.nameChangeCount || 0) ? '✓' : idx + 1 }}</span>
+            </div>
+            <span class="id-slots-label">{{ profil.nameChangeCount || 0 }}/3 autorisations</span>
+          </div>
+          <span class="id-status-badge"
+                [class.id-badge-green]="canEditName()"
+                [class.id-badge-orange]="!canEditName() && (profil.nameChangeCount || 0) < 3"
+                [class.id-badge-red]="(profil.nameChangeCount || 0) >= 3">
+            <ng-container *ngIf="canEditName()">Disponible</ng-container>
+            <ng-container *ngIf="!canEditName() && (profil.nameChangeCount || 0) < 3">Délai de sécurité</ng-container>
+            <ng-container *ngIf="(profil.nameChangeCount || 0) >= 3">Verrouillé</ng-container>
+          </span>
+        </div>
+        <div class="id-next-date" *ngIf="!canEditName() && (profil.nameChangeCount || 0) < 3">
+          Prochaine modification disponible le <strong>{{ getNextChangeDate() }}</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- FULL WIDTH BOTTOM: Account Security -->
+    <div class="bento-card bento-security" *ngIf="!editMode">
+      <div class="security-content">
+        <div class="sec-left">
+          <div>
+            <h3>Sécurité du Compte</h3>
+            <p>Gérez vos identifiants et la protection de vos données médicales.</p>
+          </div>
+        </div>
+        <div class="sec-right">
+          <button class="btn-sec btn-password" (click)="openPasswordModal()">Modifier le mot de passe</button>
+          <button class="btn-sec btn-delete" (click)="openDeleteModal()">Supprimer le compte</button>
+        </div>
+      </div>
+    </div>
+
+  </div> <!-- END BENTO GRID -->
+
+  <!-- Password Modal -->
+  <div class="modal-overlay" *ngIf="showPasswordModal" (click)="closePasswordModal()">
+    <div class="modal-box" (click)="$event.stopPropagation()">
+      <h3>🔑 Changer le mot de passe</h3>
+      <div class="modal-field">
+        <label>Mot de passe actuel</label>
+        <div class="input-wrapper">
+          <input class="edit-input" [type]="showCurrentPassword ? 'text' : 'password'" [(ngModel)]="passwordData.currentPassword" placeholder="Mot de passe actuel"/>
+          <span class="password-toggle" [class.toggle-visible]="showCurrentPassword" (click)="togglePassword('current')"></span>
+        </div>
+      </div>
+      <div class="modal-field">
+        <label>Nouveau mot de passe</label>
+        <div class="input-wrapper">
+          <input class="edit-input" [type]="showNewPassword ? 'text' : 'password'" [(ngModel)]="passwordData.newPassword" placeholder="Nouveau mot de passe"/>
+          <span class="password-toggle" [class.toggle-visible]="showNewPassword" (click)="togglePassword('new')"></span>
+        </div>
+      </div>
+      <div class="modal-field">
+        <label>Confirmer le nouveau mot de passe</label>
+        <div class="input-wrapper">
+          <input class="edit-input" [type]="showConfirmPassword ? 'text' : 'password'" [(ngModel)]="passwordData.confirmPassword" placeholder="Confirmer"/>
+          <span class="password-toggle" [class.toggle-visible]="showConfirmPassword" (click)="togglePassword('confirm')"></span>
+        </div>
+      </div>
+      <div class="ncm-actions" style="padding:0; margin-top:16px;">
+        <button class="btn-ncm-cancel" (click)="closePasswordModal()">Annuler</button>
+        <button class="btn-ncm-confirm" (click)="savePassword()">Enregistrer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Modal -->
+  <div class="modal-overlay" *ngIf="showDeleteModal" (click)="closeDeleteModal()">
+    <div class="modal-box modal-danger" (click)="$event.stopPropagation()">
+      <h3>⚠️ Supprimer le compte</h3>
+      <p class="modal-warning">Cette action est irréversible. Toutes vos données seront supprimées définitivement.</p>
+      <div class="modal-field">
+        <label>Confirmez avec votre mot de passe</label>
+        <div class="input-wrapper">
+          <input class="edit-input" [type]="showDeletePassword ? 'text' : 'password'" [(ngModel)]="deletePassword" placeholder="Mot de passe"/>
+          <span class="password-toggle" [class.toggle-visible]="showDeletePassword" (click)="togglePassword('delete')"></span>
+        </div>
+      </div>
+      <div class="ncm-actions" style="padding:0; margin-top:16px;">
+        <button class="btn-ncm-cancel" (click)="closeDeleteModal()">Annuler</button>
+        <button class="btn-ncm-confirm btn-delete-confirm" (click)="confirmDelete()">Supprimer définitivement</button>
+      </div>
+    </div>
+  </div>
+
+</div>

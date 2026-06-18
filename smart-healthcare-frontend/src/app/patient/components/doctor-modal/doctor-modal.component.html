@@ -1,0 +1,346 @@
+<div class="dm-overlay" *ngIf="isVisible && doctor" (click)="onOverlayClick($event)">
+  <div class="dm-panel">
+    
+    <!-- ════ HEADER ZONE ════ -->
+    <div class="dm-header" [style.background]="getHeroGradient(doctor.specialite)">
+      <div class="dm-header-vignette"></div>
+      <div class="dm-grid-overlay"></div>
+      
+      <!-- Close Button -->
+      <button class="dm-close-btn" (click)="close()">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+
+      <!-- Content -->
+      <div class="dm-header-content">
+        <!-- Left: Info -->
+        <div class="dm-header-info">
+          <div class="dm-spec-tag">
+            <span class="dm-spec-dot"></span>
+            {{ doctor.specialite || 'Médecine Générale' }}
+            <span class="dm-rank-sep" *ngIf="doctor.rank">|</span>
+            <span class="dm-rank-label" *ngIf="doctor.rank" [ngClass]="'rank-' + doctor.rank">
+              MÉDECIN CLASSÉ #{{ doctor.rank }}
+            </span>
+          </div>
+          
+          <h2 class="dm-name">Dr. {{ doctor.nom }}</h2>
+          
+          <div class="dm-meta-simple">
+            <span class="dms-item">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              {{ doctor.anneesExperience || 0 }} ans d'expérience
+            </span>
+            <span class="dms-divider"></span>
+            <span class="dms-item">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              Membre depuis {{ getMemberYear(doctor.dateInscription) }}
+            </span>
+          </div>
+        </div>
+
+        <!-- Right: Avatar -->
+        <div class="dm-avatar-wrapper">
+          <div class="dm-avatar-halo"></div>
+          <div class="dm-avatar-core spec-avatar" [ngClass]="getSpecClass(doctor.specialite)">
+             <span class="dm-avatar-svg spec-icon" [innerHTML]="getSpecIcon(doctor.specialite)"></span>
+             <div class="spec-avatar-glow"></div>
+          </div>
+          <div class="dm-tier-badge" [ngClass]="getExpTier(doctor.anneesExperience).cssClass">
+            {{ getExpTier(doctor.anneesExperience).label }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════ BODY ZONE ════ -->
+    <div class="dm-body">
+
+      <!-- 💎 HORIZONTAL CONTACT ROW -->
+      <div class="dm-contact-row">
+        
+        <div class="contact-item">
+          <div class="ci-icon ci-email">
+            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div class="ci-text">
+            <span class="ci-val" [title]="doctor.email">{{ doctor.email || 'Non renseigné' }}</span>
+            <span class="ci-lbl">COURRIEL</span>
+          </div>
+        </div>
+        
+        <div class="contact-item">
+          <div class="ci-icon ci-phone">
+            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <div class="ci-text">
+            <span class="ci-val">{{ doctor.telephone || 'Non renseigné' }}</span>
+            <span class="ci-lbl">LIGNE DIRECTE</span>
+          </div>
+        </div>
+        
+        <div class="contact-item">
+          <div class="ci-icon ci-location">
+            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div class="ci-text">
+            <span class="ci-val" [title]="doctor.adresseCabinet">{{ doctor.adresseCabinet || 'Non renseigné' }}</span>
+            <span class="ci-lbl">CABINET MÉDICAL</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- TABS ROW -->
+      <div class="dm-tabs-container">
+        <div class="dm-tab" [class.active]="activeTab === 'dispo'" (click)="activeTab = 'dispo'">
+          <span class="dm-tab-icon">📅</span>
+          <span class="dm-tab-text">Disponibilités</span>
+        </div>
+        <div class="dm-tab" [class.active]="activeTab === 'avis'" (click)="activeTab = 'avis'">
+          <span class="dm-tab-icon">⭐</span>
+          <span class="dm-tab-text">Avis Patients</span>
+          <span class="dm-tab-badge" *ngIf="doctor.nombreAvis > 0">{{ doctor.nombreAvis }}</span>
+        </div>
+        <div class="dm-tab-slider" [class.slide-right]="activeTab === 'avis'"></div>
+      </div>
+
+      <!-- 💎 PREMIUM AVAILABILITY TIMELINE -->
+      <div class="dm-avail-section" *ngIf="activeTab === 'dispo'">
+        
+        <!-- Loading state -->
+        <div class="dm-unified-panel loading-panel" *ngIf="disposLoading">
+          <div class="dispo-spinner"></div>
+          <span class="empty-text">Consultation des créneaux en direct...</span>
+        </div>
+
+        <div class="dm-timeline-container" *ngIf="!disposLoading && upcomingDispos.length > 0">
+          <div class="dm-timeline-line"></div>
+          
+          <div class="dm-day-card" *ngFor="let dispo of upcomingDispos; let i = index" [style.animation-delay]="(i * 100) + 'ms'">
+            <div class="dm-day-glow"></div>
+            
+            <div class="dm-day-badge">
+              <span class="dm-db-day">{{ formatDispoDate(dispo.date).split(' ')[0] }}</span>
+              <span class="dm-db-num">{{ formatDispoDate(dispo.date).split(' ')[1] }}</span>
+              <span class="dm-db-month">{{ formatDispoDate(dispo.date).split(' ')[2] }}</span>
+            </div>
+
+            <div class="dm-day-content">
+              <div class="dm-day-header">
+                <span class="dm-day-title">Disponibilités du jour</span>
+                <div class="dm-day-status">
+                  <span class="dm-duration-tag" *ngIf="sysConfig">⏱️ {{ sysConfig.dureeCreneau }} min</span>
+                  <div class="live-indicator"></div>
+                  <span>Ouvert</span>
+                </div>
+              </div>
+
+              <div class="dm-slots-grid">
+                <button class="dm-slot-pill" 
+                        *ngFor="let c of dispo.creneaux.slice(0,6)"
+                        (click)="onSlotClick(dispo.date, c)">
+                  <span class="dm-slot-time">{{ c }}</span>
+                </button>
+                <button class="dm-slot-pill" 
+                        *ngIf="dispo.creneaux.length > 6"
+                        (click)="onSeeAll(dispo.date)">
+                  <span class="dm-slot-time">Voir tout</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="dm-empty-state" *ngIf="!disposLoading && upcomingDispos.length === 0">
+          <div class="dm-empty-glow"></div>
+          <div class="dm-empty-icon">📅</div>
+          <h3>Aucun créneau libre</h3>
+          <p>Le Dr. {{ doctor?.nom }} n'a pas de disponibilités affichées pour les prochains jours.</p>
+          <button class="dm-btn-notify">Être alerté du prochain désistement</button>
+        </div>
+      </div>
+
+      <!-- 🌟 RATINGS SECTION — PREMIUM REDESIGN -->
+      <div class="dm-section" *ngIf="activeTab === 'avis'">
+        
+        <!-- Summary Dashboard Card -->
+        <div class="dm-rating-summary-card" *ngIf="!ratingsLoading && doctorRatings.length > 0">
+          <div class="dm-rsc-left">
+            <div class="dm-rsc-big-val">{{ doctor.ratingMoyen | number:'1.1-1' }}</div>
+            <div class="dm-rsc-stars">
+              <span *ngFor="let s of [1,2,3,4,5]" class="dm-mini-star" [class.filled]="s <= doctor.ratingMoyen">★</span>
+            </div>
+            <div class="dm-rsc-total">{{ doctor.nombreAvis }} avis patients</div>
+          </div>
+          
+          <div class="dm-rsc-divider"></div>
+          
+          <div class="dm-rsc-right">
+            <div class="dm-rsc-bar-row" *ngFor="let d of getRatingDistribution()">
+              <span class="dm-rsc-bar-label">{{ d.stars }}★</span>
+              <div class="dm-rsc-bar-bg">
+                <div class="dm-rsc-bar-fill" [style.width.%]="d.percent"></div>
+              </div>
+              <span class="dm-rsc-bar-percent">{{ d.percent }}%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Loading -->
+        <div class="dm-ratings-loading" *ngIf="ratingsLoading">
+          <div class="dm-zen-spinner"></div>
+          <span>Chargement des avis...</span>
+        </div>
+
+        <!-- No ratings yet -->
+        <div class="dm-no-ratings" *ngIf="!ratingsLoading && doctorRatings.length === 0">
+          <div class="dm-nr-glow"></div>
+          <span class="dm-no-ratings-icon">✨</span>
+          <span class="dm-no-ratings-title">Aucun avis pour le moment</span>
+          <span class="dm-no-ratings-sub">Prenez rendez-vous et soyez le premier à partager votre expérience !</span>
+        </div>
+
+        <!-- Ratings list -->
+        <div class="dm-ratings-list" *ngIf="!ratingsLoading && doctorRatings.length > 0">
+          <div class="dm-review-card" *ngFor="let rating of doctorRatings; let idx = index" 
+               [class.my-review]="rating.patientId === patientId"
+               [style.animation-delay]="(idx * 80) + 'ms'">
+            
+            <div class="dm-rc-header">
+              <div class="dm-rc-user">
+                <div class="dm-rc-avatar" [class.anon]="rating.anonymous" 
+                     [style.background]="rating.anonymous ? 'rgba(255,255,255,0.05)' : getInitialBg(rating.patientNom)">
+                  {{ getDisplayInitial(rating) }}
+                </div>
+                <div class="dm-rc-info">
+                  <div class="dm-rc-name">
+                    {{ getDisplayName(rating) }}
+                    <div class="dm-rc-badge" *ngIf="rating.patientId === patientId">VOUS</div>
+                  </div>
+                  <div class="dm-rc-date">{{ formatRatingDate(rating.createdAt) }}</div>
+                </div>
+              </div>
+              
+              <div class="dm-rc-meta">
+                <div class="dm-rc-stars">
+                  <span *ngFor="let s of [1,2,3,4,5]" class="dm-rc-star" [class.filled]="s <= rating.stars">★</span>
+                </div>
+                <button class="dm-rc-edit-btn" *ngIf="rating.patientId === patientId" (click)="onUpdateRating(rating)">
+                  <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                  Modifier
+                </button>
+              </div>
+            </div>
+
+            <div class="dm-rc-body" *ngIf="rating.comment">
+              <span class="dm-rc-quote">“</span>
+              <p class="dm-rc-comment">{{ rating.comment }}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- EXACT REPLICA OF ACCUEIL RATING MODAL (Update Flow) -->
+        <div class="rating-overlay" *ngIf="showUpdateForm" (click)="$event.stopPropagation()">
+          <div class="rating-panel" (click)="$event.stopPropagation()">
+            
+            <!-- Success state -->
+            <div class="rating-success" *ngIf="ratingSubmitted">
+              <div class="rs-glow"></div>
+              <div class="rating-success-icon-wrap">
+                <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </div>
+              <div class="rating-success-title">Merci pour votre confiance !</div>
+              <div class="rating-success-sub">Votre avis a été mis à jour avec succès et aide d'autres patients.</div>
+              <button class="rating-close-btn" (click)="showUpdateForm = false">Fermer</button>
+            </div>
+
+            <!-- Rating form -->
+            <div class="rating-form" *ngIf="!ratingSubmitted">
+              <div class="rating-header">
+                <div class="rating-header-icon" [style.background]="getHeroGradientForPill(doctor.specialite)">
+                  <div class="rhi-svg-wrap" [innerHTML]="getSpecIcon(doctor.specialite)"></div>
+                </div>
+                <div class="rating-header-info">
+                  <div class="rating-doctor-name">Dr. {{ doctor.nom }}</div>
+                  <div class="rating-doctor-spec">{{ doctor.specialite }}</div>
+                  <div class="rating-rdv-date">Modification de votre avis</div>
+                </div>
+                <button class="dm-close" (click)="showUpdateForm = false">
+                  <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none">
+                    <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                  </svg>
+                </button>
+              </div>
+
+              <div class="rating-divider"></div>
+
+              <!-- Stars -->
+              <div class="rating-stars-section">
+                <div class="rating-stars-label">Comment évaluez-vous cette consultation ?</div>
+                <div class="rating-stars-row">
+                  <span *ngFor="let s of [1,2,3,4,5]" 
+                        [class]="getStarClass(s)"
+                        (click)="setRatingStar(s)"
+                        (mouseenter)="setRatingHover(s)"
+                        (mouseleave)="clearRatingHover()">★</span>
+                </div>
+                <div class="rating-stars-label-active" *ngIf="updateStars > 0">
+                  {{ getRatingLabel(updateStars) }}
+                </div>
+              </div>
+
+              <!-- Comment -->
+              <div class="rating-comment-section">
+                <label class="rating-comment-label">Votre avis détaillé</label>
+                <textarea class="rating-textarea" 
+                          [(ngModel)]="updateComment" 
+                          placeholder="Partagez votre expérience..."
+                          rows="3"></textarea>
+              </div>
+
+              <!-- Anonymous Option -->
+              <div class="rating-anon-section">
+                <label class="rating-anon-label">
+                  <div class="r-check-wrap">
+                    <input type="checkbox" [(ngModel)]="updateAnonymous">
+                    <div class="r-check-custom"></div>
+                  </div>
+                  <div class="r-anon-texts">
+                    <span class="r-anon-title">Publier mon avis de façon anonyme</span>
+                    <p class="rating-anon-hint">Votre nom ne sera pas affiché publiquement.</p>
+                  </div>
+                </label>
+              </div>
+
+              <!-- Submit -->
+              <div class="rating-footer">
+                <button class="rating-cancel-btn" (click)="showUpdateForm = false">Annuler</button>
+                <button class="rating-submit-btn" 
+                        [disabled]="updateStars === 0 || updatingRating"
+                        (click)="submitUpdateRating()">
+                  <span *ngIf="!updatingRating">⭐ Enregistrer les modifications</span>
+                  <div class="dm-mini-spinner" *ngIf="updatingRating"></div>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ════ FOOTER ZONE ════ -->
+    <div class="dm-footer">
+      <button class="dm-btn dm-btn-cancel" (click)="close()">Fermer</button>
+      <button class="dm-btn dm-btn-primary" (click)="onBookAppointment()">
+        <span class="dm-btn-icon">📅</span>
+        Prendre Rendez-vous
+        <div class="dm-btn-glow"></div>
+      </button>
+    </div>
+
+  </div>
+</div>

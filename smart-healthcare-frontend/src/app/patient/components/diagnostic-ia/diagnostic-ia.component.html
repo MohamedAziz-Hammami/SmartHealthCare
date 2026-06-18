@@ -1,0 +1,295 @@
+<div class="diag-wrap">
+
+  <!-- HEADER -->
+  <div class="diag-header">
+    <div class="diag-header-left">
+      <div class="diag-header-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2v2"/><path d="M5 4v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V4"/><path d="M5 8h14"/><path d="M9 12h6"/><circle cx="12" cy="16" r="1.5" fill="currentColor"/></svg>
+      </div>
+      <div>
+        <div class="diag-title">DiagnoSense</div>
+        <div class="diag-subtitle">Assistant médical intelligent</div>
+      </div>
+    </div>
+    <div class="diag-header-right">
+      <div class="status-pill" [class.online]="apiOnline" [class.offline]="!apiOnline">
+        <span class="status-dot"></span>
+        <span *ngIf="apiOnline">Modèle actif · {{ apiSymptomCount }} symptômes</span>
+        <span *ngIf="!apiOnline">Modèle hors ligne</span>
+      </div>
+      
+      <button class="reset-btn" (mousedown)="$event.preventDefault()" (click)="resetChat()" *ngIf="chatStarted">↺ Recommencer</button>
+    </div>
+  </div>
+
+  <!-- CHAT AREA -->
+  <div class="chat-area" id="chatMessages">
+
+    <!-- WELCOME SCREEN -->
+    <div class="welcome-screen" *ngIf="!chatStarted">
+      <div class="welcome-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2v2"/><path d="M5 4v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V4"/><path d="M5 8h14"/><path d="M9 12h6"/><circle cx="12" cy="16" r="1.5" fill="currentColor"/></svg>
+      </div>
+      <h3 class="welcome-title">Bonjour, je suis DiagnoSense</h3>
+      <p class="welcome-desc">
+        Je vais vous poser une série de questions ciblées sur vos symptômes
+        pour vous orienter vers le bon spécialiste médical.
+      </p>
+      <button class="start-btn" (mousedown)="$event.preventDefault()" (click)="startChat()">
+        Commencer la consultation guidée <span class="btn-arrow">→</span>
+      </button>
+      <p class="welcome-disclaimer">
+        ⚠️ Outil d'aide uniquement — Ne remplace pas un avis médical professionnel
+      </p>
+      <div class="dataset-attribution">
+        Source du dataset : <a href="https://www.kaggle.com/datasets/itachi9604/disease-symptom-description-dataset" target="_blank">Kaggle (Disease Symptom Prediction)</a>
+      </div>
+    </div>
+
+    <!-- MESSAGES LOOP -->
+    <ng-container *ngFor="let msg of messages">
+
+      <!-- RESULT CARD -->
+      <div class="msg-row bot" *ngIf="msg.isResult && msg.resultData">
+        <div class="avatar bot-avatar">🩺</div>
+        <div class="result-card">
+          <div class="result-card-top"><span>✦ Résultat du diagnostic</span></div>
+          <div class="result-card-body">
+            <div class="result-disease">{{ toFrenchDisease(msg.resultData.disease) }}</div>
+            <div class="conf-meter">
+              <div class="conf-meter-header">
+                <span class="conf-label">Indice de confiance</span>
+                <span class="conf-value" [style.color]="getConfidenceColor(msg.resultData.confidence)">
+                  {{ msg.resultData.confidence }}%
+                </span>
+              </div>
+              <div class="conf-bar-track">
+                <div class="conf-bar-fill"
+                  [style.width.%]="msg.resultData.confidence"
+                  [style.background]="getConfidenceGradient(msg.resultData.confidence)">
+                </div>
+              </div>
+            </div>
+            <div class="result-pills">
+              <span class="r-pill specialist-pill">🏥 {{ toFrenchSpecialist(msg.resultData.specialist) }}</span>
+              <span class="r-pill meta-pill">⏱ {{ getDurationLabel() }}</span>
+              <span class="r-pill meta-pill">📊 {{ getSeverityLabel() }}</span>
+            </div>
+                          <button class="result-inline-btn" (mousedown)="$event.preventDefault()" (click)="openResultPanel()">
+                📋 Ouvrir le rapport détaillé
+              </button>
+            </div>
+          </div>
+      </div>
+
+      <!-- BOT MESSAGE -->
+      <div class="msg-row bot" *ngIf="!msg.isResult && msg.from === 'bot'">
+        <div class="avatar bot-avatar">🩺</div>
+        <div class="msg-col">
+          <div class="bubble bot-bubble" [innerHTML]="formatText(msg.text)"></div>
+          <div class="msg-time">{{ msg.time }}</div>
+        </div>
+      </div>
+
+      <!-- USER MESSAGE -->
+      <div class="msg-row user" *ngIf="msg.from === 'user'">
+        <div class="msg-col">
+          <div class="bubble user-bubble">{{ msg.text }}</div>
+          <div class="msg-time user-time">{{ msg.time }}</div>
+        </div>
+        <div class="avatar user-avatar">👤</div>
+      </div>
+
+    </ng-container>
+
+    <!-- TYPING INDICATOR -->
+    <div class="msg-row bot" *ngIf="isTyping">
+      <div class="avatar bot-avatar">🩺</div>
+      <div class="typing-dots"><span></span><span></span><span></span></div>
+    </div>
+
+  </div>
+
+  <!-- QUICK REPLIES — mousedown prevents textarea blur, click handles logic -->
+  <div class="quick-replies-area" *ngIf="quickReplies.length > 0 && chatStarted">
+    <button
+      class="qr-btn"
+      *ngFor="let r of quickReplies; let i = index"
+      [style.animation-delay]="(i * 0.05) + 's'"
+      type="button"
+      (mousedown)="$event.preventDefault()"
+      (click)="handleQuickReply(r); $event.stopPropagation()">
+      {{ r.label }}
+    </button>
+  </div>
+
+  <!-- TEXT INPUT -->
+  <div class="input-area">
+    <textarea
+      #chatInputRef
+      class="chat-input"
+      [(ngModel)]="userInput"
+      placeholder="Décrivez vos symptômes en français... (ex: j'ai de la fièvre et mal à la tête)"
+      rows="1"
+      (keydown)="handleKeydown($event)">
+    </textarea>
+    <button
+      class="send-btn"
+      type="button"
+      (mousedown)="$event.preventDefault()"
+      (click)="sendTextMessage()"
+      [disabled]="!userInput.trim() || isTyping">
+      ➤
+    </button>
+  </div>
+
+</div>
+
+
+
+<div class="result-overlay" *ngIf="isResultPanelOpen && activeResult">
+  <div class="result-panel" (click)="$event.stopPropagation()">
+    <div class="panel-ambient" aria-hidden="true">
+      <span class="ambient-orb orb-a"></span>
+      <span class="ambient-orb orb-b"></span>
+      <span class="ambient-grid"></span>
+    </div>
+
+    <div class="panel-head">
+      <div class="panel-title-wrap">
+        <div class="panel-kicker">Rapport de diagnostic</div>
+        <h3 class="panel-disease-title">{{ toFrenchDisease(activeResult.disease) }}</h3>
+        <p
+          class="panel-disease-description"
+          *ngIf="hasDiseaseDescription(activeResult)"
+          [class.expanded]="isDiseaseDescriptionExpanded"
+          (click)="toggleDiseaseDescription()"
+          [title]="isDiseaseDescriptionExpanded ? 'Cliquer pour réduire' : 'Cliquer pour afficher plus'">
+          {{ activeResult.disease_description }}
+        </p>
+        <p class="panel-orientation">Orientation recommandée: {{ toFrenchSpecialist(activeResult.specialist) }}</p>
+      </div>
+    </div>
+
+    <div class="panel-grid">
+      <section class="panel-card confidence-card">
+        <div class="panel-card-title">Indice de confiance</div>
+        <div class="confidence-showcase">
+          <div class="confidence-dial" [style.--conf-color]="getConfidenceColor(activeResult.confidence)">
+            <svg class="confidence-ring" viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="ring-track" cx="60" cy="60" r="52"></circle>
+              <circle class="ring-value"
+                cx="60"
+                cy="60"
+                r="52"
+                [style.stroke]="getConfidenceColor(activeResult.confidence)"
+                [style.--ring-target]="getConfidenceRingOffset(activeResult.confidence)">
+              </circle>
+            </svg>
+            <div class="dial-core">
+              <span>{{ activeResult.confidence }}%</span>
+              <small>Confiance</small>
+            </div>
+          </div>
+          <div class="confidence-meta">
+            <div class="panel-confidence-row">
+              <span class="panel-confidence-value" [style.color]="getConfidenceColor(activeResult.confidence)">{{ activeResult.confidence }}%</span>
+              <span class="panel-confidence-band">{{ getConfidenceBand(activeResult.confidence) }}</span>
+            </div>
+            <div class="conf-bar-track">
+              <div class="conf-bar-fill"
+                [style.width.%]="activeResult.confidence"
+                [style.background]="getConfidenceGradient(activeResult.confidence)">
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="panel-advice">{{ getConfidenceAdvice(activeResult.confidence) }}</p>
+
+        
+
+        <div class="result-pills">
+          <span class="r-pill meta-pill">⏱ {{ getDurationLabel() }}</span>
+          <span class="r-pill meta-pill">📊 {{ getSeverityLabel() }}</span>
+        </div>
+      </section>
+
+      <section class="panel-card alt-diseases-card" *ngIf="getOtherLikelyCandidates(activeResult).length > 0">
+        <div class="panel-card-title">Autres maladies possibles</div>
+        <div class="alt-diseases-list">
+          <div class="alt-disease-item" *ngFor="let c of getOtherLikelyCandidates(activeResult); let i = index" [style.animation-delay]="getAltDiseaseRevealDelay(i)">
+            <div class="alt-confidence-dial" [style.--conf-color]="getConfidenceColor(c.confidence)">
+              <svg class="confidence-ring alt-ring" viewBox="0 0 120 120" aria-hidden="true">
+                <circle class="ring-track" cx="60" cy="60" r="52"></circle>
+                <circle class="ring-value alt-ring-value"
+                  cx="60"
+                  cy="60"
+                  r="52"
+                  [style.stroke]="getConfidenceColor(c.confidence)"
+                  [style.--ring-target]="getConfidenceRingOffset(c.confidence)"
+                  [style.animation-delay]="getAltRingDelay(i)">
+                </circle>
+              </svg>
+              <div class="alt-dial-core">{{ c.confidence }}%</div>
+            </div>
+            <div class="alt-disease-name" [style.animation-delay]="getAltDiseaseRevealDelay(i)">
+              {{ toFrenchDisease(c.disease) }}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel-card symptoms-card-bottom panel-card-wide">
+        <div class="panel-card-title">Symptômes analysés ({{ getResultSymptoms(activeResult).length }})</div>
+        <div class="result-sym-tags panel-tags">
+          <span class="sym-tag panel-symptom-chip" *ngFor="let s of getResultSymptoms(activeResult); let i = index" [style.animation-delay]="(i * 0.08) + 's'">
+            {{ toFrenchSymptom(s) }}
+          </span>
+        </div>
+      </section>
+
+      <section class="panel-card panel-card-wide">
+        <div class="panel-card-title">Médecins recommandés</div>
+        <div class="doctors-loading" *ngIf="doctorsLoading">
+          <div class="doctors-loading-dot"></div>
+          <div class="doctors-loading-dot"></div>
+          <div class="doctors-loading-dot"></div>
+          <span>Recherche des spécialistes...</span>
+        </div>
+
+        <div class="doctors-list" *ngIf="!doctorsLoading && recommendedDoctors.length > 0">
+          <div class="doctor-rec-card"
+            *ngFor="let doc of recommendedDoctors; let i = index"
+            [style.animation-delay]="(i * 0.08) + 's'"
+            (mousedown)="$event.preventDefault()"
+            (click)="bookWithDoctor(doc)">
+            <div class="doc-avatar" [ngClass]="getDoctorSpecClass(doc.specialite)">
+              <span class="doc-avatar-glow"></span>
+              <span class="doc-spec-icon" [innerHTML]="getDoctorSpecIcon(doc.specialite)"></span>
+            </div>
+            <div class="doc-info">
+              <div class="doc-name">Dr. {{ doc.nom }}</div>
+              <div class="doc-spec">{{ doc.specialite }}</div>
+              <div class="doc-location" *ngIf="doc.adresseCabinet">📍 {{ doc.adresseCabinet }}</div>
+            </div>
+            <button class="doc-rdv-btn"
+              (mousedown)="$event.preventDefault()"
+              (click)="bookWithDoctor(doc); $event.stopPropagation()">
+              Prendre RDV →
+            </button>
+          </div>
+        </div>
+
+        <div class="no-doctors" *ngIf="!doctorsLoading && recommendedDoctors.length === 0">
+          Aucun spécialiste {{ toFrenchSpecialist(activeResult.specialist) }} disponible pour le moment.
+        </div>
+      </section>
+    </div>
+
+    <div class="panel-foot">
+      <button class="panel-tertiary" (mousedown)="$event.preventDefault()" (click)="continueRefiningFromPanel()">Continuer la conversation</button>
+      <button class="panel-secondary" (mousedown)="$event.preventDefault()" (click)="closeResultPanel()">Fermer</button>
+      <button class="panel-primary" (mousedown)="$event.preventDefault()" (click)="resetChat()">Nouvelle consultation</button>
+    </div>
+  </div>
+</div>

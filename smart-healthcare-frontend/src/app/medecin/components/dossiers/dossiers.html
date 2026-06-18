@@ -1,0 +1,725 @@
+<div class="dossiers-root" [class.is-detail]="mode === 'detail'">
+
+  <!-- ══════════════════════════════════════════════════════════
+       LEFT COLUMN
+  ══════════════════════════════════════════════════════════ -->
+  <div class="left-col">
+
+    <!-- ── BROWSE HEADER ── -->
+    <div class="browse-header" [class.hidden]="mode === 'detail'">
+      <div class="browse-hero">
+        <div class="browse-hero-left">
+          <div class="browse-eyebrow">ESPACE MÉDECIN</div>
+          <h1 class="browse-title">Dossiers Patients</h1>
+          <p class="browse-sub">{{ patients.length }} patients enregistrés dans votre système</p>
+        </div>
+        <div class="browse-hero-stats header-stats">
+          <div class="hstat hstat-recent">
+            <span class="hstat-num recent-num">{{ recentCount }}</span>
+            <span class="hstat-label">Récents</span>
+          </div>
+          <div class="hstat hstat-active">
+            <span class="hstat-num active-num">{{ mediumCount }}</span>
+            <span class="hstat-label">Actifs</span>
+          </div>
+          <div class="hstat hstat-inactive">
+            <span class="hstat-num inactive-num">{{ oldCount }}</span>
+            <span class="hstat-label">Inactifs</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search & Filters -->
+      <div class="browse-controls-row">
+        <div class="browse-search-wrap">
+          <div class="browse-search">
+            <span class="bs-icon">🔍</span>
+            <input class="bs-input" type="text"
+                   [(ngModel)]="searchTerm"
+                   (input)="onSearch()"
+                   placeholder="Rechercher un patient par nom..."/>
+            <button class="bs-clear" *ngIf="searchTerm" (click)="clearSearch()">✕</button>
+          </div>
+        </div>
+
+        <div class="sort-controls">
+          <span class="sort-label">Trier par :</span>
+          <div class="sort-btns">
+            <button class="sort-btn" [class.active]="sortMode === 'recent'" (click)="changeSort('recent')">
+               🕒 Récents
+            </button>
+            <button class="sort-btn" [class.active]="sortMode === 'active'" (click)="changeSort('active')">
+               📊 Plus d'interactions
+            </button>
+            <button class="sort-btn" [class.active]="sortMode === 'newest'" (click)="changeSort('newest')">
+               🆕 Nouveaux
+            </button>
+            <button class="sort-btn" [class.active]="sortMode === 'oldest'" (click)="changeSort('oldest')">
+               🏛️ Anciens
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Column headers -->
+      <div class="roster-header">
+        <div class="rh-patient">Patient</div>
+        <div class="rh-rdv">RDV</div>
+        <div class="rh-status">Statut</div>
+        <div class="rh-last">Dernier RDV</div>
+        <div class="rh-action"></div>
+      </div>
+    </div>
+
+    <!-- ── DETAIL PANEL HEADER ── -->
+    <div class="panel-header" [class.hidden]="mode === 'browse'">
+      <button class="btn-back" (click)="goBack()">
+        <span class="btn-back-arrow">←</span>
+        Tous les patients
+      </button>
+
+      <!-- Search bar always visible in detail mode -->
+      <div class="panel-search-wrap">
+        <div class="panel-search">
+          <span class="ps-icon">🔍</span>
+          <input class="ps-input" type="text"
+                 [(ngModel)]="searchTerm"
+                 (input)="onSearch()"
+                 placeholder="Rechercher un patient..."/>
+          <button class="ps-clear" *ngIf="searchTerm" (click)="clearSearch()">✕</button>
+        </div>
+        <span class="ps-count">{{ patients.length }} patients</span>
+      </div>
+    </div>
+
+    <!-- ── PATIENT LIST ── -->
+    <div class="patient-list"
+         [class.browse-roster]="mode === 'browse'"
+         [class.compact-list]="mode === 'detail'">
+
+      <!-- Empty state -->
+      <div class="browse-empty" *ngIf="filteredPatients().length === 0">
+        <span class="browse-empty-icon">🔍</span>
+        <h3>Aucun patient trouvé</h3>
+        <p>Essayez un autre nom</p>
+      </div>
+
+      <!-- ══ BROWSE ROWS (professional roster) ══ -->
+      <ng-container *ngIf="mode === 'browse'">
+        <div class="roster-row"
+             *ngFor="let p of filteredPatients(); let i = index; trackBy: trackByPatientId"
+             [style.animation-delay]="(i * 0.035) + 's'"
+             (click)="openPatient(p)">
+
+          <!-- Monogram + Name -->
+          <div class="rr-patient">
+            <div class="rr-monogram"
+                 [class.recent]="getRecency(p.rdvs) === 'recent'"
+                 [class.medium]="getRecency(p.rdvs) === 'medium'"
+                 [class.old]="getRecency(p.rdvs) === 'old'">
+              {{ getInitial(p.patientNom) }}
+            </div>
+            <div class="rr-name-block">
+              <div class="rr-name">{{ p.patientNom }}</div>
+              <div class="rr-id">ID #{{ p.patientId?.slice(-6) || '——' }}</div>
+            </div>
+          </div>
+
+          <!-- RDV count breakdown -->
+          <div class="rr-rdv">
+            <span class="rr-rdv-total">{{ p.rdvs.length }}</span>
+            <div class="rr-rdv-chips">
+              <span class="rr-chip ok">{{ countByStatut(p.rdvs, 'CONFIRME') }}✓</span>
+              <span class="rr-chip no" *ngIf="countByStatut(p.rdvs, 'ANNULE') > 0">{{ countByStatut(p.rdvs, 'ANNULE') }}✕</span>
+            </div>
+          </div>
+
+          <!-- Recency badge -->
+          <div class="rr-status">
+            <span class="rr-badge"
+                  [class.recent]="getRecency(p.rdvs) === 'recent'"
+                  [class.medium]="getRecency(p.rdvs) === 'medium'"
+                  [class.old]="getRecency(p.rdvs) === 'old'">
+              <span class="rr-badge-dot"></span>
+              {{
+                getRecency(p.rdvs) === 'recent' ? 'Récent' :
+                getRecency(p.rdvs) === 'medium' ? 'Actif' : 'Inactif'
+              }}
+            </span>
+          </div>
+
+          <!-- Last RDV date -->
+          <div class="rr-last">{{ formatDate(getLastRdv(p.rdvs)) }}</div>
+
+          <!-- Arrow -->
+          <div class="rr-action">
+            <span class="rr-arrow">→</span>
+          </div>
+
+          <!-- Hover progress bar accent -->
+          <div class="rr-progress">
+            <div class="rr-progress-fill"
+                 [style.width]="(countByStatut(p.rdvs, 'CONFIRME') / p.rdvs.length * 100) + '%'"></div>
+          </div>
+        </div>
+      </ng-container>
+
+      <!-- ══ COMPACT LIST (detail mode) ══ -->
+      <ng-container *ngIf="mode === 'detail'">
+        <div class="patient-item"
+             *ngFor="let p of filteredPatients(); trackBy: trackByPatientId"
+             [class.active]="selectedPatient?.patientId === p.patientId"
+             (click)="selectPatient(p)">
+
+          <div class="pi-avatar"
+               [class.recent]="getRecency(p.rdvs) === 'recent'"
+               [class.medium]="getRecency(p.rdvs) === 'medium'"
+               [class.old]="getRecency(p.rdvs) === 'old'">
+            {{ getInitial(p.patientNom) }}
+          </div>
+
+          <div class="pi-info">
+            <div class="pi-name">{{ p.patientNom }}</div>
+            <div class="pi-row">
+              <span class="rdot"
+                    [class.recent]="getRecency(p.rdvs) === 'recent'"
+                    [class.medium]="getRecency(p.rdvs) === 'medium'"
+                    [class.old]="getRecency(p.rdvs) === 'old'"></span>
+              <span class="pi-meta">{{ p.rdvs.length }} RDV · {{ formatDate(getLastRdv(p.rdvs)) }}</span>
+            </div>
+          </div>
+
+          <span class="pi-badge"
+                [class.green]="countByStatut(p.rdvs, 'CONFIRME') > 0"
+                [class.amber]="countByStatut(p.rdvs, 'CONFIRME') === 0">
+            ✓{{ countByStatut(p.rdvs, 'CONFIRME') }}
+          </span>
+        </div>
+      </ng-container>
+
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════
+       RIGHT COLUMN — detail panel
+  ══════════════════════════════════════════════════════════ -->
+  <div class="right-col" *ngIf="mode === 'detail' && selectedPatient">
+    <div class="detail-panel">
+
+      <!-- HERO -->
+      <div class="detail-hero">
+        <div class="dh-avatar">{{ getInitial(selectedPatient.patientNom) }}</div>
+
+        <div class="dh-info">
+          <div class="dh-name">{{ selectedPatient.patientNom }}</div>
+          <div class="dh-meta">
+            <span>{{ selectedPatient.rdvs.length }} rendez-vous</span>
+            <span class="dh-sep">·</span>
+            <span>Dernier : {{ formatDate(getLastRdv(selectedPatient.rdvs)) }}</span>
+            <span class="dh-sep">·</span>
+            <span class="dh-recency"
+                  [class.recent]="getRecency(selectedPatient.rdvs) === 'recent'"
+                  [class.medium]="getRecency(selectedPatient.rdvs) === 'medium'"
+                  [class.old]="getRecency(selectedPatient.rdvs) === 'old'">
+              ● {{
+                getRecency(selectedPatient.rdvs) === 'recent' ? 'Récent' :
+                getRecency(selectedPatient.rdvs) === 'medium' ? '1 mois+' : 'Inactif'
+              }}
+            </span>
+          </div>
+        </div>
+
+        <div class="dh-actions">
+          <div class="dh-stats">
+            <div class="dhs">
+              <span class="dhs-val">{{ countByStatut(selectedPatient.rdvs, 'CONFIRME') }}</span>
+              <span class="dhs-lbl">Confirmés</span>
+            </div>
+            <div class="dhs">
+              <span class="dhs-val">{{ countByStatut(selectedPatient.rdvs, 'ANNULE') }}</span>
+              <span class="dhs-lbl">Annulés</span>
+            </div>
+            <div class="dhs">
+              <span class="dhs-val">{{ patientPrescriptions.length }}</span>
+              <span class="dhs-lbl">Ordonnances</span>
+            </div>
+          </div>
+          <button class="btn-voir-presc" (click)="goToPrescriptions(selectedPatient)">
+            📋 Voir prescriptions →
+          </button>
+        </div>
+      </div>
+
+      <!-- IDENTITY HISTORY ALERT -->
+      <div class="identity-history-alert" *ngIf="selectedPatientUser?.nameHistory?.length > 0">
+        <div class="iha-icon">📜</div>
+        <div class="iha-content">
+          <div class="iha-title">Historique d'identité</div>
+          <div class="iha-list">
+            <div class="iha-item" *ngFor="let note of selectedPatientUser.nameHistory">
+              {{ note }}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DOSSIER MÉDICAL -->
+      <div class="section-card">
+        <div class="section-head">
+          <h3>🩺 Informations Médicales</h3>
+          <span class="readonly-tag">👁️ Lecture seule</span>
+        </div>
+
+        <div class="med-grid" *ngIf="patientDossier">
+          <div class="med-field">
+            <div class="mf-label">🩸 Groupe sanguin</div>
+            <div class="mf-value" [class.blood]="patientDossier.groupeSanguin" [class.empty]="!patientDossier.groupeSanguin">
+              {{ patientDossier.groupeSanguin || 'Non renseigné' }}
+            </div>
+          </div>
+          <div class="med-field">
+            <div class="mf-label">⚠️ Allergies</div>
+            <div class="mf-value" [class.empty]="!patientDossier.allergies">
+              {{ patientDossier.allergies || 'Aucune renseignée' }}
+            </div>
+          </div>
+          <div class="med-field">
+            <div class="mf-label">📋 Antécédents</div>
+            <div class="mf-value" [class.empty]="!patientDossier.antecedents">
+              {{ patientDossier.antecedents || 'Aucun renseigné' }}
+            </div>
+          </div>
+          <div class="med-field">
+            <div class="mf-label">💊 Traitement actuel</div>
+            <div class="mf-value" [class.empty]="!patientDossier.traitementActuel">
+              {{ patientDossier.traitementActuel || 'Aucun en cours' }}
+            </div>
+          </div>
+        </div>
+
+        <div class="med-no-data" *ngIf="patientDossier === undefined">
+          <span class="med-no-data-icon">⏳</span>
+          <p>Chargement du dossier médical...</p>
+        </div>
+
+        <div class="med-no-data" *ngIf="patientDossier === null">
+          <span class="med-no-data-icon">📋</span>
+          <p>Le patient n'a pas encore complété son dossier médical.</p>
+        </div>
+      </div>
+
+      <!-- HISTORIQUE RDV -->
+      <div class="section-card">
+        <div class="section-head">
+          <h3>📅 Historique des Rendez-vous</h3>
+          <span class="section-pill">{{ selectedPatient.rdvs.length }} RDV</span>
+        </div>
+
+        <!-- TABS -->
+        <div class="tabs-row mb-4">
+          <div class="tab-btn" [class.active-confirmed]="activeTab === 'confirmed'" (click)="activeTab = 'confirmed'">
+            <span>✅ Confirmés</span>
+            <span class="tab-badge confirmed-tab-badge" *ngIf="getConfirmedRdvs(selectedPatient.rdvs).length > 0">{{ getConfirmedRdvs(selectedPatient.rdvs).length }}</span>
+          </div>
+          <div class="tab-btn" [class.active-annules]="activeTab === 'annules'" (click)="activeTab = 'annules'">
+            <span>❌ Annulés & Absents</span>
+            <span class="tab-badge annule-tab-badge" *ngIf="getAnnuledRdvs(selectedPatient.rdvs).length > 0">{{ getAnnuledRdvs(selectedPatient.rdvs).length }}</span>
+          </div>
+        </div>
+
+        <!-- ════ CONFIRMÉS TAB ════ -->
+        <div *ngIf="activeTab === 'confirmed'">
+          <div class="rdv-empty" *ngIf="getConfirmedRdvs(selectedPatient.rdvs).length === 0">
+            <span class="rdv-empty-icon">📅</span>
+            <p>Aucun rendez-vous confirmé</p>
+          </div>
+
+          <!-- ════ CONFIRMÉS (À VENIR) ════ -->
+          <ng-container *ngIf="getUpcomingConfirmedRdvs(selectedPatient.rdvs).length > 0">
+            <div class="section-title">📅 À VENIR <span class="section-badge">{{ getUpcomingConfirmedRdvs(selectedPatient.rdvs).length }}</span></div>
+            <div class="rdv-list mb-4">
+              <div class="rdv-card heartbeat-card" *ngFor="let rdv of getUpcomingConfirmedRdvs(selectedPatient.rdvs); let i = index"
+                   [style.animation-delay]="(i * 0.05) + 's'">
+                <div class="heartbeat-overlay">
+                  <svg class="heartbeat-line" viewBox="0 0 500 100" preserveAspectRatio="none">
+                    <polyline points="0,50 200,50 220,20 240,80 260,10 280,60 300,50 500,50"></polyline>
+                  </svg>
+                </div>
+                <div class="rdv-date-block">
+                  <div class="rdv-day">{{ formatDateShort(rdv.date).day }}</div>
+                  <div class="rdv-month">{{ formatDateShort(rdv.date).month }}</div>
+                </div>
+                <div class="rdv-info z-10">
+                  <div class="rdv-status-chip confirmed-chip">CONFIRMÉ</div>
+                  <h4>{{ rdv.patientNom || selectedPatient.patientNom }}</h4>
+                  <div class="rdv-meta">
+                    <span>🕐 {{ rdv.heure || '—' }}</span>
+                    <span *ngIf="rdv.lieu">📍 {{ rdv.lieu }}</span>
+                  </div>
+                  <p class="rdv-motif" *ngIf="rdv.motif">💬 {{ rdv.motif }}</p>
+                </div>
+                <div class="rdv-right z-10">
+                  <div class="eta-capsule eta-green">{{ getRdvEta(rdv) }}</div>
+                </div>
+              </div>
+            </div>
+          </ng-container>
+
+          <!-- ════ CONFIRMÉS (PASSÉS) ════ -->
+          <ng-container *ngIf="getPastConfirmedRdvs(selectedPatient.rdvs).length > 0">
+            <div class="section-title">🕘 PASSÉS <span class="section-badge">{{ getPastConfirmedRdvs(selectedPatient.rdvs).length }}</span></div>
+            <div class="rdv-list mb-4">
+              <div class="rdv-card rdv-past" *ngFor="let rdv of getPastConfirmedRdvs(selectedPatient.rdvs); let i = index"
+                   [style.animation-delay]="(i * 0.05) + 's'">
+                <div class="rdv-date-block">
+                  <div class="rdv-day">{{ formatDateShort(rdv.date).day }}</div>
+                  <div class="rdv-month">{{ formatDateShort(rdv.date).month }}</div>
+                </div>
+                <div class="rdv-info z-10">
+                  <div class="rdv-status-chip past-chip">PASSÉ</div>
+                  <h4>{{ rdv.patientNom || selectedPatient.patientNom }}</h4>
+                  <div class="rdv-meta">
+                    <span>🕐 {{ rdv.heure || '—' }}</span>
+                    <span *ngIf="rdv.lieu">📍 {{ rdv.lieu }}</span>
+                  </div>
+                  <p class="rdv-motif" *ngIf="rdv.motif">💬 {{ rdv.motif }}</p>
+
+                  <!-- AI Draft Suggestion Block REMOVED as per request to move inside modal -->
+                </div>
+                <div class="rdv-right z-10">
+                  <div class="eta-capsule eta-past">{{ getRdvEta(rdv) }}</div>
+                  <div class="ordo-actions">
+                    <button class="btn-ordo" *ngIf="!hasPrescription(rdv)" (click)="openPrescriptionModal(rdv)">
+                      💊 Ordonnance
+                    </button>
+                    <button class="btn-view-ordo" *ngIf="hasPrescription(rdv)" (click)="goToExistingPrescription(rdv)">
+                      👁️ Voir Ordonnance
+                    </button>
+                    <button class="btn-absent" (click)="openAbsenceModal(rdv)">
+                      🚨 Signaler absence
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </ng-container>
+        </div>
+
+        <!-- ════ ANNULÉS TAB ════ -->
+        <div *ngIf="activeTab === 'annules'">
+          <div class="rdv-empty" *ngIf="getAnnuledRdvs(selectedPatient.rdvs).length === 0">
+            <span class="rdv-empty-icon">🗑️</span>
+            <p>Aucun rendez-vous annulé</p>
+          </div>
+          <ng-container *ngIf="getAnnuledRdvs(selectedPatient.rdvs).length > 0">
+            <div class="rdv-list">
+              <div class="rdv-card rdv-annule" *ngFor="let rdv of getAnnuledRdvs(selectedPatient.rdvs); let i = index"
+                   [style.animation-delay]="(i * 0.05) + 's'">
+                <div class="rdv-date-block">
+                  <div class="rdv-day">{{ formatDateShort(rdv.date).day }}</div>
+                  <div class="rdv-month">{{ formatDateShort(rdv.date).month }}</div>
+                </div>
+                <div class="rdv-info">
+                  <div class="rdv-status-chip" [ngClass]="rdv.statut === 'ABSENT' ? 'absent-chip' : 'annule-chip'">
+                    {{ rdv.statut === 'ABSENT' ? 'ABSENT' : 'ANNULÉ' }}
+                  </div>
+                  <h4>{{ rdv.patientNom || selectedPatient.patientNom }}</h4>
+                  <div class="rdv-meta">
+                    <span>🕐 {{ rdv.heure || '—' }}</span>
+                    <span *ngIf="rdv.lieu">📍 {{ rdv.lieu }}</span>
+                  </div>
+                  <p class="rdv-motif" *ngIf="rdv.motif">💬 {{ rdv.motif }}</p>
+                </div>
+                <div class="rdv-right">
+                  <div class="status-pill annule-pill">{{ rdv.statut === 'ABSENT' ? '🚨 Absent' : '✗ Annulé' }}</div>
+                </div>
+              </div>
+            </div>
+          </ng-container>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     PRESCRIPTION MODAL
+══════════════════════════════════════════════════════════ -->
+<div class="modal-overlay" *ngIf="showPrescriptionModal" (click)="closePrescriptionModal()">
+  <div class="modal-box" (click)="$event.stopPropagation()">
+
+    <div *ngIf="prescriptionSuccess" class="success-state">
+      <span class="success-icon">✅</span>
+      <h3>Ordonnance envoyée !</h3>
+      <p>{{ selectedPatient?.patientNom }} a été notifié(e) avec succès.</p>
+    </div>
+
+    <ng-container *ngIf="!prescriptionSuccess">
+      <div class="modal-header">
+        <div class="modal-title-block">
+          <h2>💊 Nouvelle ordonnance</h2>
+          <p class="modal-subtitle">
+            Patient : <strong>{{ selectedPatient?.patientNom }}</strong>
+            <span *ngIf="selectedRdvForPrescription"> · {{ formatDate(selectedRdvForPrescription.date) }}</span>
+          </p>
+        </div>
+        <button class="btn-close" (click)="closePrescriptionModal()">✕</button>
+      </div>
+
+      <!-- 💡 Intelligent suggestion bar (Inspired by planning style) -->
+      <div class="suggestion-bar-modal" *ngIf="showSuggestionInModal" (click)="$event.stopPropagation()">
+        <div class="sug-content">
+          <span class="sug-icon">💡</span>
+          <div class="sug-text">
+            <span class="sug-title">Suggestion intelligente disponible</span>
+            <p class="sug-desc">Une ordonnance préparée par l'IA est disponible pour ce rendez-vous.</p>
+          </div>
+        </div>
+        <div class="sug-actions">
+          <button class="sug-btn-view" (click)="viewDraft()">👁️ Voir</button>
+          <button class="sug-btn-apply" (click)="applyDraftFromSuggestion()">✅ Utiliser</button>
+          <button class="sug-btn-close" (click)="dismissSuggestion()">✕</button>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <div class="form-section">
+          <div class="form-label"><span class="form-num">1</span>Médicaments prescrits</div>
+          <div class="med-rows">
+            <div class="med-row" *ngFor="let med of prescriptionForm.medicaments; let i = index">
+              <input class="med-input-name" type="text" [(ngModel)]="med.nom" placeholder="Nom du médicament"/>
+              <input class="med-input-dose" type="text" [(ngModel)]="med.dose" placeholder="Dosage"/>
+              <button class="btn-remove" (click)="removeMedicament(i)"
+                      *ngIf="prescriptionForm.medicaments.length > 1">✕</button>
+            </div>
+          </div>
+          <button class="btn-add" (click)="addMedicament()">+ Ajouter un médicament</button>
+        </div>
+
+        <div class="form-section">
+          <div class="form-label"><span class="form-num">2</span>Fréquence par jour</div>
+          <div class="pill-row">
+            <button *ngFor="let f of [1,2,3,4]" class="sel-pill"
+                    [class.active]="prescriptionForm.frequence === f"
+                    (click)="setFrequence(f)">{{ f }}x / jour</button>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <div class="form-label"><span class="form-num">3</span>Moments de prise <span class="opt-tag">(optionnel)</span></div>
+          <div class="moments-row">
+            <button *ngFor="let m of momentsList" class="moment-btn"
+                    [class.active]="isMomentSelected(m)"
+                    (click)="toggleMoment(m)">
+              <span class="moment-icon">{{ m==='Matin'?'🌅':m==='Midi'?'☀️':m==='Soir'?'🌆':'🌙' }}</span>
+              {{ m }}
+            </button>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <div class="form-label"><span class="form-num">4</span>Par rapport aux repas</div>
+          <div class="pill-row">
+            <button *ngFor="let r of repasOptions" class="sel-pill"
+                    [class.active]="prescriptionForm.avecRepas === r.value"
+                    (click)="prescriptionForm.avecRepas = r.value">{{ r.label }}</button>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <div class="form-label"><span class="form-num">5</span>Durée du traitement</div>
+          <div class="pill-row">
+            <button *ngFor="let d of dureePresets" class="sel-pill"
+                    [class.active]="prescriptionForm.dureePreset === d.value"
+                    (click)="setDureePreset(d.value)">{{ d.label }}</button>
+          </div>
+          <div class="custom-duree" *ngIf="prescriptionForm.dureePreset === 'custom'">
+            <input type="number" class="custom-nb" [(ngModel)]="prescriptionForm.dureeCustomNombre" min="1"/>
+            <select class="custom-unit" [(ngModel)]="prescriptionForm.dureeCustomUnite">
+              <option value="jours">Jours</option>
+              <option value="semaines">Semaines</option>
+              <option value="mois">Mois</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <div class="form-label"><span class="form-num">6</span>Notes <span class="opt-tag">(optionnel)</span></div>
+          <textarea class="notes-area" [(ngModel)]="prescriptionForm.notes"
+                    placeholder="Contre-indications, conseils..." rows="3"></textarea>
+        </div>
+
+        <div class="preview-box" *ngIf="isFormValid()">
+          <div class="preview-lbl">📋 Aperçu</div>
+          <div class="preview-row">⏰ <strong>Posologie :</strong> {{ buildPosologie() }}</div>
+          <div class="preview-row">📆 <strong>Durée :</strong> {{ buildDuree() }}</div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-cancel" (click)="closePrescriptionModal()">Annuler</button>
+        <button class="btn-submit" (click)="submitPrescription()"
+                [disabled]="prescriptionLoading || !isFormValid()">
+          {{ prescriptionLoading ? 'Envoi...' : '💊 Envoyer l\'ordonnance' }}
+        </button>
+      </div>
+    </ng-container>
+
+  </div>
+</div>
+
+<!-- ══════════════ ABSENCE MODAL ══════════════ -->
+<div class="modal-overlay" *ngIf="showAbsenceModal" (click)="closeAbsenceModal()">
+  <div class="absence-modal" (click)="$event.stopPropagation()">
+    <div class="am-glow"></div>
+    <div class="am-header">
+      <div class="am-icon-ring"><span>🚨</span></div>
+      <div class="am-header-text">
+        <div class="am-eyebrow">SIGNALEMENT D'ABSENCE</div>
+        <h2 class="am-title">Confirmer l'absence</h2>
+      </div>
+      <button class="am-close" (click)="closeAbsenceModal()">&#x2715;</button>
+    </div>
+    <div class="am-patient-row" *ngIf="absenceModalRdv">
+      <div class="am-avatar">{{ (absenceModalRdv.patientNom || selectedPatient?.patientNom || 'P').charAt(0).toUpperCase() }}</div>
+      <div class="am-patient-info">
+        <div class="am-patient-name">{{ absenceModalRdv.patientNom || selectedPatient?.patientNom }}</div>
+        <div class="am-patient-sub">RDV du {{ absenceModalRdv.date }} à {{ absenceModalRdv.heure }}</div>
+        <div class="am-history-tag" *ngIf="absenceModalData" 
+             style="display: inline-flex; align-items: center; gap: 6px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); padding: 4px 10px; border-radius: 8px; font-size: 11px; color: rgba(255, 255, 255, 0.6); margin-top: 6px;">
+          📊 Historique d'absences : <strong style="color: #fbbf24; font-weight: 800;">{{ absenceModalData.historyCount }}</strong>
+        </div>
+      </div>
+    </div>
+    <div class="am-strike-block" *ngIf="absenceModalData">
+      <ng-container *ngIf="absenceModalData.currentStrikes < absenceModalData.maxStrikes">
+        <div class="am-strike-header warn">
+          <span>⚠️</span>
+          <span>Avertissement — {{ absenceModalData.currentStrikes }}/{{ absenceModalData.maxStrikes }} absences</span>
+        </div>
+        <div class="am-strike-progress">
+          <div class="am-strike-bar">
+            <div class="am-strike-fill warn" [style.width]="(absenceModalData.currentStrikes / absenceModalData.maxStrikes * 100) + '%'"></div>
+          </div>
+          <span class="am-strike-label">{{ absenceModalData.maxStrikes - absenceModalData.currentStrikes }} absence(s) restante(s) avant la suspension</span>
+        </div>
+        <p class="am-strike-desc">Le patient recevra son <strong>{{ absenceModalData.currentStrikes }}e avertissement</strong>. Après <strong>{{ absenceModalData.maxStrikes }}</strong> absences, son compte sera suspendu pour <strong>{{ absenceModalData.banMonths }} mois</strong>.</p>
+      </ng-container>
+      <ng-container *ngIf="absenceModalData.currentStrikes >= absenceModalData.maxStrikes">
+        <div class="am-strike-header ban"><span>⛔</span><span>DERNIÈRE ABSENCE — SUSPENSION IMMINENTE</span></div>
+        <div class="am-strike-progress">
+          <div class="am-strike-bar"><div class="am-strike-fill ban" style="width:100%"></div></div>
+        </div>
+        <p class="am-strike-desc am-strike-ban-msg">Cette action <strong>suspendra automatiquement</strong> la prise de RDV du patient pour <strong>{{ absenceModalData.banMonths }} mois</strong>.</p>
+      </ng-container>
+    </div>
+    <div class="am-actions">
+      <button class="am-btn-cancel" (click)="closeAbsenceModal()">Annuler</button>
+      <button class="am-btn-confirm" (click)="confirmAbsence()">🚨 Confirmer l'absence</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ ABSENCE SUCCESS MODAL ══════════════ -->
+<div class="modal-overlay" *ngIf="showAbsenceSuccess" (click)="closeAbsenceSuccess()">
+  <div class="absence-modal" (click)="$event.stopPropagation()" 
+       style="border-color: #ef4444; box-shadow: 0 30px 80px rgba(0,0,0,0.6), 0 0 60px rgba(239,68,68,0.1);">
+    <div class="am-glow" style="background: radial-gradient(circle, rgba(239,68,68,0.15) 0%, transparent 70%);"></div>
+    <div class="am-header">
+      <div class="am-icon-ring" style="border-color: #ef4444; background: rgba(239,68,68,0.1); box-shadow: 0 0 20px rgba(239,68,68,0.2);">
+        <span>🚨</span>
+      </div>
+      <div class="am-header-text">
+        <div class="am-eyebrow" style="color: #f87171;">SIGNALEMENT RÉUSSI</div>
+        <h2 class="am-title">Absence confirmée</h2>
+      </div>
+      <button class="am-close" (click)="closeAbsenceSuccess()">&#x2715;</button>
+    </div>
+
+    <div class="am-strike-block" *ngIf="absenceSuccessInfo" style="border-color: rgba(239,68,68,0.2); background: rgba(239,68,68,0.05);">
+      <div class="am-strike-header" style="color: #f87171; margin-bottom: 16px;">
+        <span>🚀 Action effectuée avec succès</span>
+      </div>
+      
+      <p class="am-strike-desc" style="color: white; font-size: 15px; margin-bottom: 12px;">
+        Le patient <strong>{{ absenceSuccessInfo.patientName }}</strong> a été marqué comme absent.
+      </p>
+
+      <div *ngIf="!absenceSuccessInfo.isBanned" class="am-strike-desc">
+        Il totalise désormais <strong>{{ absenceSuccessInfo.absences }}</strong> absence(s). 
+        Une notification d'avertissement lui a été envoyée.
+      </div>
+
+      <div *ngIf="absenceSuccessInfo.isBanned" 
+           style="background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.3); border-radius: 10px; padding: 15px; margin-top: 10px;">
+        <div style="color: #f87171; font-weight: 800; display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+          <span>⛔ COMPTE SUSPENDU</span>
+        </div>
+        <p class="am-strike-desc" style="color: #fca5a5; margin: 0;">
+          Le patient a atteint la limite d'absences. Son compte est désormais 
+          <strong>banni pour une période de {{ absenceSuccessInfo.banMonths }} mois</strong>.
+        </p>
+      </div>
+    </div>
+
+    <div class="am-actions">
+      <button class="am-btn-confirm" (click)="closeAbsenceSuccess()" 
+              style="background: linear-gradient(135deg, #ef4444, #dc2626); box-shadow: 0 6px 20px rgba(239,68,68,0.35);">
+        Compris
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ VIEW DRAFT MODAL ══════════════ -->
+<div class="modal-overlay draft-detail-overlay" *ngIf="showDraftDetailModal" (click)="closeDraftDetail()">
+  <div class="draft-detail-box" (click)="$event.stopPropagation()">
+    <div class="dd-header">
+      <div class="dd-title-block">
+        <div class="dd-icon-ring">✨</div>
+        <div class="dd-header-text">
+          <div class="dd-eyebrow">ASSISTANCE CLINIQUE IA</div>
+          <h3 class="dd-title">Ordonnance Intelligente</h3>
+          <p class="dd-subtitle">{{ modalDraft?.titre || 'Analyse basée sur les symptômes' }}</p>
+        </div>
+      </div>
+      <button class="dd-close" (click)="closeDraftDetail()">✕</button>
+    </div>
+
+    <div class="dd-body" *ngIf="modalDraft">
+      <div class="dd-section">
+        <div class="dd-label">💊 Médicaments</div>
+        <div class="dd-meds-list">
+          <div class="dd-med-item" *ngFor="let med of modalDraft.medicaments">
+            {{ med }}
+          </div>
+        </div>
+      </div>
+
+      <div class="dd-grid">
+        <div class="dd-section">
+          <div class="dd-label">⏰ Posologie</div>
+          <div class="dd-value">{{ modalDraft.posologie }}</div>
+        </div>
+        <div class="dd-section">
+          <div class="dd-label">📆 Durée</div>
+          <div class="dd-value">{{ modalDraft.duree }}</div>
+        </div>
+      </div>
+
+      <div class="dd-section" *ngIf="modalDraft.notes">
+        <div class="dd-label">📝 Recommandations</div>
+        <div class="dd-notes">{{ modalDraft.notes }}</div>
+      </div>
+    </div>
+
+    <div class="dd-footer">
+      <button class="dd-btn-dismiss" (click)="closeDraftDetail()">Ignorer</button>
+      <button class="dd-btn-apply" (click)="applyDraftFromSuggestion()">
+        ✨ Utiliser cette suggestion
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,268 @@
+[
+  {
+    "_id": {
+      "$oid": "699b204b190191843a67b313"
+    },
+    "patientId": "699720b8d4670a84ed368891",
+    "patientNom": "Cristiano Ronaldo",
+    "groupeSanguin": "AB-",
+    "allergies": "asprine",
+    "antecedents": "diabite",
+    "traitementActuel": "",
+    "dateCreation": "2026-02-22",
+    "dateMiseAJour": "2026-02-22",
+    "_class": "com.smarthealthcare1.backend.model.DossierMedical"
+  },
+  {
+    "_id": {
+      "$oid": "699b2da6190191843a67b315"
+    },
+    "patientId": "699b2da6190191843a67b314",
+    "patientNom": "Kilyan Mbappe",
+    "groupeSanguin": "B+",
+    "allergies": "Aspine",
+    "antecedents": "diabete",
+    "traitementActuel": "ezrz 40mg, ezrz 3mg",
+    "dateCreation": "2026-02-22",
+    "dateMiseAJour": "2026-03-01",
+    "_class": "com.smarthealthcare1.backend.model.DossierMedical"
+  },
+  {
+    "_id": {
+      "$oid": "699dbb144823812424cc86fa"
+    },
+    "patientId": "699dbb144823812424cc86f9",
+    "patientNom": "Elaa manai",
+    "groupeSanguin": "B-",
+    "allergies": "CRAZY",
+    "antecedents": "diabte",
+    "traitementActuel": "firalgon 20mg",
+    "dateCreation": "2026-02-24",
+    "dateMiseAJour": "2026-02-24",
+    "_class": "com.smarthealthcare1.backend.model.DossierMedical"
+  },
+  {
+    "_id": {
+      "$oid": "69c2aedb6b3462418d0e84e5"
+    },
+    "patientId": "69c2aeda6b3462418d0e84e4",
+    "patientNom": "Security Test",
+    "groupeSanguin": "O+",
+    "allergies": "",
+    "antecedents": "",
+    "traitementActuel": "",
+    "dateCreation": "2026-03-24",
+    "dateMiseAJour": "2026-03-24",
+    "_class": "com.smarthealthcare1.backend.model.DossierMedical"
+  },
+  {
+    "_id": {
+      "$oid": "69c2b05d0655f21dbfe18624"
+    },
+    "patientId": "69c2b05d0655f21dbfe18623",
+    "patientNom": "Smoke User",
+    "groupeSanguin": "A+",
+    "allergies": "",
+    "antecedents": "",
+    "traitementActuel": "",
+    "dateCreation": "2026-03-24",
+    "dateMiseAJour": "2026-03-24",
+    "_class": "com.smarthealthcare1.backend.model.DossierMedical"
+  },
+  {
+    "_id": {
+      "$oid": "69c2b0600655f21dbfe18627"
+    },
+    "patientId": "69c2b0600655f21dbfe18626",
+    "patientNom": "Smoke2 User",
+    "groupeSanguin": "B+",
+    "allergies": "",
+    "antecedents": "",
+    "traitementActuel": "",
+    "dateCreation": "2026-03-24",
+    "dateMiseAJour": "2026-03-24",
+    "_class": "com.smarthealthcare1.backend.model.DossierMedical"
+  },
+  {
+    "_id": {
+      "$oid": "69c2b266c4806a60667621f7"
+    },
+    "patientId": "69c2b266c4806a60667621f6",
+    "patientNom": "QA User",
+    "groupeSanguin": "A+",
+    "allergies": "",
+    "antecedents": "",
+    "traitementActuel": "",
+    "dateCreation": "2026-03-24",
+    "dateMiseAJour": "2026-03-24",
+    "_class": "com.smarthealthcare1.backend.model.DossierMedical"
+  },
+  {
+    "_id": {
+      "$oid": "69c2b268c4806a60667621fa"
+    },
+    "patientId": "69c2b268c4806a60667621f9",
+    "patientNom": "QA User",
+    "groupeSanguin": "A+",
+    "allergies": "",
+    "antecedents": "",
+    "traitementActuel": "",
+    "dateCreation": "2026-03-24",
+    "dateMiseAJour": "2026-03-24",
+    "_class": "com.smarthealthcare1.backend.model.DossierMedical"
+  },
+  {
+    "_id": {
+      "$oid": "69c2b28fc4806a60667621fd"
+    },
+    "patientId": "69c2b28fc4806a60667621fc",
+    "patientNom": "QA User",
+    "groupeSanguin": "A+",
+    "allergies": "",
+    "antecedents": "",
+    "traitementActuel": "",
+    "dateCreation": "2026-03-24",
+    "dateMiseAJour": "2026-03-24",
+    "_class": "com.smarthealthcare1.backend.model.DossierMedical"
+  },
+  {
+    "_id": {
+      "$oid": "69c2b2bac4806a6066762200"
+    },
+    "patientId": "69c2b2bac4806a60667621ff",
+    "patientNom": "QA User2",
+    "groupeSanguin": "B+",
+    "allergies": "",
+    "antecedents": "",
+    "traitementActuel": "",
+    "dateCreation": "2026-03-24",
+    "dateMiseAJour": "2026-03-24",
+    "_class": "com.smarthealthcare1.backend.model.DossierMedical"
+  },
+  {
+    "_id": {
+      "$oid": "69c2b315512b18468c569aea"
+    },
+    "patientId": "69c2b314512b18468c569ae9",
+    "patientNom": "jessie pinkman",
+    "groupeSanguin": "O-",
+    "allergies": "",
+    "antecedents": "",
+    "traitementActuel": "",
+    "dateCreation": "2026-03-24",
+    "dateMiseAJour": "2026-03-24",
+    "_class": "com.smarthealthcare1.backend.model.DossierMedical"
+  },
+  {
+    "_id": {
+      "$oid": "69c2b6b8be330f5e75783262"
+    },
+    "patientId": "69c2b6b8be330f5e75783261",
+    "patientNom": "Manual Signup",
+    "groupeSanguin": "A+",
+    "allergies": "",
+    "antecedents": "",
+    "traitementActuel": "",
+    "dateCreation": "2026-03-24",
+    "dateMiseAJour": "2026-03-24",
+    "_class": "com.smarthealthcare1.backend.model.DossierMedical"
+  },
+  {
+    "_id": {
+      "$oid": "69c2b7a3dad10406b5052b86"
+    },
+    "patientId": "69c2b7a3dad10406b5052b85",
+    "patientNom": "fawzi mawzi",
+    "groupeSanguin": "A+",
+    "allergies": "",
+    "antecedents": "",
+    "traitementActuel": "",
+    "dateCreation": "2026-03-24",
+    "dateMiseAJour": "2026-03-24",
+    "_class": "com.smarthealthcare1.backend.model.DossierMedical"
+  },
+  {
+    "_id": {
+      "$oid": "69c2b9dee137b576bda09180"
+    },
+    "patientId": "69c2b9dee137b576bda0917f",
+    "patientNom": "fawzi mwzei",
+    "groupeSanguin": "A+",
+    "allergies": "",
+    "antecedents": "",
+    "traitementActuel": "",
+    "dateCreation": "2026-03-24",
+    "dateMiseAJour": "2026-03-24",
+    "_class": "com.smarthealthcare1.backend.model.DossierMedical"
+  },
+  {
+    "_id": {
+      "$oid": "69c2ba893dd01b6ded99b96b"
+    },
+    "patientId": "69c2ba893dd01b6ded99b96a",
+    "patientNom": "fawzziiiiiiiii",
+    "groupeSanguin": "A+",
+    "allergies": "",
+    "antecedents": "",
+    "traitementActuel": "",
+    "dateCreation": "2026-03-24",
+    "dateMiseAJour": "2026-03-24",
+    "_class": "com.smarthealthcare1.backend.model.DossierMedical"
+  },
+  {
+    "_id": {
+      "$oid": "69e8ab82d2b20a77bc654911"
+    },
+    "patientId": "69e8ab82d2b20a77bc654910",
+    "patientNom": "Ahmed Ben salah",
+    "groupeSanguin": "AB+",
+    "allergies": "",
+    "antecedents": "",
+    "traitementActuel": "",
+    "dateCreation": "2026-04-22",
+    "dateMiseAJour": "2026-04-22",
+    "_class": "com.smarthealthcare1.backend.model.DossierMedical"
+  },
+  {
+    "_id": {
+      "$oid": "69e8ad9dd2b20a77bc654917"
+    },
+    "patientId": "69e8ad9dd2b20a77bc654916",
+    "patientNom": "Ahmed Ben salah",
+    "groupeSanguin": "A-",
+    "allergies": "",
+    "antecedents": "",
+    "traitementActuel": "",
+    "dateCreation": "2026-04-22",
+    "dateMiseAJour": "2026-04-22",
+    "_class": "com.smarthealthcare1.backend.model.DossierMedical"
+  },
+  {
+    "_id": {
+      "$oid": "69ea4cc3ebfbb4402948497d"
+    },
+    "patientId": "69ea4cc3ebfbb4402948497c",
+    "patientNom": "Zinedine Zidane",
+    "groupeSanguin": "A+",
+    "allergies": "diabete ",
+    "antecedents": "ezz",
+    "traitementActuel": "azea",
+    "dateCreation": "2026-04-23",
+    "dateMiseAJour": "2026-04-24",
+    "_class": "com.smarthealthcare1.backend.model.DossierMedical"
+  },
+  {
+    "_id": {
+      "$oid": "6a065920edcb50401f9f582a"
+    },
+    "patientId": "6a065920edcb50401f9f5829",
+    "patientNom": "Hatem trabelssi ",
+    "groupeSanguin": "A+",
+    "allergies": "",
+    "antecedents": "",
+    "traitementActuel": "",
+    "dateCreation": "2026-05-15",
+    "dateMiseAJour": "2026-05-15",
+    "_class": "com.smarthealthcare1.backend.model.DossierMedical"
+  }
+]

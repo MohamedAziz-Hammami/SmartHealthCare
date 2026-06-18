@@ -1,0 +1,2798 @@
+[
+  {
+    "_id": {
+      "$oid": "699704205090340302dbf5f0"
+    },
+    "patientId": "6996fe76f46f3bdafcdba731",
+    "patientNom": "Nadhem Ochi",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-04-22T23:00:00Z"
+    },
+    "heure": "11:00",
+    "statut": "ANNULE",
+    "motif": "svp",
+    "lieu": "Jendouba, Tunis",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69970bd75090340302dbf5f1"
+    },
+    "patientId": "6996fe76f46f3bdafcdba731",
+    "patientNom": "Nadhem Ochi",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2004-02-03T23:00:00Z"
+    },
+    "heure": "11:00",
+    "statut": "ANNULE",
+    "motif": "svpp aman\n",
+    "lieu": "Jendouba, Tunis",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "6997156cff4201f70fb3a592"
+    },
+    "patientId": "699710f4ff4201f70fb3a590",
+    "patientNom": "rayen chihi",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2002-02-03T23:00:00Z"
+    },
+    "heure": "16:00",
+    "statut": "ANNULE",
+    "motif": "ff",
+    "lieu": "Jendouba, Tunis",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69971594ff4201f70fb3a594"
+    },
+    "patientId": "699710f4ff4201f70fb3a590",
+    "patientNom": "rayen chihi",
+    "medecinId": "3994a6b581f562bfb07e4345",
+    "medecinNom": "Ben Ali",
+    "specialite": "Dermatologist",
+    "date": {
+      "$date": "2002-05-03T23:00:00Z"
+    },
+    "heure": "08:00",
+    "statut": "ANNULE",
+    "motif": "dd",
+    "lieu": "JNDEB, Tunis",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69971fd9d4670a84ed36888e"
+    },
+    "patientId": "3994a6b581f562bfb07e4345",
+    "patientNom": "Dr. Ben Ali",
+    "medecinId": "3994a6b581f562bfb07e4345",
+    "medecinNom": "Ben Ali",
+    "specialite": "Dermatologist",
+    "date": {
+      "$date": "2004-02-03T23:00:00Z"
+    },
+    "heure": "10:30",
+    "statut": "CONFIRME",
+    "motif": "svp\n",
+    "lieu": "JNDEB, Tunis",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69972128d4670a84ed368893"
+    },
+    "patientId": "6994a6b581f562bfb07e4745",
+    "patientNom": "Dr. Ayoub Manai",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2011-03-03T23:00:00Z"
+    },
+    "heure": "11:30",
+    "statut": "ANNULE",
+    "motif": "svp amann",
+    "lieu": "Jendouba, Tunis",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69972825d4670a84ed368897"
+    },
+    "patientId": "3994a6b581f562bfb07e4345",
+    "patientNom": "Dr. Ben Ali",
+    "medecinId": "3994a6b581f562bfb07e4345",
+    "medecinNom": "Ben Ali",
+    "specialite": "Dermatologist",
+    "date": {
+      "$date": "2004-02-03T23:00:00Z"
+    },
+    "heure": "10:30",
+    "statut": "CONFIRME",
+    "motif": "hh",
+    "lieu": "JNDEB, Tunis",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69972be8237611cc999e29d2"
+    },
+    "patientId": "6995e700136693456b3ab136",
+    "patientNom": "ayoub manai",
+    "medecinId": "3994a6b581f562bfb07e4345",
+    "medecinNom": "Ben Ali",
+    "specialite": "Dermatologist",
+    "date": {
+      "$date": "2004-02-03T23:00:00Z"
+    },
+    "heure": "08:00",
+    "statut": "ANNULE",
+    "motif": "HHHHHHHHHHHHHHHHHHHHHHHHHHHH\n",
+    "lieu": "JNDEB, Tunis",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69972c99237611cc999e29d6"
+    },
+    "patientId": "6995e527136693456b3ab135",
+    "patientNom": "ayoub manai",
+    "medecinId": "3994a6b581f562bfb07e4345",
+    "medecinNom": "Ben Ali",
+    "specialite": "Dermatologist",
+    "date": {
+      "$date": "2005-06-30T22:00:00Z"
+    },
+    "heure": "11:00",
+    "statut": "CONFIRME",
+    "motif": "ggg",
+    "lieu": "JNDEB, Tunis",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69973078237611cc999e29da"
+    },
+    "patientId": "699720b8d4670a84ed368891",
+    "patientNom": "Cristiano Ronaldo",
+    "medecinId": "6994b6b581f552bfb07e3745",
+    "medecinNom": "slimen l abyeth",
+    "specialite": "Dentiste",
+    "date": {
+      "$date": "2025-08-01T23:00:00Z"
+    },
+    "heure": "10:30",
+    "statut": "ANNULE",
+    "motif": "SVP",
+    "lieu": "Jendouba, Tunis",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "699733b6237611cc999e29df"
+    },
+    "patientId": "6994b6b581f552bfb07e3745",
+    "patientNom": "slimen l abyeth",
+    "medecinId": "6994b6b581f552bfb07e3745",
+    "medecinNom": "slimen l abyeth",
+    "specialite": "Dentiste",
+    "date": {
+      "$date": "2026-02-03T23:00:00Z"
+    },
+    "heure": "11:00",
+    "statut": "CONFIRME",
+    "motif": "h",
+    "lieu": "Jendouba, Tunis",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "699735ea37f303e4a4082efb"
+    },
+    "patientId": "699710f4ff4201f70fb3a590",
+    "patientNom": "rayen chihi",
+    "medecinId": "6994b6b581f552bfb07e3745",
+    "medecinNom": "slimen l abyeth",
+    "specialite": "Dentiste",
+    "date": {
+      "$date": "2026-06-30T23:00:00Z"
+    },
+    "heure": "11:00",
+    "statut": "CONFIRME",
+    "motif": "ddddddddd",
+    "lieu": "Jendouba, Tunis",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "699863e724f301c467196129"
+    },
+    "patientId": "6994a6a781f562bfb07e4343",
+    "patientNom": "Patient Test",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2016-11-03T23:00:00Z"
+    },
+    "heure": "11:00",
+    "statut": "ANNULE",
+    "motif": "aman ya dr",
+    "lieu": "Jendouba, Tunis",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69987264a337823c654adbd3"
+    },
+    "patientId": "6995f2c5136693456b3ab138",
+    "patientNom": "MOUHIB ALBOUCHI ",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-03-03T23:00:00Z"
+    },
+    "heure": "10:00",
+    "statut": "ABSENT",
+    "motif": "svp",
+    "lieu": "Jendouba, Tunis",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69987380a337823c654adbd7"
+    },
+    "patientId": "6995e700136693456b3ab136",
+    "patientNom": "ayoub manai",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-02-24T23:00:00Z"
+    },
+    "heure": "10:00",
+    "statut": "ANNULE",
+    "motif": "",
+    "lieu": "Jendouba, Tunis",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69987607a337823c654adbe0"
+    },
+    "patientId": "6995e700136693456b3ab136",
+    "patientNom": "ayoub manai",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-02-24T23:00:00Z"
+    },
+    "heure": "14:30",
+    "statut": "ANNULE",
+    "motif": "d",
+    "lieu": "Jendouba, Tunis",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69988b4892f0f6298c217f93"
+    },
+    "patientId": "6995e700136693456b3ab136",
+    "patientNom": "ayoub manai",
+    "medecinId": "699889a092f0f6298c217f8d",
+    "medecinNom": "anna hathway",
+    "specialite": "Dentiste",
+    "date": {
+      "$date": "2026-02-19T23:00:00Z"
+    },
+    "heure": "08:30",
+    "statut": "ANNULE",
+    "motif": "svp",
+    "lieu": "sousse",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "6999c3aab8b42f8a98c70a5a"
+    },
+    "patientId": "6995f2c5136693456b3ab138",
+    "patientNom": "MOUHIB ALBOUCHI ",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-02-24T23:00:00Z"
+    },
+    "heure": "08:30",
+    "statut": "ABSENT",
+    "motif": "",
+    "lieu": "Jendouba, Tunis",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "6999dd1a8aa328455bdbafe9"
+    },
+    "patientId": "699720b8d4670a84ed368891",
+    "patientNom": "Cristiano Ronaldo",
+    "medecinId": "6999c417b8b42f8a98c70a5d",
+    "medecinNom": "emma watson",
+    "specialite": "M\u00e9decine G\u00e9n\u00e9rale",
+    "date": {
+      "$date": "2026-03-09T23:00:00Z"
+    },
+    "heure": "10:30",
+    "statut": "CONFIRME",
+    "motif": "svp",
+    "lieu": "tt",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "699a5468280738d2f6ec68a3"
+    },
+    "patientId": "6995e700136693456b3ab136",
+    "patientNom": "ayoub manai",
+    "medecinId": "6994b6b581f552bfb07e3745",
+    "medecinNom": "slimen l abyeth",
+    "specialite": "Dentiste",
+    "date": {
+      "$date": "2026-03-03T23:00:00Z"
+    },
+    "heure": "09:00",
+    "statut": "CONFIRME",
+    "motif": "aman dr",
+    "lieu": "Jendouba, Tunis",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "699a55f2280738d2f6ec68af"
+    },
+    "patientId": "699720b8d4670a84ed368891",
+    "patientNom": "Cristiano Ronaldo",
+    "medecinId": "6994b6b581f552bfb07e3745",
+    "medecinNom": "slimen l abyeth",
+    "specialite": "Dentiste",
+    "date": {
+      "$date": "2026-02-21T23:00:00Z"
+    },
+    "heure": "10:00",
+    "statut": "CONFIRME",
+    "motif": "svp",
+    "lieu": "Jendouba, Tunis",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "699a6411280738d2f6ec68b3"
+    },
+    "patientId": "699720b8d4670a84ed368891",
+    "patientNom": "Cristiano Ronaldo",
+    "medecinId": "6994b6b581f552bfb07e3745",
+    "medecinNom": "slimen l abyeth",
+    "specialite": "Dentiste",
+    "date": {
+      "$date": "2026-02-21T23:00:00Z"
+    },
+    "heure": "14:00",
+    "statut": "CONFIRME",
+    "motif": "cc",
+    "lieu": "Jendouba, Tunis",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "699a65f5280738d2f6ec68bd"
+    },
+    "patientId": "699720b8d4670a84ed368891",
+    "patientNom": "Cristiano Ronaldo",
+    "medecinId": "6999c1eeb8b42f8a98c70a54",
+    "medecinNom": "Scarlett johanson",
+    "specialite": "Gyn\u00e9cologie",
+    "date": {
+      "$date": "2026-03-02T23:00:00Z"
+    },
+    "heure": "09:00",
+    "statut": "CONFIRME",
+    "motif": "aman ya doctoura amaaan",
+    "lieu": "benzart",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "699a66ef280738d2f6ec68c5"
+    },
+    "patientId": "699720b8d4670a84ed368891",
+    "patientNom": "Cristiano Ronaldo",
+    "medecinId": "6999c1eeb8b42f8a98c70a54",
+    "medecinNom": "Scarlett johanson",
+    "specialite": "Gyn\u00e9cologie",
+    "date": {
+      "$date": "2026-05-05T23:00:00Z"
+    },
+    "heure": "10:30",
+    "statut": "ANNULE",
+    "motif": "gg",
+    "lieu": "benzart",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "699afe797c5bfb424c7ffcd8"
+    },
+    "patientId": "6994b6b581f552bfb07e3745",
+    "patientNom": "slimen l abyeth",
+    "medecinId": "6994b6b581f552bfb07e3745",
+    "medecinNom": "slimen l abyeth",
+    "specialite": "Dentiste",
+    "date": {
+      "$date": "2026-03-03T23:00:00Z"
+    },
+    "heure": "14:30",
+    "statut": "CONFIRME",
+    "motif": "",
+    "lieu": "Jendouba, Tunis",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "699afec47c5bfb424c7ffcdc"
+    },
+    "patientId": "6995e527136693456b3ab135",
+    "patientNom": "ayoub manai",
+    "medecinId": "6994b6b581f552bfb07e3745",
+    "medecinNom": "slimen l abyeth",
+    "specialite": "Dentiste",
+    "date": {
+      "$date": "2026-04-06T23:00:00Z"
+    },
+    "heure": "16:30",
+    "statut": "CONFIRME",
+    "motif": "",
+    "lieu": "Jendouba, Tunis",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "699b2e93190191843a67b31e"
+    },
+    "patientId": "699b2da6190191843a67b314",
+    "patientNom": "Kilyan Mbappe",
+    "medecinId": "699889a092f0f6298c217f8d",
+    "medecinNom": "anna hathway",
+    "specialite": "Dentiste",
+    "date": {
+      "$date": "2026-03-01T23:00:00Z"
+    },
+    "heure": "09:30",
+    "statut": "CONFIRME",
+    "motif": "jais un mal dans mon dent",
+    "lieu": "sousse",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "699c63e50975c437534bd340"
+    },
+    "patientId": "699b2da6190191843a67b314",
+    "patientNom": "Kilyan Mbappe",
+    "medecinId": "6999c417b8b42f8a98c70a5d",
+    "medecinNom": "emma watson",
+    "specialite": "M\u00e9decine G\u00e9n\u00e9rale",
+    "date": {
+      "$date": "2026-03-09T23:00:00Z"
+    },
+    "heure": "14:30",
+    "statut": "ANNULE",
+    "motif": "svp aman \n",
+    "lieu": "tt",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "699d10e9600bdfbbbfdc4860"
+    },
+    "patientId": "699b2da6190191843a67b314",
+    "patientNom": "Kilyan Mbappe",
+    "medecinId": "699c879d0975c437534bd346",
+    "medecinNom": "Clavicular",
+    "specialite": "Neurologie",
+    "date": {
+      "$date": "2026-03-02T23:00:00Z"
+    },
+    "heure": "16:30",
+    "statut": "ANNULE",
+    "motif": "",
+    "lieu": "USA",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "699d1142600bdfbbbfdc4865"
+    },
+    "patientId": "699b2da6190191843a67b314",
+    "patientNom": "Kilyan Mbappe",
+    "medecinId": "699c879d0975c437534bd346",
+    "medecinNom": "Clavicular",
+    "specialite": "Neurologie",
+    "date": {
+      "$date": "2026-04-06T23:00:00Z"
+    },
+    "heure": "10:30",
+    "statut": "ANNULE",
+    "motif": "",
+    "lieu": "USA",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "699dbc8a4823812424cc86fc"
+    },
+    "patientId": "699dbb144823812424cc86f9",
+    "patientNom": "Elaa manai",
+    "medecinId": "6994b6b581f552bfb07e3745",
+    "medecinNom": "slimen l abyeth",
+    "specialite": "Dentiste",
+    "date": {
+      "$date": "2026-03-03T23:00:00Z"
+    },
+    "heure": "15:30",
+    "statut": "CONFIRME",
+    "motif": "svp aman ",
+    "lieu": "Jendouba, Tunis",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "699e3a0c93e2d7adc22bc93e"
+    },
+    "patientId": "699b2da6190191843a67b314",
+    "patientNom": "Kilyan Mbappe",
+    "medecinId": "6994b6b581f552bfb07e3745",
+    "medecinNom": "slimen l abyeth",
+    "specialite": "Dentiste",
+    "date": {
+      "$date": "2026-03-03T23:00:00Z"
+    },
+    "heure": "10:30",
+    "statut": "ANNULE",
+    "motif": "",
+    "lieu": "Jendouba, Tunis",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "699f0241df5692596ec06bea"
+    },
+    "patientId": "699720b8d4670a84ed368891",
+    "patientNom": "Cristiano Ronaldo",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-02-24T23:00:00Z"
+    },
+    "heure": "10:30",
+    "statut": "CONFIRME",
+    "motif": "",
+    "lieu": "Jendouba, Tunis",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "699f2338197728f875b2f143"
+    },
+    "patientId": "699b2da6190191843a67b314",
+    "patientNom": "Kilyan Mbappe",
+    "medecinId": "6994b6b581f552bfb07e3745",
+    "medecinNom": "slimen l abyeth",
+    "specialite": "Dentiste",
+    "date": {
+      "$date": "2026-03-01T23:00:00Z"
+    },
+    "heure": "11:00",
+    "statut": "ANNULE",
+    "motif": "",
+    "lieu": "Jendouba, Tunis",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "699f23fd197728f875b2f148"
+    },
+    "patientId": "699b2da6190191843a67b314",
+    "patientNom": "Kilyan Mbappe",
+    "medecinId": "6994b6b581f552bfb07e3745",
+    "medecinNom": "slimen l abyeth",
+    "specialite": "Dentiste",
+    "date": {
+      "$date": "2026-03-09T23:00:00Z"
+    },
+    "heure": "17:00",
+    "statut": "ANNULE",
+    "motif": "",
+    "lieu": "Jendouba, Tunis",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69adaaed82d956439c8e1274"
+    },
+    "patientId": "699b2da6190191843a67b314",
+    "patientNom": "Kilyan Mbappe",
+    "medecinId": "69ada96882d956439c8e1270",
+    "medecinNom": "Walter White",
+    "specialite": "Neurologie",
+    "date": {
+      "$date": "2026-03-07T23:00:00Z"
+    },
+    "heure": "10:30",
+    "statut": "CONFIRME",
+    "motif": "Hey doctor ! , i wish to meet you tommorow for a conceltation if you can please aprove  :\"(",
+    "lieu": "New Mexico, USA",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69b67927ce902109531af6e6"
+    },
+    "patientId": "6995e527136693456b3ab135",
+    "patientNom": "ayoub manai",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-03-17T23:00:00Z"
+    },
+    "heure": "10:30",
+    "statut": "ABSENT",
+    "motif": "dd",
+    "lieu": "Jendouba, Tunis",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69b679d9ce902109531af6eb"
+    },
+    "patientId": "6995e527136693456b3ab135",
+    "patientNom": "ayoub manai",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-04-06T23:00:00Z"
+    },
+    "heure": "14:30",
+    "statut": "ANNULE",
+    "motif": "",
+    "lieu": "Jendouba, Tunis",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69c30a3d3a011815bb69d8d5"
+    },
+    "patientId": "69c2ba893dd01b6ded99b96a",
+    "patientNom": "fawzziiiiiiiii",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-03-29T23:00:00Z"
+    },
+    "heure": "16:30",
+    "statut": "ABSENT",
+    "motif": "jj",
+    "lieu": "Jendouba, Tunis",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69c566c77af936494b961b0d"
+    },
+    "patientId": "699720b8d4670a84ed368891",
+    "patientNom": "Cristiano Ronaldo",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-04-07T23:00:00Z"
+    },
+    "heure": "16:30",
+    "statut": "ANNULE",
+    "motif": "svp dr\n",
+    "lieu": "Jendouba, Tunis",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69c64a712634c2765f6d6a93"
+    },
+    "patientId": "699720b8d4670a84ed368891",
+    "patientNom": "Cristiano Ronaldo",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-04-20T23:00:00Z"
+    },
+    "heure": "10:00",
+    "statut": "ANNULE",
+    "motif": "",
+    "lieu": "Jendouba, Tunis",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69c655362634c2765f6d6aa3"
+    },
+    "patientId": "699720b8d4670a84ed368891",
+    "patientNom": "Cristiano Ronaldo",
+    "medecinId": "69c6545e2634c2765f6d6a9e",
+    "medecinNom": "testtest",
+    "specialite": "Pneumologie",
+    "date": {
+      "$date": "2026-03-29T23:00:00Z"
+    },
+    "heure": "14:00",
+    "statut": "ANNULE",
+    "motif": "",
+    "lieu": "benzart",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69caa17f1c62a265b31439ff"
+    },
+    "patientId": "699720b8d4670a84ed368891",
+    "patientNom": "Cristiano Ronaldo",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-04-07T23:00:00Z"
+    },
+    "heure": "16:30",
+    "statut": "ANNULE",
+    "motif": "nchlh",
+    "lieu": "Jendouba, Tunis",
+    "aiDiagnosis": "Varicose veins",
+    "aiConfidence": 15.0,
+    "symptomsReported": [
+      "chest_pain",
+      "swelling_joints",
+      "prominent_veins_on_calf",
+      "swollen_blood_vessels",
+      "swollen_extremeties",
+      "fatigue",
+      "weakness_in_limbs"
+    ],
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69caf941700ff97ea6c0519b"
+    },
+    "patientId": "699b2da6190191843a67b314",
+    "patientNom": "Kilyan Mbappeee",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-04-20T23:00:00Z"
+    },
+    "heure": "10:00",
+    "statut": "ANNULE",
+    "motif": "",
+    "lieu": "Jendouba, Tunis",
+    "aiDiagnosis": "Hypertension ",
+    "aiConfidence": 19.2,
+    "symptomsReported": [
+      "chest_pain",
+      "palpitations",
+      "swelling_joints",
+      "loss_of_balance",
+      "dizziness",
+      "prominent_veins_on_calf",
+      "swollen_blood_vessels",
+      "swollen_extremeties"
+    ],
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69cc2105a4ce797397a04a56"
+    },
+    "patientId": "699720b8d4670a84ed368891",
+    "patientNom": "Cristiano Ronaldo",
+    "medecinId": "69ada96882d956439c8e1270",
+    "medecinNom": "Walter White",
+    "specialite": "Neurologie",
+    "date": {
+      "$date": "2026-04-06T23:00:00Z"
+    },
+    "heure": "14:30",
+    "statut": "CONFIRME",
+    "motif": "",
+    "lieu": "New Mexico, USA",
+    "aiDiagnosis": "Migraine",
+    "aiConfidence": 42.6,
+    "symptomsReported": [
+      "headache",
+      "dizziness",
+      "nausea",
+      "visual_disturbances",
+      "blurred_and_distorted_vision",
+      "lack_of_concentration",
+      "high_fever",
+      "neck_pain",
+      "restlessness",
+      "irritability",
+      "acidity",
+      "indigestion",
+      "depression",
+      "stiff_neck",
+      "excessive_hunger",
+      "cold_hands_and_feets",
+      "weight_gain",
+      "fatigue",
+      "anxiety",
+      "fast_heart_rate",
+      "mood_swings",
+      "sweating"
+    ],
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69cc2297a4ce797397a04a5c"
+    },
+    "patientId": "699720b8d4670a84ed368891",
+    "patientNom": "Cristiano Ronaldo",
+    "medecinId": "69ada96882d956439c8e1270",
+    "medecinNom": "Walter White",
+    "specialite": "Neurologie",
+    "date": {
+      "$date": "2026-04-06T23:00:00Z"
+    },
+    "heure": "10:30",
+    "statut": "ANNULE",
+    "motif": "",
+    "lieu": "New Mexico, USA",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69cc2544a4ce797397a04a63"
+    },
+    "patientId": "699720b8d4670a84ed368891",
+    "patientNom": "Cristiano Ronaldo",
+    "medecinId": "69ada96882d956439c8e1270",
+    "medecinNom": "Walter White",
+    "specialite": "Neurologie",
+    "date": {
+      "$date": "2026-04-06T23:00:00Z"
+    },
+    "heure": "08:30",
+    "statut": "ANNULE",
+    "motif": "",
+    "lieu": "New Mexico, USA",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69cc269ca4ce797397a04a68"
+    },
+    "patientId": "699720b8d4670a84ed368891",
+    "patientNom": "Cristiano Ronaldo",
+    "medecinId": "69ada96882d956439c8e1270",
+    "medecinNom": "Walter White",
+    "specialite": "Neurologie",
+    "date": {
+      "$date": "2026-04-06T23:00:00Z"
+    },
+    "heure": "10:30",
+    "statut": "ANNULE",
+    "motif": "",
+    "lieu": "New Mexico, USA",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69cc26c9a4ce797397a04a6b"
+    },
+    "patientId": "699720b8d4670a84ed368891",
+    "patientNom": "Cristiano Ronaldo",
+    "medecinId": "69ada96882d956439c8e1270",
+    "medecinNom": "Walter White",
+    "specialite": "Neurologie",
+    "date": {
+      "$date": "2026-04-06T23:00:00Z"
+    },
+    "heure": "16:30",
+    "statut": "ANNULE",
+    "motif": "",
+    "lieu": "New Mexico, USA",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69cc2936a4ce797397a04a76"
+    },
+    "patientId": "699720b8d4670a84ed368891",
+    "patientNom": "Cristiano Ronaldo",
+    "medecinId": "69ada96882d956439c8e1270",
+    "medecinNom": "Walter White",
+    "specialite": "Neurologie",
+    "date": {
+      "$date": "2026-04-06T23:00:00Z"
+    },
+    "heure": "10:30",
+    "statut": "ANNULE",
+    "motif": "",
+    "lieu": "New Mexico, USA",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69cc2a16a4ce797397a04a79"
+    },
+    "patientId": "699720b8d4670a84ed368891",
+    "patientNom": "Cristiano Ronaldo",
+    "medecinId": "69ada96882d956439c8e1270",
+    "medecinNom": "Walter White",
+    "specialite": "Neurologie",
+    "date": {
+      "$date": "2026-04-06T23:00:00Z"
+    },
+    "heure": "08:30",
+    "statut": "ANNULE",
+    "motif": "",
+    "lieu": "New Mexico, USA",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69cc2b8aa4ce797397a04a7c"
+    },
+    "patientId": "699720b8d4670a84ed368891",
+    "patientNom": "Cristiano Ronaldo",
+    "medecinId": "69ada96882d956439c8e1270",
+    "medecinNom": "Walter White",
+    "specialite": "Neurologie",
+    "date": {
+      "$date": "2026-04-06T23:00:00Z"
+    },
+    "heure": "16:30",
+    "statut": "ANNULE",
+    "motif": "",
+    "lieu": "New Mexico, USA",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69cc2c6ea4ce797397a04a85"
+    },
+    "patientId": "699720b8d4670a84ed368891",
+    "patientNom": "Cristiano Ronaldo",
+    "medecinId": "69ada96882d956439c8e1270",
+    "medecinNom": "Walter White",
+    "specialite": "Neurologie",
+    "date": {
+      "$date": "2026-04-06T23:00:00Z"
+    },
+    "heure": "10:30",
+    "statut": "ANNULE",
+    "motif": "",
+    "lieu": "New Mexico, USA",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69cc2c82a4ce797397a04a88"
+    },
+    "patientId": "699720b8d4670a84ed368891",
+    "patientNom": "Cristiano Ronaldo",
+    "medecinId": "69ada96882d956439c8e1270",
+    "medecinNom": "Walter White",
+    "specialite": "Neurologie",
+    "date": {
+      "$date": "2026-04-06T23:00:00Z"
+    },
+    "heure": "08:30",
+    "statut": "ANNULE",
+    "motif": "",
+    "lieu": "New Mexico, USA",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69cc2dc7a4ce797397a04a8b"
+    },
+    "patientId": "699720b8d4670a84ed368891",
+    "patientNom": "Cristiano Ronaldo",
+    "medecinId": "69ada96882d956439c8e1270",
+    "medecinNom": "Walter White",
+    "specialite": "Neurologie",
+    "date": {
+      "$date": "2026-04-06T23:00:00Z"
+    },
+    "heure": "16:30",
+    "statut": "ANNULE",
+    "motif": "",
+    "lieu": "New Mexico, USA",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69cc2f66a4ce797397a04a94"
+    },
+    "patientId": "699720b8d4670a84ed368891",
+    "patientNom": "Cristiano Ronaldo",
+    "medecinId": "69ada96882d956439c8e1270",
+    "medecinNom": "Walter White",
+    "specialite": "Neurologie",
+    "date": {
+      "$date": "2026-04-06T23:00:00Z"
+    },
+    "heure": "08:30",
+    "statut": "ANNULE",
+    "motif": "",
+    "lieu": "New Mexico, USA",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69cc2ff3a4ce797397a04a97"
+    },
+    "patientId": "699720b8d4670a84ed368891",
+    "patientNom": "Cristiano Ronaldo",
+    "medecinId": "69ada96882d956439c8e1270",
+    "medecinNom": "Walter White",
+    "specialite": "Neurologie",
+    "date": {
+      "$date": "2026-04-06T23:00:00Z"
+    },
+    "heure": "10:30",
+    "statut": "ANNULE",
+    "motif": "",
+    "lieu": "New Mexico, USA",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69cc3109a4ce797397a04a9a"
+    },
+    "patientId": "699720b8d4670a84ed368891",
+    "patientNom": "Cristiano Ronaldo",
+    "medecinId": "69ada96882d956439c8e1270",
+    "medecinNom": "Walter White",
+    "specialite": "Neurologie",
+    "date": {
+      "$date": "2026-04-06T23:00:00Z"
+    },
+    "heure": "16:30",
+    "statut": "ANNULE",
+    "motif": "",
+    "lieu": "New Mexico, USA",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69cc31f5a4ce797397a04aa3"
+    },
+    "patientId": "699720b8d4670a84ed368891",
+    "patientNom": "Cristiano Ronaldo",
+    "medecinId": "69ada96882d956439c8e1270",
+    "medecinNom": "Walter White",
+    "specialite": "Neurologie",
+    "date": {
+      "$date": "2026-04-06T23:00:00Z"
+    },
+    "heure": "08:30",
+    "statut": "ANNULE",
+    "motif": "",
+    "lieu": "New Mexico, USA",
+    "shareAiDiagnosis": false,
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69cc3245a4ce797397a04aa6"
+    },
+    "patientId": "699720b8d4670a84ed368891",
+    "patientNom": "Cristiano Ronaldo",
+    "medecinId": "69caf830700ff97ea6c05196",
+    "medecinNom": "Fede Valverde",
+    "specialite": "M\u00e9decine g\u00e9n\u00e9rale",
+    "date": {
+      "$date": "2026-03-30T23:00:00Z"
+    },
+    "heure": "10:30",
+    "statut": "ANNULE",
+    "motif": "",
+    "lieu": "USA",
+    "shareAiDiagnosis": false,
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69cc704dea032a5014a1c892"
+    },
+    "patientId": "699720b8d4670a84ed368891",
+    "patientNom": "Cristiano Ronaldo",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-04-06T23:00:00Z"
+    },
+    "heure": "15:00",
+    "statut": "ABSENT",
+    "motif": "jj",
+    "lieu": "Jendouba, Tunis",
+    "aiDiagnosis": "Heart attack",
+    "aiConfidence": 37.9,
+    "symptomsReported": [
+      "chest_pain",
+      "breathlessness",
+      "sweating",
+      "vomiting"
+    ],
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69d295e13b464275edf0b7b8"
+    },
+    "patientId": "699720b8d4670a84ed368891",
+    "patientNom": "Cristiano Ronaldo",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-04-12T23:00:00Z"
+    },
+    "heure": "14:00",
+    "statut": "ANNULE",
+    "motif": "",
+    "lieu": "Jendouba, Tunis",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69d297193b464275edf0b7bd"
+    },
+    "patientId": "699b2da6190191843a67b314",
+    "patientNom": "Kilyan Mbappeee",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-04-13T23:00:00Z"
+    },
+    "heure": "14:30",
+    "statut": "ANNULE",
+    "motif": "",
+    "lieu": "Jendouba, Tunis",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69d2995d3b464275edf0b7c5"
+    },
+    "patientId": "699b2da6190191843a67b314",
+    "patientNom": "Kilyan Mbappeee",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-04-07T23:00:00Z"
+    },
+    "heure": "16:30",
+    "statut": "ABSENT",
+    "motif": ",,\n",
+    "lieu": "Jendouba, Tunis",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69d380cf1f219b442df33981"
+    },
+    "patientId": "699720b8d4670a84ed368891",
+    "patientNom": "Cristiano Ronaldo",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-04-13T23:00:00Z"
+    },
+    "heure": "14:30",
+    "statut": "ABSENT",
+    "motif": "guyfu",
+    "lieu": "Jendouba, Tunis",
+    "shareAiDiagnosis": false,
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69d4c8bac5e6cb6dcd7d0912"
+    },
+    "patientId": "699720b8d4670a84ed368891",
+    "patientNom": "Cristiano Ronaldo",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-04-14T23:00:00Z"
+    },
+    "heure": "11:00",
+    "statut": "ANNULE",
+    "motif": "gvu",
+    "lieu": "Jendouba, Tunis",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69e4eb41fa3a6507d636e24b"
+    },
+    "patientId": "699b2da6190191843a67b314",
+    "patientNom": "Kilyan Mbappeee",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-04-20T23:00:00Z"
+    },
+    "heure": "10:00",
+    "statut": "ABSENT",
+    "motif": "l ertya7 yraja3",
+    "lieu": "Jendouba, Tunis",
+    "shareAiDiagnosis": false,
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69e7a9246c65c4118323de5f"
+    },
+    "patientId": "699720b8d4670a84ed368891",
+    "patientNom": "Cristiano Ronaldo",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-04-20T23:00:00Z"
+    },
+    "heure": "09:00",
+    "statut": "ANNULE",
+    "motif": "",
+    "lieu": "Jendouba, Tunis",
+    "aiDiagnosis": "Varicose veins",
+    "aiConfidence": 60.6,
+    "symptomsReported": [
+      "lack_of_concentration",
+      "nausea",
+      "cramps",
+      "obesity",
+      "swollen_legs",
+      "prominent_veins_on_calf",
+      "swollen_blood_vessels",
+      "fatigue",
+      "bruising",
+      "fluid_overload",
+      "headache",
+      "blurred_and_distorted_vision",
+      "dizziness"
+    ],
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69e7a9606c65c4118323de62"
+    },
+    "patientId": "699720b8d4670a84ed368891",
+    "patientNom": "Cristiano Ronaldo",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-04-20T23:00:00Z"
+    },
+    "heure": "10:00",
+    "statut": "ANNULE",
+    "motif": "hh",
+    "lieu": "Jendouba, Tunis",
+    "aiDiagnosis": "Varicose veins",
+    "aiConfidence": 60.6,
+    "symptomsReported": [
+      "lack_of_concentration",
+      "nausea",
+      "cramps",
+      "obesity",
+      "swollen_legs",
+      "prominent_veins_on_calf",
+      "swollen_blood_vessels",
+      "fatigue",
+      "bruising",
+      "fluid_overload",
+      "headache",
+      "blurred_and_distorted_vision",
+      "dizziness"
+    ],
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69e7aa126c65c4118323de65"
+    },
+    "patientId": "699720b8d4670a84ed368891",
+    "patientNom": "Cristiano Ronaldo",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-04-20T23:00:00Z"
+    },
+    "heure": "08:30",
+    "statut": "ANNULE",
+    "motif": "jj",
+    "lieu": "Jendouba, Tunis",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69e8a676d2b20a77bc65490d"
+    },
+    "patientId": "699720b8d4670a84ed368891",
+    "patientNom": "Cristiano Ronaldo",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-04-28T23:00:00Z"
+    },
+    "heure": "14:00",
+    "statut": "ANNULE",
+    "motif": "",
+    "lieu": "Jendouba, Tunis",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69e8acabd2b20a77bc654913"
+    },
+    "patientId": "699720b8d4670a84ed368891",
+    "patientNom": "Cristiano Ronaldo",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-04-28T23:00:00Z"
+    },
+    "heure": "15:00",
+    "statut": "ANNULE",
+    "motif": "",
+    "lieu": "Jendouba, Tunis",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69e8addbd2b20a77bc654919"
+    },
+    "patientId": "69e8ad9dd2b20a77bc654916",
+    "patientNom": "Ahmed Ben salah",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-04-27T23:00:00Z"
+    },
+    "heure": "11:00",
+    "statut": "ANNULE",
+    "motif": "svp",
+    "lieu": "Jendouba, Tunis",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69e8ade9d2b20a77bc65491c"
+    },
+    "patientId": "69e8ad9dd2b20a77bc654916",
+    "patientNom": "Ahmed Ben salah",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-04-27T23:00:00Z"
+    },
+    "heure": "10:30",
+    "statut": "ANNULE",
+    "motif": "",
+    "lieu": "Jendouba, Tunis",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69ea4cfcebfbb4402948497f"
+    },
+    "patientId": "69ea4cc3ebfbb4402948497c",
+    "patientNom": "Zinedine Zidane",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-04-27T23:00:00Z"
+    },
+    "heure": "10:00",
+    "statut": "ABSENT",
+    "motif": "svp docteur ",
+    "lieu": "Jendouba, Tunis",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69eb663a6fe0f243e9cdc956"
+    },
+    "patientId": "69ea4cc3ebfbb4402948497c",
+    "patientNom": "Zinedine Zidane",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-04-25T23:00:00Z"
+    },
+    "heure": "08:00",
+    "statut": "ABSENT",
+    "motif": "r",
+    "lieu": "Jendouba, Tunis",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69f29183385cdc1257fee995"
+    },
+    "patientId": "699b2da6190191843a67b314",
+    "patientNom": "Kilyan Mbappeee",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-05-03T23:00:00Z"
+    },
+    "heure": "11:00",
+    "statut": "ANNULE",
+    "motif": "",
+    "lieu": "Jendouba, Tunis",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69f291b9385cdc1257fee999"
+    },
+    "patientId": "699b2da6190191843a67b314",
+    "patientNom": "Kilyan Mbappeee",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-04-30T23:00:00Z"
+    },
+    "heure": "08:00",
+    "statut": "ANNULE",
+    "motif": "",
+    "lieu": "Jendouba, Tunis",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69f29448385cdc1257fee99f"
+    },
+    "patientId": "699b2da6190191843a67b314",
+    "patientNom": "Kilyan Mbappeee",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-04-29T23:00:00Z"
+    },
+    "heure": "10:15",
+    "statut": "ANNULE",
+    "motif": "",
+    "lieu": "Jendouba, Tunis",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69f2989d05459f5548865506"
+    },
+    "patientId": "699b2da6190191843a67b314",
+    "patientNom": "Kilyan Mbappeee",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-04-29T23:00:00Z"
+    },
+    "heure": "08:00",
+    "statut": "ANNULE",
+    "motif": "",
+    "lieu": "Jendouba, Tunis",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69f37a92f493443b0818e02b"
+    },
+    "patientId": "699b2da6190191843a67b314",
+    "patientNom": "Kilyan Mbappeee",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-05-03T23:00:00Z"
+    },
+    "heure": "08:00",
+    "statut": "ANNULE",
+    "motif": "",
+    "lieu": "Jendouba, Tunis",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69f37aa4f493443b0818e02e"
+    },
+    "patientId": "699b2da6190191843a67b314",
+    "patientNom": "Kilyan Mbappeee",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-05-13T23:00:00Z"
+    },
+    "heure": "08:00",
+    "statut": "ANNULE",
+    "motif": "",
+    "lieu": "Jendouba, Tunis",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69f37ba5f493443b0818e035"
+    },
+    "patientId": "699b2da6190191843a67b314",
+    "patientNom": "Kilyan Mbappeee",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-04-30T23:00:00Z"
+    },
+    "heure": "10:15",
+    "statut": "ANNULE",
+    "motif": "",
+    "lieu": "Jendouba, Tunis",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69f37bfaf493443b0818e03b"
+    },
+    "patientId": "699b2da6190191843a67b314",
+    "patientNom": "Kilyan Mbappeee",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-05-02T23:00:00Z"
+    },
+    "heure": "08:00",
+    "statut": "ANNULE",
+    "motif": "",
+    "lieu": "Jendouba, Tunis",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69f37cdcf493443b0818e041"
+    },
+    "patientId": "699b2da6190191843a67b314",
+    "patientNom": "Kilyan Mbappeee",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-04-30T23:00:00Z"
+    },
+    "heure": "08:00",
+    "statut": "ANNULE",
+    "motif": "",
+    "lieu": "Jendouba, Tunis",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69f391394883b32d2e2d5e18"
+    },
+    "patientId": "699b2da6190191843a67b314",
+    "patientNom": "Kilyan Mbappeee",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-05-26T23:00:00Z"
+    },
+    "heure": "08:45",
+    "statut": "ANNULE",
+    "motif": "",
+    "lieu": "Jendouba, Tunis",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69f405ada8e2541695787c03"
+    },
+    "patientId": "699b2da6190191843a67b314",
+    "patientNom": "Kilyan Mbappeee",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-05-04T23:00:00Z"
+    },
+    "heure": "10:15",
+    "statut": "ANNULE",
+    "motif": "",
+    "lieu": "Jendouba, Tunis",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69f412a7ce77120fd553c394"
+    },
+    "patientId": "699b2da6190191843a67b314",
+    "patientNom": "Kilyan Mbappeee",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-05-06T23:00:00Z"
+    },
+    "heure": "10:15",
+    "statut": "ANNULE",
+    "motif": "",
+    "lieu": "Jendouba, Tunis",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69f412d1ce77120fd553c39a"
+    },
+    "patientId": "699b2da6190191843a67b314",
+    "patientNom": "Kilyan Mbappeee",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-05-03T23:00:00Z"
+    },
+    "heure": "17:00",
+    "statut": "ANNULE",
+    "motif": "",
+    "lieu": "Jendouba, Tunis",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69f4d3dd07aedb013f7eeb95"
+    },
+    "patientId": "699720b8d4670a84ed368891",
+    "patientNom": "Cristiano Ronaldo",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-05-04T23:00:00Z"
+    },
+    "heure": "11:00",
+    "statut": "ANNULE",
+    "motif": "",
+    "lieu": "Jendouba, Tunis",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69f4d89007aedb013f7eeb9a"
+    },
+    "patientId": "699720b8d4670a84ed368891",
+    "patientNom": "Cristiano Ronaldo",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-05-11T23:00:00Z"
+    },
+    "heure": "08:30",
+    "statut": "ANNULE",
+    "motif": "",
+    "lieu": "Jendouba, Tunis",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69f4dc2a07aedb013f7eeba1"
+    },
+    "patientId": "699720b8d4670a84ed368891",
+    "patientNom": "Cristiano Ronaldo",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-05-03T23:00:00Z"
+    },
+    "heure": "14:00",
+    "statut": "ANNULE",
+    "motif": "",
+    "lieu": "Jendouba, Tunis",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69f4dfaa5c390c7e375f5970"
+    },
+    "patientId": "699720b8d4670a84ed368891",
+    "patientNom": "Cristiano Ronaldo",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-05-02T23:00:00Z"
+    },
+    "heure": "17:30",
+    "statut": "ANNULE",
+    "motif": "",
+    "lieu": "Jendouba, Tunis",
+    "noteMedecin": "",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69f4e5225c390c7e375f597e"
+    },
+    "patientId": "699720b8d4670a84ed368891",
+    "patientNom": "Cristiano Ronaldo",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-05-10T23:00:00Z"
+    },
+    "heure": "12:30",
+    "statut": "ANNULE",
+    "motif": "",
+    "lieu": "Jendouba, Tunis",
+    "noteMedecin": "",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69f54f6c6ca3225057e4d961"
+    },
+    "patientId": "699720b8d4670a84ed368891",
+    "patientNom": "Cristiano Ronaldo",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-05-17T23:00:00Z"
+    },
+    "heure": "08:30",
+    "statut": "ANNULE",
+    "motif": "",
+    "lieu": "Jendouba, Tunis",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69f5500c6ca3225057e4d966"
+    },
+    "patientId": "699720b8d4670a84ed368891",
+    "patientNom": "Cristiano Ronaldo",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-05-19T23:00:00Z"
+    },
+    "heure": "08:30",
+    "statut": "ANNULE",
+    "motif": "",
+    "lieu": "Jendouba, Tunis",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69f55a0a6ca3225057e4d96d"
+    },
+    "patientId": "699720b8d4670a84ed368891",
+    "patientNom": "Cristiano Ronaldo",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-05-05T23:00:00Z"
+    },
+    "heure": "08:00",
+    "statut": "ANNULE",
+    "motif": "",
+    "lieu": "Jendouba, Tunis",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69f77f480a2ec15740b7ec8d"
+    },
+    "patientId": "699b2da6190191843a67b314",
+    "patientNom": "Kilyan Mbappeee",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-07-05T23:00:00Z"
+    },
+    "heure": "12:30",
+    "statut": "ANNULE",
+    "motif": "svp docteur \n",
+    "lieu": "Jendouba, Tunis",
+    "noteMedecin": "can u accept this ?",
+    "oldDate": {
+      "$date": "2026-05-03T23:00:00Z"
+    },
+    "oldHeure": "08:30",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69f78a290a2ec15740b7ec94"
+    },
+    "patientId": "699b2da6190191843a67b314",
+    "patientNom": "Kilyan Mbappeee",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-05-05T23:00:00Z"
+    },
+    "heure": "10:30",
+    "statut": "ANNULE",
+    "motif": "",
+    "lieu": "Jendouba, Tunis",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69f7f63ecad9092c286ceba3"
+    },
+    "patientId": "699b2da6190191843a67b314",
+    "patientNom": "Kilyan Mbappeee",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-05-05T23:00:00Z"
+    },
+    "heure": "08:00",
+    "statut": "ANNULE",
+    "motif": "",
+    "lieu": "Jendouba, Tunis",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69faa74f259b555d9397dd3c"
+    },
+    "patientId": "699720b8d4670a84ed368891",
+    "patientNom": "Cristiano Ronaldo",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-05-20T23:00:00Z"
+    },
+    "heure": "16:30",
+    "statut": "ANNULE",
+    "motif": "",
+    "lieu": "Jendouba, Tunis",
+    "noteMedecin": ":",
+    "oldDate": {
+      "$date": "2026-05-06T23:00:00Z"
+    },
+    "oldHeure": "08:30",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69fb6cffcb0e263ee70c4f2d"
+    },
+    "patientId": "699720b8d4670a84ed368891",
+    "patientNom": "Cristiano Ronaldo",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-05-12T23:00:00Z"
+    },
+    "heure": "10:00",
+    "statut": "ANNULE",
+    "motif": "",
+    "lieu": "Jendouba, Tunis",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69fb76149820ae2ece9e64ae"
+    },
+    "patientId": "699b2da6190191843a67b314",
+    "patientNom": "Kilyan Mbappeee",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-05-12T23:00:00Z"
+    },
+    "heure": "15:30",
+    "statut": "ANNULE",
+    "motif": "",
+    "lieu": "Jendouba, Tunis",
+    "noteMedecin": "svp monsier ",
+    "oldDate": {
+      "$date": "2026-05-10T23:00:00Z"
+    },
+    "oldHeure": "08:00",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69fcd0d612cfe31988872f1c"
+    },
+    "patientId": "699b2da6190191843a67b314",
+    "patientNom": "Kilyan Mbappeee",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-06-09T23:00:00Z"
+    },
+    "heure": "12:30",
+    "statut": "ANNULE",
+    "motif": "",
+    "lieu": "Jendouba, Tunis",
+    "noteMedecin": "svp monsizuer ",
+    "oldDate": {
+      "$date": "2026-05-13T23:00:00Z"
+    },
+    "oldHeure": "13:00",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69fcd62f12cfe31988872f24"
+    },
+    "patientId": "699b2da6190191843a67b314",
+    "patientNom": "Kilyan Mbappeee",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-06-07T23:00:00Z"
+    },
+    "heure": "08:00",
+    "statut": "ANNULE",
+    "motif": "",
+    "lieu": "Jendouba, Tunis",
+    "noteMedecin": "can u accept this please ? \n",
+    "oldDate": {
+      "$date": "2026-05-19T23:00:00Z"
+    },
+    "oldHeure": "08:30",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69fcdc0bf46bf10036fb7213"
+    },
+    "patientId": "699b2da6190191843a67b314",
+    "patientNom": "Kilyan Mbappeee",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-05-06T23:00:00Z"
+    },
+    "heure": "15:30",
+    "statut": "ANNULE",
+    "motif": "",
+    "lieu": "Jendouba, Tunis",
+    "noteMedecin": "",
+    "oldDate": {
+      "$date": "2026-05-12T23:00:00Z"
+    },
+    "oldHeure": "09:30",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69fcdc61f46bf10036fb7218"
+    },
+    "patientId": "699b2da6190191843a67b314",
+    "patientNom": "Kilyan Mbappeee",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-05-11T23:00:00Z"
+    },
+    "heure": "18:00",
+    "statut": "ANNULE",
+    "motif": "",
+    "lieu": "Jendouba, Tunis",
+    "noteMedecin": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "oldDate": {
+      "$date": "2026-05-12T23:00:00Z"
+    },
+    "oldHeure": "11:00",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69fe0fcefd29c33172510a7c"
+    },
+    "patientId": "699b2da6190191843a67b314",
+    "patientNom": "Kilyan Mbappeee",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-05-12T23:00:00Z"
+    },
+    "heure": "08:00",
+    "statut": "ANNULE",
+    "motif": "",
+    "lieu": "Jendouba, Tunis",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69fe1376fd29c33172510a81"
+    },
+    "patientId": "699b2da6190191843a67b314",
+    "patientNom": "Kilyan Mbappeee",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-05-12T23:00:00Z"
+    },
+    "heure": "12:30",
+    "statut": "ANNULE",
+    "motif": "",
+    "lieu": "Jendouba, Tunis",
+    "noteMedecin": "rtrr",
+    "oldDate": {
+      "$date": "2026-05-12T23:00:00Z"
+    },
+    "oldHeure": "08:00",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69fe2462fd29c33172510a8e"
+    },
+    "patientId": "699b2da6190191843a67b314",
+    "patientNom": "Kilyan Mbappeee",
+    "medecinId": "69fe2349fd29c33172510a8b",
+    "medecinNom": "Billy Butcher",
+    "specialite": "Gastro-ent\u00e9rologie",
+    "date": {
+      "$date": "2026-05-11T23:00:00Z"
+    },
+    "heure": "12:30",
+    "statut": "CONFIRME",
+    "motif": "Docteur svp gimme acceptation ",
+    "lieu": "USA",
+    "noteMedecin": "svp can u accept this ",
+    "oldDate": {
+      "$date": "2026-05-11T23:00:00Z"
+    },
+    "oldHeure": "10:15",
+    "aiDiagnosis": "Peptic ulcer diseae",
+    "aiConfidence": 65.4,
+    "symptomsReported": [
+      "abdominal_pain",
+      "vomiting",
+      "indigestion",
+      "passage_of_gases",
+      "internal_itching",
+      "loss_of_appetite"
+    ],
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "69ffefc8ade27d401c1eda3a"
+    },
+    "patientId": "699720b8d4670a84ed368891",
+    "patientNom": "Cristiano Ronaldo",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-05-12T23:00:00Z"
+    },
+    "heure": "15:30",
+    "statut": "ANNULE",
+    "motif": "tt",
+    "lieu": "Jendouba, Tunis",
+    "noteMedecin": "can you come now ? ",
+    "oldDate": {
+      "$date": "2026-05-12T23:00:00Z"
+    },
+    "oldHeure": "08:30",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "6a0096223d7af07d492c288b"
+    },
+    "patientId": "69ea4cc3ebfbb4402948497c",
+    "patientNom": "Zinedine Zidane",
+    "medecinId": "69d306ca1f219b442df3397c",
+    "medecinNom": "Mark grayson",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-05-10T23:00:00Z"
+    },
+    "heure": "09:00",
+    "statut": "CONFIRME",
+    "motif": "svp docteur ",
+    "lieu": "sousse",
+    "noteMedecin": "svp mr accepter sorry",
+    "oldDate": {
+      "$date": "2026-05-10T23:00:00Z"
+    },
+    "oldHeure": "08:00",
+    "aiDiagnosis": "Varicose veins",
+    "aiConfidence": 67.5,
+    "symptomsReported": [
+      "lack_of_concentration",
+      "cramps",
+      "bruising",
+      "swollen_legs",
+      "prominent_veins_on_calf",
+      "swollen_blood_vessels",
+      "fatigue",
+      "obesity"
+    ],
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "6a0117e3d2b4962490165781"
+    },
+    "patientId": "699720b8d4670a84ed368891",
+    "patientNom": "Cristiano Ronaldo",
+    "medecinId": "69fe2349fd29c33172510a8b",
+    "medecinNom": "Billy Butcher",
+    "specialite": "Gastro-ent\u00e9rologie",
+    "date": {
+      "$date": "2026-05-10T23:00:00Z"
+    },
+    "heure": "08:00",
+    "statut": "CONFIRME",
+    "motif": "",
+    "lieu": "USA",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "6a01ff2fb33d091af2d69c34"
+    },
+    "patientId": "699720b8d4670a84ed368891",
+    "patientNom": "Cristiano Ronaldo",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-05-10T23:00:00Z"
+    },
+    "heure": "19:30",
+    "statut": "ANNULE",
+    "motif": "",
+    "lieu": "Jendouba, Tunis",
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "6a01ff96b33d091af2d69c3b"
+    },
+    "patientId": "699720b8d4670a84ed368891",
+    "patientNom": "Cristiano Ronaldo",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-05-11T23:00:00Z"
+    },
+    "heure": "08:30",
+    "statut": "ABSENT",
+    "motif": "",
+    "lieu": "Jendouba, Tunis",
+    "shareAiDiagnosis": false,
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "6a03564480fd1141aa48b630"
+    },
+    "patientId": "699b2da6190191843a67b314",
+    "patientNom": "Kilyan Mbappeee",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-05-12T23:00:00Z"
+    },
+    "heure": "08:00",
+    "statut": "ANNULE",
+    "motif": "svp docteur ",
+    "lieu": "Jendouba, Tunis",
+    "aiDiagnosis": "Varicose veins",
+    "aiConfidence": 67.5,
+    "symptomsReported": [
+      "lack_of_concentration",
+      "bruising",
+      "obesity",
+      "swollen_legs",
+      "prominent_veins_on_calf",
+      "swollen_blood_vessels",
+      "fatigue",
+      "cramps"
+    ],
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "6a03593f80fd1141aa48b636"
+    },
+    "patientId": "699b2da6190191843a67b314",
+    "patientNom": "Kilyan Mbappeee",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-05-12T23:00:00Z"
+    },
+    "heure": "08:00",
+    "statut": "ANNULE",
+    "motif": "svp docteur ",
+    "lieu": "Jendouba, Tunis",
+    "aiDiagnosis": "Varicose veins",
+    "aiConfidence": 67.5,
+    "symptomsReported": [
+      "lack_of_concentration",
+      "bruising",
+      "obesity",
+      "swollen_legs",
+      "prominent_veins_on_calf",
+      "swollen_blood_vessels",
+      "fatigue",
+      "cramps"
+    ],
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "6a035c0880fd1141aa48b63c"
+    },
+    "patientId": "699b2da6190191843a67b314",
+    "patientNom": "Kilyan Mbappeee",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-05-12T23:00:00Z"
+    },
+    "heure": "08:00",
+    "statut": "ANNULE",
+    "motif": "svp docteur ",
+    "lieu": "Jendouba, Tunis",
+    "aiDiagnosis": "Varicose veins",
+    "aiConfidence": 67.5,
+    "symptomsReported": [
+      "lack_of_concentration",
+      "bruising",
+      "obesity",
+      "swollen_legs",
+      "prominent_veins_on_calf",
+      "swollen_blood_vessels",
+      "fatigue",
+      "cramps"
+    ],
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "6a035d5a80fd1141aa48b642"
+    },
+    "patientId": "699b2da6190191843a67b314",
+    "patientNom": "Kilyan Mbappeee",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-05-12T23:00:00Z"
+    },
+    "heure": "08:30",
+    "statut": "ANNULE",
+    "motif": "svp dr",
+    "lieu": "Jendouba, Tunis",
+    "aiDiagnosis": "Varicose veins",
+    "aiConfidence": 67.5,
+    "symptomsReported": [
+      "lack_of_concentration",
+      "bruising",
+      "obesity",
+      "swollen_legs",
+      "prominent_veins_on_calf",
+      "swollen_blood_vessels",
+      "fatigue",
+      "cramps"
+    ],
+    "shareAiDiagnosis": false,
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "6a036110c47b5c1ba769a6bf"
+    },
+    "patientId": "699b2da6190191843a67b314",
+    "patientNom": "Kilyan Mbappeee",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-05-12T23:00:00Z"
+    },
+    "heure": "08:00",
+    "statut": "ABSENT",
+    "motif": "svp",
+    "lieu": "Jendouba, Tunis",
+    "aiDiagnosis": "Varicose veins",
+    "aiConfidence": 67.5,
+    "symptomsReported": [
+      "lack_of_concentration",
+      "bruising",
+      "obesity",
+      "swollen_legs",
+      "prominent_veins_on_calf",
+      "swollen_blood_vessels",
+      "fatigue",
+      "cramps"
+    ],
+    "shareAiDiagnosis": true,
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "6a036e8dc47b5c1ba769a6c3"
+    },
+    "patientId": "699b2da6190191843a67b314",
+    "patientNom": "Kilyan Mbappeee",
+    "medecinId": "69fe2349fd29c33172510a8b",
+    "medecinNom": "Billy Butcher",
+    "specialite": "Gastro-ent\u00e9rologie",
+    "date": {
+      "$date": "2026-05-12T23:00:00Z"
+    },
+    "heure": "09:00",
+    "statut": "CONFIRME",
+    "motif": "yy",
+    "lieu": "USA",
+    "aiDiagnosis": "Peptic ulcer diseae",
+    "aiConfidence": 65.4,
+    "symptomsReported": [
+      "vomiting",
+      "indigestion",
+      "passage_of_gases",
+      "loss_of_appetite",
+      "internal_itching",
+      "abdominal_pain"
+    ],
+    "shareAiDiagnosis": true,
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "6a03a10dac1ebe3e14e24c5f"
+    },
+    "patientId": "699720b8d4670a84ed368891",
+    "patientNom": "Cristiano Ronaldo",
+    "medecinId": "69ada96882d956439c8e1270",
+    "medecinNom": "Walter White",
+    "specialite": "Neurologie",
+    "date": {
+      "$date": "2026-05-12T23:00:00Z"
+    },
+    "heure": "11:00",
+    "statut": "ANNULE",
+    "motif": "svp\n",
+    "lieu": "New Mexico, USA",
+    "aiDiagnosis": "Migraine",
+    "aiConfidence": 63.3,
+    "symptomsReported": [
+      "headache",
+      "nausea",
+      "visual_disturbances",
+      "lack_of_concentration",
+      "acidity",
+      "indigestion",
+      "excessive_hunger",
+      "restlessness",
+      "irritability",
+      "depression",
+      "stiff_neck",
+      "blurred_and_distorted_vision",
+      "dizziness"
+    ],
+    "shareAiDiagnosis": true,
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "6a03a6f0ac1ebe3e14e24c65"
+    },
+    "patientId": "699720b8d4670a84ed368891",
+    "patientNom": "Cristiano Ronaldo",
+    "medecinId": "69ada96882d956439c8e1270",
+    "medecinNom": "Walter White",
+    "specialite": "Neurologie",
+    "date": {
+      "$date": "2026-05-17T23:00:00Z"
+    },
+    "heure": "09:30",
+    "statut": "CONFIRME",
+    "motif": "",
+    "lieu": "New Mexico, USA",
+    "noteMedecin": "",
+    "oldDate": {
+      "$date": "2026-05-12T23:00:00Z"
+    },
+    "oldHeure": "11:30",
+    "aiDiagnosis": "Migraine",
+    "aiConfidence": 63.3,
+    "symptomsReported": [
+      "headache",
+      "nausea",
+      "visual_disturbances",
+      "lack_of_concentration",
+      "acidity",
+      "indigestion",
+      "excessive_hunger",
+      "restlessness",
+      "irritability",
+      "depression",
+      "stiff_neck",
+      "blurred_and_distorted_vision",
+      "dizziness"
+    ],
+    "shareAiDiagnosis": true,
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "6a03d195eb04af42584a7e49"
+    },
+    "patientId": "699b2da6190191843a67b314",
+    "patientNom": "Kilyan Mbappeee",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-05-12T23:00:00Z"
+    },
+    "heure": "14:30",
+    "statut": "ANNULE",
+    "motif": "",
+    "lieu": "Jendouba, Tunis",
+    "aiDiagnosis": "Hypertension ",
+    "aiConfidence": 41.8,
+    "symptomsReported": [
+      "lack_of_concentration",
+      "fluid_overload",
+      "chest_pain",
+      "headache"
+    ],
+    "shareAiDiagnosis": true,
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "6a03e87feb04af42584a7e52"
+    },
+    "patientId": "69c2ba893dd01b6ded99b96a",
+    "patientNom": "fawzziiiiiiiii",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-05-12T23:00:00Z"
+    },
+    "heure": "16:00",
+    "statut": "ANNULE",
+    "motif": "",
+    "lieu": "Jendouba, Tunis",
+    "symptomsReported": [],
+    "shareAiDiagnosis": false,
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "6a03ec7ceb04af42584a7e59"
+    },
+    "patientId": "69c2ba893dd01b6ded99b96a",
+    "patientNom": "fawzziiiiiiiii",
+    "medecinId": "69caf830700ff97ea6c05196",
+    "medecinNom": "Fede Valverde",
+    "specialite": "M\u00e9decine g\u00e9n\u00e9rale",
+    "date": {
+      "$date": "2026-05-18T23:00:00Z"
+    },
+    "heure": "12:00",
+    "statut": "CONFIRME",
+    "motif": "svp docteur",
+    "lieu": "USA",
+    "noteMedecin": "",
+    "oldDate": {
+      "$date": "2026-05-12T23:00:00Z"
+    },
+    "oldHeure": "16:30",
+    "aiDiagnosis": "Chicken pox",
+    "aiConfidence": 82.8,
+    "symptomsReported": [
+      "skin_rash",
+      "red_spots_over_body",
+      "mild_fever",
+      "swollen_lymph_nodes",
+      "swelled_lymph_nodes",
+      "malaise",
+      "lethargy",
+      "itching",
+      "fatigue",
+      "high_fever",
+      "loss_of_appetite",
+      "headache",
+      "dizziness"
+    ],
+    "shareAiDiagnosis": true,
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "6a06204ea1fbc20d93939d86"
+    },
+    "patientId": "69e8ad9dd2b20a77bc654916",
+    "patientNom": "Ahmed Ben salah",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-05-14T23:00:00Z"
+    },
+    "heure": "10:00",
+    "statut": "CONFIRME",
+    "motif": "svp",
+    "lieu": "Jendouba, Tunis",
+    "symptomsReported": [],
+    "shareAiDiagnosis": false,
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "6a06573eedcb50401f9f5824"
+    },
+    "patientId": "699720b8d4670a84ed368891",
+    "patientNom": "Cristiano Ronaldo",
+    "medecinId": "69fe1813fd29c33172510a86",
+    "medecinNom": "Wheat waffles",
+    "specialite": "Ophtalmologie",
+    "date": {
+      "$date": "2026-05-14T23:00:00Z"
+    },
+    "heure": "08:00",
+    "statut": "ANNULE",
+    "motif": "",
+    "lieu": "London , United Kingdom",
+    "symptomsReported": [],
+    "shareAiDiagnosis": false,
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "6a06598aedcb50401f9f582c"
+    },
+    "patientId": "6a065920edcb50401f9f5829",
+    "patientNom": "Hatem trabelssi ",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-05-14T23:00:00Z"
+    },
+    "heure": "08:30",
+    "statut": "ANNULE",
+    "motif": "svp docteur",
+    "lieu": "Jendouba, Tunis",
+    "noteMedecin": "",
+    "oldDate": {
+      "$date": "2026-05-14T23:00:00Z"
+    },
+    "oldHeure": "08:00",
+    "aiDiagnosis": "Hypertension ",
+    "aiConfidence": 24.2,
+    "symptomsReported": [
+      "chest_pain",
+      "palpitations",
+      "breathlessness",
+      "headache",
+      "lack_of_concentration",
+      "nausea",
+      "sweating",
+      "bruising",
+      "obesity",
+      "swelling_joints",
+      "swollen_legs",
+      "loss_of_balance",
+      "dizziness",
+      "swollen_extremeties",
+      "fatigue",
+      "weakness_in_limbs"
+    ],
+    "shareAiDiagnosis": true,
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "6a0667f3edcb50401f9f5835"
+    },
+    "patientId": "6a065920edcb50401f9f5829",
+    "patientNom": "Hatem trabelssi ",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-05-14T23:00:00Z"
+    },
+    "heure": "08:30",
+    "statut": "ANNULE",
+    "motif": "",
+    "lieu": "Jendouba, Tunis",
+    "symptomsReported": [],
+    "shareAiDiagnosis": false,
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "6a06680cedcb50401f9f5838"
+    },
+    "patientId": "699b2da6190191843a67b314",
+    "patientNom": "Kilyan Mbappee",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-05-18T23:00:00Z"
+    },
+    "heure": "12:00",
+    "statut": "CONFIRME",
+    "motif": "",
+    "lieu": "Jendouba, Tunis",
+    "noteMedecin": "nhjhih",
+    "oldDate": {
+      "$date": "2026-05-19T23:00:00Z"
+    },
+    "oldHeure": "11:00",
+    "aiDiagnosis": "Hypertension ",
+    "aiConfidence": 24.2,
+    "symptomsReported": [
+      "chest_pain",
+      "palpitations",
+      "breathlessness",
+      "headache",
+      "lack_of_concentration",
+      "nausea",
+      "sweating",
+      "bruising",
+      "obesity",
+      "swelling_joints",
+      "swollen_legs",
+      "loss_of_balance",
+      "dizziness",
+      "swollen_extremeties",
+      "fatigue",
+      "weakness_in_limbs"
+    ],
+    "shareAiDiagnosis": true,
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "6a07015042d8d701e4bdeed3"
+    },
+    "patientId": "699b2da6190191843a67b314",
+    "patientNom": "Kilyan Mbappee",
+    "medecinId": "6994a6b581f562bfb07e4745",
+    "medecinNom": "Ayoub Manai",
+    "specialite": "Cardiologie",
+    "date": {
+      "$date": "2026-05-19T23:00:00Z"
+    },
+    "heure": "12:30",
+    "statut": "ANNULE",
+    "motif": "",
+    "lieu": "Jendouba, Tunis",
+    "noteMedecin": "fcecfv",
+    "oldDate": {
+      "$date": "2026-05-14T23:00:00Z"
+    },
+    "oldHeure": "15:45",
+    "symptomsReported": [],
+    "shareAiDiagnosis": false,
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  },
+  {
+    "_id": {
+      "$oid": "6a0701c742d8d701e4bdeed7"
+    },
+    "patientId": "699b2da6190191843a67b314",
+    "patientNom": "Kilyan Mbappee",
+    "medecinId": "69ada96882d956439c8e1270",
+    "medecinNom": "Walter White",
+    "specialite": "Neurologie",
+    "date": {
+      "$date": "2026-05-14T23:00:00Z"
+    },
+    "heure": "14:45",
+    "statut": "EN_ATTENTE",
+    "motif": "",
+    "lieu": "New Mexico, USA",
+    "aiDiagnosis": "Migraine",
+    "aiConfidence": 19.5,
+    "symptomsReported": [
+      "headache",
+      "dizziness",
+      "nausea",
+      "vomiting",
+      "visual_disturbances",
+      "weakness_of_one_body_side",
+      "slurred_speech",
+      "acidity",
+      "mild_fever"
+    ],
+    "shareAiDiagnosis": true,
+    "_class": "com.smarthealthcare1.backend.model.RendezVous"
+  }
+]

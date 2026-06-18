@@ -1,0 +1,28 @@
+[
+  {
+    "_id": "global",
+    "delaiAnnulation": 12,
+    "maxRdvJour": 10,
+    "heureOuverture": "08:00",
+    "heureFermeture": "19:00",
+    "joursActifs": {
+      "lundi": true,
+      "dimanche": false,
+      "vendredi": true,
+      "mercredi": true,
+      "jeudi": true,
+      "samedi": false,
+      "mardi": true
+    },
+    "dureeCreneau": 30,
+    "intervalleRafraichissement": 30,
+    "modeMaintenance": false,
+    "messageMaintenance": "test",
+    "restreindreRdv": true,
+    "delaiAvantPriseRdv": 12,
+    "maxRdvActifsPatient": 3,
+    "sanctionsAbsence": 5,
+    "dureeBlocageAbsence": 3,
+    "_class": "com.smarthealthcare1.backend.model.SystemConfig"
+  }
+]

@@ -1,0 +1,281 @@
+<div class="tdb-container">
+
+  <!-- GREETING BANNER -->
+  <div class="greeting-banner">
+
+    <!-- Right-side color wash: radial gradient from specialty color -->
+    <div class="greeting-banner-wash"
+         [style.background]="getBannerWash()">
+    </div>
+
+    <div class="greeting-left">
+      <div class="greeting-pulse">
+        <span class="pulse-dot"></span>
+        <span class="pulse-text">En ligne</span>
+      </div>
+      <h2 class="greeting-title">{{ getGreeting() }}, Dr. {{ medecinNom.split(' ')[0] }} 👨‍⚕️</h2>
+      <p class="greeting-sub">{{ todayLabel }} — Voici votre tableau de bord</p>
+      <div class="spec-pill">
+        <span class="spec-pill-label">⚕️ {{ medecinSpecialite }}</span>
+      </div>
+    </div>
+
+    <div class="greeting-right">
+      <!-- No box: just the glowing icon, aurora via filter + drop-shadow -->
+      <div class="spec-emblem" [style.filter]="getIconGlow()">
+        <span class="spec-emblem-icon" [innerHTML]="getSpecIcon()"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4 STAT CARDS -->
+  <div class="stats-grid">
+    <div class="stat-card stat-today">
+      <div class="stat-info">
+        <p class="stat-label">RDV Aujourd'hui</p>
+        <div class="stat-number">{{ todayRdvs.length }}</div>
+        <p class="stat-sub">{{ todayRdvs.length === 0 ? 'Journée libre' : 'patients à voir' }}</p>
+      </div>
+      <div class="stat-icon icon-red">📅</div>
+    </div>
+    <div class="stat-card stat-patients">
+      <div class="stat-info">
+        <p class="stat-label">Total patients traitées</p>
+        <div class="stat-number">{{ totalPatients }}</div>
+        <p class="stat-sub">au total</p>
+      </div>
+      <div class="stat-icon icon-purple">👥</div>
+    </div>
+    <div class="stat-card stat-week">
+      <div class="stat-info">
+        <p class="stat-label">Cette Semaine</p>
+        <div class="stat-number week">{{ getThisWeekCount() }}</div>
+        <p class="stat-sub">RDV cette semaine</p>
+      </div>
+      <div class="stat-icon icon-blue">📆</div>
+    </div>
+    <div class="stat-card stat-rate" (click)="goToValidation()" style="cursor: pointer;">
+      <div class="stat-info">
+        <p class="stat-label">RDV En Attente</p>
+        <div class="stat-number rate">{{ pendingCount }}</div>
+        <p class="stat-sub">en attente de validation</p>
+      </div>
+      <div class="stat-icon icon-green">⏳</div>
+    </div>
+  </div>
+
+  <!-- TWO COLUMN: TODAY + UPCOMING -->
+  <div class="two-col">
+    <div class="section-card">
+      <div class="section-head">
+        <h3>📋 Aujourd'hui</h3>
+        <span class="count-badge">{{ todayRdvs.length }}</span>
+      </div>
+      <div *ngIf="todayRdvs.length === 0" class="empty-today">
+        <div class="empty-icon">🎉</div>
+        <p>Journée libre !</p>
+        <span>Aucun rendez-vous confirmé</span>
+      </div>
+      <div class="rdv-list" *ngIf="todayRdvs.length > 0">
+        <div class="rdv-row" *ngFor="let rdv of todayRdvs">
+          <div class="rdv-time">{{ formatHeure(rdv.heure) }}</div>
+          <div class="rdv-info">
+            <div class="rdv-patient">{{ rdv.patientNom }}</div>
+            <div class="rdv-motif" *ngIf="rdv.motif">💬 {{ rdv.motif }}</div>
+          </div>
+          <div class="rdv-badge confirmed-badge">✅</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-head">
+        <h3>📆 Prochains RDV</h3>
+        <span class="count-badge">{{ getUpcomingRdvs().length }}</span>
+      </div>
+      <div *ngIf="getUpcomingRdvs().length === 0" class="empty-today">
+        <div class="empty-icon">📭</div>
+        <p>Aucun RDV à venir</p>
+        <span>Planning vide</span>
+      </div>
+      <div class="rdv-list" *ngIf="getUpcomingRdvs().length > 0">
+        <div class="rdv-row upcoming-row" *ngFor="let rdv of getUpcomingRdvs().slice(0,5)">
+          <div class="rdv-time upcoming-date">{{ formatDate(rdv.date) }}</div>
+          <div class="rdv-info">
+            <div class="rdv-patient">{{ rdv.patientNom }}</div>
+            <div class="rdv-motif" *ngIf="rdv.heure">🕐 {{ rdv.heure }}</div>
+          </div>
+          <div class="rdv-badge confirmed-badge">✅</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACTIVITY TIMELINE -->
+  <div class="section-card">
+    <div class="section-head">
+      <h3>🕐 Activité Récente</h3>
+      <span class="today-date">{{ allRdvs.length }} rendez-vous — du plus récent</span>
+    </div>
+    <div *ngIf="allRdvs.length === 0" class="empty-today">
+      <div class="empty-icon">📭</div>
+      <p>Aucune activité pour le moment</p>
+    </div>
+    <div class="timeline" *ngIf="allRdvs.length > 0">
+      <div class="tl-item" *ngFor="let rdv of getRecentActivity().slice(0, 8)">
+        <div class="tl-col">
+          <div class="tl-dot"
+               [class.d-ok]="rdv.statut === 'CONFIRME'"
+               [class.d-wait]="rdv.statut === 'EN_ATTENTE'"
+               [class.d-no]="rdv.statut === 'ANNULE'"></div>
+          <div class="tl-line"></div>
+        </div>
+        <div class="tl-box"
+             [class.tl-future]="isFuture(rdv.date)"
+             [class.tl-today]="isToday(rdv.date)">
+          <div class="tl-header" style="display:flex; justify-content:space-between; width:100%; align-items:center;">
+            <div class="tl-date-tag"
+                 [class.tag-today]="isToday(rdv.date)"
+                 [class.tag-future]="isFuture(rdv.date)">
+              {{ isToday(rdv.date) ? "Aujourd'hui" : formatDateFull(rdv.date) }}
+              <span *ngIf="rdv.heure" class="tl-time">{{ rdv.heure }}</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span class="tl-badge"
+                    [class.ok]="rdv.statut === 'CONFIRME'"
+                    [class.wait]="rdv.statut === 'EN_ATTENTE'"
+                    [class.no]="rdv.statut === 'ANNULE' || rdv.statut === 'ABSENT'">
+                {{ rdv.statut === 'CONFIRME' ? '✅ Confirmé' :
+                   rdv.statut === 'EN_ATTENTE' ? '⏳ En attente' : 
+                   rdv.statut === 'ABSENT' ? '🚨 Absent' : '❌ Annulé' }}
+              </span>
+              <button class="btn-absent-small" style="margin-top:0;" 
+                      *ngIf="(rdv.statut === 'CONFIRME' || rdv.statut === 'ABSENT') && !isFuture(rdv.date)" 
+                      [disabled]="rdv.statut === 'ABSENT'"
+                      [style.filter]="rdv.statut === 'ABSENT' ? 'grayscale(100%)' : 'none'"
+                      [style.opacity]="rdv.statut === 'ABSENT' ? '0.5' : '1'"
+                      [style.cursor]="rdv.statut === 'ABSENT' ? 'not-allowed' : 'pointer'"
+                      (click)="rdv.statut === 'CONFIRME' && signalerAbsence(rdv); $event.stopPropagation()">
+                Signaler Absence
+              </button>
+            </div>
+          </div>
+          <div class="tl-body">
+            <div class="tl-avatar">{{ (rdv.patientNom || 'P').charAt(0).toUpperCase() }}</div>
+            <div class="tl-info">
+              <div class="tl-name">{{ rdv.patientNom }}</div>
+              <div class="tl-meta">
+                <span *ngIf="rdv.lieu">📍 {{ rdv.lieu }}</span>
+                <span *ngIf="rdv.motif" class="tl-motif">💬 {{ rdv.motif }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════ ABSENCE MODAL ══════════════ -->
+<div class="tdb-modal-overlay" *ngIf="showAbsenceModal" (click)="closeAbsenceModal()">
+  <div class="absence-modal" (click)="$event.stopPropagation()">
+    <div class="am-glow"></div>
+    <div class="am-header">
+      <div class="am-icon-ring"><span>🚨</span></div>
+      <div class="am-header-text">
+        <div class="am-eyebrow">SIGNALEMENT D'ABSENCE</div>
+        <h2 class="am-title">Confirmer l'absence</h2>
+      </div>
+      <button class="am-close" (click)="closeAbsenceModal()">&#x2715;</button>
+    </div>
+    <div class="am-patient-row" *ngIf="absenceModalRdv">
+      <div class="am-avatar">{{ (absenceModalRdv.patientNom || 'P').charAt(0).toUpperCase() }}</div>
+      <div class="am-patient-info">
+        <div class="am-patient-name">{{ absenceModalRdv.patientNom }}</div>
+        <div class="am-patient-sub">RDV du {{ absenceModalRdv.date }} à {{ absenceModalRdv.heure }}</div>
+        <div class="am-history-tag" *ngIf="absenceModalData" 
+             style="display: inline-flex; align-items: center; gap: 6px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); padding: 4px 10px; border-radius: 8px; font-size: 11px; color: rgba(255, 255, 255, 0.6); margin-top: 6px;">
+          📊 Historique d'absences : <strong style="color: #fbbf24; font-weight: 800;">{{ absenceModalData.historyCount }}</strong>
+        </div>
+      </div>
+    </div>
+    <div class="am-strike-block" *ngIf="absenceModalData">
+      <ng-container *ngIf="absenceModalData.currentStrikes < absenceModalData.maxStrikes">
+        <div class="am-strike-header warn">
+          <span>⚠️</span>
+          <span>Avertissement — {{ absenceModalData.currentStrikes }}/{{ absenceModalData.maxStrikes }}</span>
+        </div>
+        <div class="am-strike-progress">
+          <div class="am-strike-bar">
+            <div class="am-strike-fill warn" [style.width]="(absenceModalData.currentStrikes / absenceModalData.maxStrikes * 100) + '%'"></div>
+          </div>
+          <span class="am-strike-label">{{ absenceModalData.maxStrikes - absenceModalData.currentStrikes }} absence(s) restante(s) avant la suspension</span>
+        </div>
+        <p class="am-strike-desc">Le patient recevra son <strong>{{ absenceModalData.currentStrikes }}e avertissement</strong>. Après <strong>{{ absenceModalData.maxStrikes }}</strong> absences, suspension de <strong>{{ absenceModalData.banMonths }} mois</strong>.</p>
+      </ng-container>
+      <ng-container *ngIf="absenceModalData.currentStrikes >= absenceModalData.maxStrikes">
+        <div class="am-strike-header ban"><span>⛔</span><span>LIMITE ATTEINTE — SUSPENSION IMMINENTE</span></div>
+        <div class="am-strike-progress">
+          <div class="am-strike-bar"><div class="am-strike-fill ban" style="width:100%"></div></div>
+        </div>
+        <p class="am-strike-desc am-strike-ban-msg">Cette action suspendra automatiquement la prise de RDV pour <strong>{{ absenceModalData.banMonths }} mois</strong>.</p>
+      </ng-container>
+    </div>
+    <div class="am-actions">
+      <button class="am-btn-cancel" (click)="closeAbsenceModal()">Annuler</button>
+      <button class="am-btn-confirm" (click)="confirmAbsence()">🚨 Confirmer l'absence</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ ABSENCE SUCCESS MODAL ══════════════ -->
+<div class="modal-overlay" *ngIf="showAbsenceSuccess" (click)="closeAbsenceSuccess()">
+  <div class="absence-modal" (click)="$event.stopPropagation()" 
+       style="border-color: #ef4444; box-shadow: 0 30px 80px rgba(0,0,0,0.6), 0 0 60px rgba(239,68,68,0.1);">
+    <div class="am-glow" style="background: radial-gradient(circle, rgba(239,68,68,0.15) 0%, transparent 70%);"></div>
+    <div class="am-header">
+      <div class="am-icon-ring" style="border-color: #ef4444; background: rgba(239,68,68,0.1); box-shadow: 0 0 20px rgba(239,68,68,0.2);">
+        <span>🚨</span>
+      </div>
+      <div class="am-header-text">
+        <div class="am-eyebrow" style="color: #f87171;">SIGNALEMENT RÉUSSI</div>
+        <h2 class="am-title">Absence confirmée</h2>
+      </div>
+      <button class="am-close" (click)="closeAbsenceSuccess()">&#x2715;</button>
+    </div>
+
+    <div class="am-strike-block" *ngIf="absenceSuccessInfo" style="border-color: rgba(239,68,68,0.2); background: rgba(239,68,68,0.05);">
+      <div class="am-strike-header" style="color: #f87171; margin-bottom: 16px;">
+        <span>🚀 Action effectuée avec succès</span>
+      </div>
+      
+      <p class="am-strike-desc" style="color: white; font-size: 15px; margin-bottom: 12px;">
+        Le patient <strong>{{ absenceSuccessInfo.patientName }}</strong> a été marqué comme absent.
+      </p>
+
+      <div *ngIf="!absenceSuccessInfo.isBanned" class="am-strike-desc">
+        Il totalise désormais <strong>{{ absenceSuccessInfo.absences }}</strong> absence(s). 
+        Une notification d'avertissement lui a été envoyée.
+      </div>
+
+      <div *ngIf="absenceSuccessInfo.isBanned" 
+           style="background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.3); border-radius: 10px; padding: 15px; margin-top: 10px;">
+        <div style="color: #f87171; font-weight: 800; display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+          <span>⛔ COMPTE SUSPENDU</span>
+        </div>
+        <p class="am-strike-desc" style="color: #fca5a5; margin: 0;">
+          Le patient a atteint la limite d'absences. Son compte est désormais 
+          <strong>banni pour une période de {{ absenceSuccessInfo.banMonths }} mois</strong>.
+        </p>
+      </div>
+    </div>
+
+    <div class="am-actions">
+      <button class="am-btn-confirm" (click)="closeAbsenceSuccess()" 
+              style="background: linear-gradient(135deg, #ef4444, #dc2626); box-shadow: 0 6px 20px rgba(239,68,68,0.35);">
+        Compris
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,653 @@
+{
+  "Fungal infection": {
+    "medications": [
+      {
+        "name": "Fluconazole",
+        "dose": "150mg",
+        "frequency": "1x / jour",
+        "timing": [
+          "Matin"
+        ],
+        "mealRelation": "Sans contrainte",
+        "duration": "7 jours"
+      }
+    ],
+    "precautions": "se baigner deux fois par jour | utiliser du Dettol ou du neem dans l'eau du bain | garder la zone infectée au sec | utiliser des vêtements propres"
+  },
+  "Allergy": {
+    "medications": [
+      {
+        "name": "Cetirizine",
+        "dose": "10mg",
+        "frequency": "1x / jour",
+        "timing": [
+          "Soir"
+        ],
+        "mealRelation": "Sans contrainte",
+        "duration": "7 jours"
+      }
+    ],
+    "precautions": "appliquer de la calamine | couvrir la zone avec un pansement | utiliser de la glace pour soulager les démangeaisons"
+  },
+  "GERD": {
+    "medications": [
+      {
+        "name": "Oméprazole",
+        "dose": "20mg",
+        "frequency": "1x / jour",
+        "timing": [
+          "Matin"
+        ],
+        "mealRelation": "Avant les repas",
+        "duration": "14 jours"
+      }
+    ],
+    "precautions": "éviter les aliments gras et épicés | éviter de s'allonger après avoir mangé | maintenir un poids santé | faire de l'exercice"
+  },
+  "Chronic cholestasis": {
+    "medications": [
+      {
+        "name": "Acide ursodésoxycholique",
+        "dose": "300mg",
+        "frequency": "2x / jour",
+        "timing": [
+          "Matin",
+          "Soir"
+        ],
+        "mealRelation": "Pendant les repas",
+        "duration": "1 mois"
+      }
+    ],
+    "precautions": "prendre des bains froids | prendre des médicaments anti-démangeaisons | manger sainement"
+  },
+  "Drug Reaction": {
+    "medications": [
+      {
+        "name": "Prednisolone",
+        "dose": "20mg",
+        "frequency": "1x / jour",
+        "timing": [
+          "Matin"
+        ],
+        "mealRelation": "Pendant les repas",
+        "duration": "5 jours"
+      }
+    ],
+    "precautions": "arrêter l'irritation | arrêter de prendre le médicament"
+  },
+  "Peptic ulcer diseae": {
+    "medications": [
+      {
+        "name": "Oméprazole",
+        "dose": "20mg",
+        "frequency": "2x / jour",
+        "timing": [
+          "Matin",
+          "Soir"
+        ],
+        "mealRelation": "Avant les repas",
+        "duration": "14 jours"
+      }
+    ],
+    "precautions": "éviter les aliments gras et épicés | consommer des aliments probiotiques | éliminer le lait | limiter l'alcool"
+  },
+  "AIDS": {
+    "medications": [
+      {
+        "name": "Ténofovir/Emtricitabine",
+        "dose": "300mg/200mg",
+        "frequency": "1x / jour",
+        "timing": [
+          "Matin"
+        ],
+        "mealRelation": "Sans contrainte",
+        "duration": "1 mois"
+      }
+    ],
+    "precautions": "éviter les coupures ouvertes | porter des équipements de protection individuelle si possible"
+  },
+  "Diabetes ": {
+    "medications": [
+      {
+        "name": "Metformine",
+        "dose": "500mg",
+        "frequency": "2x / jour",
+        "timing": [
+          "Matin",
+          "Soir"
+        ],
+        "mealRelation": "Pendant les repas",
+        "duration": "1 mois"
+      }
+    ],
+    "precautions": "avoir une alimentation équilibrée | faire de l'exercice"
+  },
+  "Gastroenteritis": {
+    "medications": [
+      {
+        "name": "Sérum de réhydratation orale",
+        "dose": "1 sachet",
+        "frequency": "3x / jour",
+        "timing": [
+          "Matin",
+          "Midi",
+          "Soir"
+        ],
+        "mealRelation": "Sans contrainte",
+        "duration": "3 jours"
+      }
+    ],
+    "precautions": "arrêter de manger des aliments solides pendant un moment | essayer de prendre de petites gorgées d'eau | se reposer | recommencer à manger progressivement"
+  },
+  "Bronchial Asthma": {
+    "medications": [
+      {
+        "name": "Salbutamol (inhalateur)",
+        "dose": "100mcg",
+        "frequency": "2x / jour",
+        "timing": [
+          "Matin",
+          "Soir"
+        ],
+        "mealRelation": "Sans contrainte",
+        "duration": "7 jours"
+      }
+    ],
+    "precautions": "porter des vêtements amples | prendre de grandes respirations | s'éloigner de l'élément déclencheur | demander de l'aide"
+  },
+  "Hypertension ": {
+    "medications": [
+      {
+        "name": "Amlodipine",
+        "dose": "5mg",
+        "frequency": "1x / jour",
+        "timing": [
+          "Matin"
+        ],
+        "mealRelation": "Sans contrainte",
+        "duration": "1 mois"
+      }
+    ],
+    "precautions": "pratiquer la méditation | prendre des bains de sel | réduire le stress | dormir suffisamment"
+  },
+  "Migraine": {
+    "medications": [
+      {
+        "name": "Sumatriptan",
+        "dose": "50mg",
+        "frequency": "1x / jour",
+        "timing": [
+          "Matin"
+        ],
+        "mealRelation": "Sans contrainte",
+        "duration": "3 jours"
+      }
+    ],
+    "precautions": "pratiquer la méditation | réduire le stress | utiliser des lunettes polarisantes au soleil"
+  },
+  "Cervical spondylosis": {
+    "medications": [
+      {
+        "name": "Ibuprofène",
+        "dose": "400mg",
+        "frequency": "3x / jour",
+        "timing": [
+          "Matin",
+          "Midi",
+          "Soir"
+        ],
+        "mealRelation": "Après les repas",
+        "duration": "7 jours"
+      }
+    ],
+    "precautions": "utiliser un coussin chauffant ou une compresse froide | faire de l'exercice | prendre un analgésique en vente libre"
+  },
+  "Paralysis (brain hemorrhage)": {
+    "medications": [
+      {
+        "name": "Aspirine",
+        "dose": "100mg",
+        "frequency": "1x / jour",
+        "timing": [
+          "Matin"
+        ],
+        "mealRelation": "Après les repas",
+        "duration": "1 mois"
+      }
+    ],
+    "precautions": "se masser | manger sainement | faire de l'exercice"
+  },
+  "Jaundice": {
+    "medications": [
+      {
+        "name": "Silymarine (Chardon-Marie)",
+        "dose": "140mg",
+        "frequency": "3x / jour",
+        "timing": [
+          "Matin",
+          "Midi",
+          "Soir"
+        ],
+        "mealRelation": "Pendant les repas",
+        "duration": "1 mois"
+      }
+    ],
+    "precautions": "boire beaucoup d'eau | consommer du chardon-Marie | manger des fruits et des aliments riches en fibres | prendre ses médicaments"
+  },
+  "Malaria": {
+    "medications": [
+      {
+        "name": "Chloroquine",
+        "dose": "250mg",
+        "frequency": "2x / jour",
+        "timing": [
+          "Matin",
+          "Soir"
+        ],
+        "mealRelation": "Pendant les repas",
+        "duration": "7 jours"
+      }
+    ],
+    "precautions": "éviter les aliments gras | éviter les aliments non végétariens | garder les moustiques à l'écart"
+  },
+  "Chicken pox": {
+    "medications": [
+      {
+        "name": "Aciclovir",
+        "dose": "400mg",
+        "frequency": "3x / jour",
+        "timing": [
+          "Matin",
+          "Midi",
+          "Soir"
+        ],
+        "mealRelation": "Sans contrainte",
+        "duration": "7 jours"
+      }
+    ],
+    "precautions": "utiliser du neem dans le bain | consommer des feuilles de neem | se faire vacciner | éviter les lieux publics"
+  },
+  "Dengue": {
+    "medications": [
+      {
+        "name": "Paracétamol",
+        "dose": "500mg",
+        "frequency": "3x / jour",
+        "timing": [
+          "Matin",
+          "Midi",
+          "Soir"
+        ],
+        "mealRelation": "Après les repas",
+        "duration": "7 jours"
+      }
+    ],
+    "precautions": "boire du jus de feuilles de papaye | éviter les aliments gras et épicés | garder les moustiques à l'écart | rester hydraté"
+  },
+  "Typhoid": {
+    "medications": [
+      {
+        "name": "Ciprofloxacine",
+        "dose": "500mg",
+        "frequency": "2x / jour",
+        "timing": [
+          "Matin",
+          "Soir"
+        ],
+        "mealRelation": "Après les repas",
+        "duration": "14 jours"
+      }
+    ],
+    "precautions": "manger des légumes riches en calories | suivre une antibiothérapie | prendre ses médicaments"
+  },
+  "hepatitis A": {
+    "medications": [
+      {
+        "name": "Paracétamol",
+        "dose": "500mg",
+        "frequency": "3x / jour",
+        "timing": [
+          "Matin",
+          "Midi",
+          "Soir"
+        ],
+        "mealRelation": "Après les repas",
+        "duration": "7 jours"
+      }
+    ],
+    "precautions": "se laver soigneusement les mains | éviter les aliments gras et épicés | prendre ses médicaments"
+  },
+  "Hepatitis B": {
+    "medications": [
+      {
+        "name": "Ténofovir",
+        "dose": "300mg",
+        "frequency": "1x / jour",
+        "timing": [
+          "Matin"
+        ],
+        "mealRelation": "Sans contrainte",
+        "duration": "1 mois"
+      }
+    ],
+    "precautions": "se faire vacciner | manger sainement | prendre ses médicaments"
+  },
+  "Hepatitis C": {
+    "medications": [
+      {
+        "name": "Sofosbuvir",
+        "dose": "400mg",
+        "frequency": "1x / jour",
+        "timing": [
+          "Matin"
+        ],
+        "mealRelation": "Sans contrainte",
+        "duration": "1 mois"
+      }
+    ],
+    "precautions": "se faire vacciner | manger sainement | prendre ses médicaments"
+  },
+  "Hepatitis D": {
+    "medications": [
+      {
+        "name": "Interféron alfa",
+        "dose": "5MU",
+        "frequency": "1x / jour",
+        "timing": [
+          "Matin"
+        ],
+        "mealRelation": "Sans contrainte",
+        "duration": "1 mois"
+      }
+    ],
+    "precautions": "prendre ses médicaments | manger sainement"
+  },
+  "Hepatitis E": {
+    "medications": [
+      {
+        "name": "Paracétamol",
+        "dose": "500mg",
+        "frequency": "3x / jour",
+        "timing": [
+          "Matin",
+          "Midi",
+          "Soir"
+        ],
+        "mealRelation": "Après les repas",
+        "duration": "7 jours"
+      }
+    ],
+    "precautions": "arrêter la consommation d'alcool | se reposer | prendre ses médicaments"
+  },
+  "Alcoholic hepatitis": {
+    "medications": [
+      {
+        "name": "Prednisolone",
+        "dose": "40mg",
+        "frequency": "1x / jour",
+        "timing": [
+          "Matin"
+        ],
+        "mealRelation": "Pendant les repas",
+        "duration": "1 mois"
+      }
+    ],
+    "precautions": "arrêter la consommation d'alcool | prendre ses médicaments"
+  },
+  "Tuberculosis": {
+    "medications": [
+      {
+        "name": "Rifampicine + Isoniazide",
+        "dose": "600mg + 300mg",
+        "frequency": "1x / jour",
+        "timing": [
+          "Matin"
+        ],
+        "mealRelation": "Avant les repas",
+        "duration": "1 mois"
+      }
+    ],
+    "precautions": "se couvrir la bouche | prendre ses médicaments | se reposer"
+  },
+  "Common Cold": {
+    "medications": [
+      {
+        "name": "Paracétamol",
+        "dose": "500mg",
+        "frequency": "3x / jour",
+        "timing": [
+          "Matin",
+          "Midi",
+          "Soir"
+        ],
+        "mealRelation": "Après les repas",
+        "duration": "5 jours"
+      }
+    ],
+    "precautions": "boire des boissons riches en vitamine C | faire des inhalations de vapeur | éviter les aliments froids | surveiller la fièvre"
+  },
+  "Pneumonia": {
+    "medications": [
+      {
+        "name": "Amoxicilline",
+        "dose": "1000mg",
+        "frequency": "3x / jour",
+        "timing": [
+          "Matin",
+          "Midi",
+          "Soir"
+        ],
+        "mealRelation": "Pendant les repas",
+        "duration": "7 jours"
+      }
+    ],
+    "precautions": "prendre ses médicaments | se reposer"
+  },
+  "Dimorphic hemmorhoids(piles)": {
+    "medications": [
+      {
+        "name": "Diosmine",
+        "dose": "500mg",
+        "frequency": "2x / jour",
+        "timing": [
+          "Matin",
+          "Soir"
+        ],
+        "mealRelation": "Pendant les repas",
+        "duration": "1 mois"
+      }
+    ],
+    "precautions": "éviter les aliments gras et épicés | consommer de l'hamamélis | prendre un bain chaud au sel d'Epsom | consommer du jus d'aloe vera"
+  },
+  "Heart attack": {
+    "medications": [
+      {
+        "name": "Aspirine",
+        "dose": "100mg",
+        "frequency": "1x / jour",
+        "timing": [
+          "Matin"
+        ],
+        "mealRelation": "Après les repas",
+        "duration": "1 mois"
+      }
+    ],
+    "precautions": "appeler une ambulance | mâcher ou avaler de l'aspirine | rester calme"
+  },
+  "Varicose veins": {
+    "medications": [
+      {
+        "name": "Diosmine",
+        "dose": "500mg",
+        "frequency": "2x / jour",
+        "timing": [
+          "Matin",
+          "Soir"
+        ],
+        "mealRelation": "Pendant les repas",
+        "duration": "1 mois"
+      }
+    ],
+    "precautions": "s'allonger à plat et lever la jambe | utiliser des pommades | utiliser une compression veineuse | ne pas rester debout immobile trop longtemps"
+  },
+  "Hypothyroidism": {
+    "medications": [
+      {
+        "name": "Lévothyroxine",
+        "dose": "50mcg",
+        "frequency": "1x / jour",
+        "timing": [
+          "Matin"
+        ],
+        "mealRelation": "Avant les repas",
+        "duration": "1 mois"
+      }
+    ],
+    "precautions": "réduire le stress | faire de l'exercice | manger sainement | dormir suffisamment"
+  },
+  "Hyperthyroidism": {
+    "medications": [
+      {
+        "name": "Carbimazole",
+        "dose": "10mg",
+        "frequency": "3x / jour",
+        "timing": [
+          "Matin",
+          "Midi",
+          "Soir"
+        ],
+        "mealRelation": "Pendant les repas",
+        "duration": "1 mois"
+      }
+    ],
+    "precautions": "manger sainement | se masser | utiliser de la mélisse | suivre un traitement à l'iode radioactif"
+  },
+  "Hypoglycemia": {
+    "medications": [
+      {
+        "name": "Glucose oral",
+        "dose": "15g",
+        "frequency": "1x / jour",
+        "timing": [
+          "Matin"
+        ],
+        "mealRelation": "Avant les repas",
+        "duration": "3 jours"
+      }
+    ],
+    "precautions": "s'allonger sur le côté | vérifier le pouls | boire des boissons sucrées"
+  },
+  "Osteoarthristis": {
+    "medications": [
+      {
+        "name": "Paracétamol",
+        "dose": "1000mg",
+        "frequency": "3x / jour",
+        "timing": [
+          "Matin",
+          "Midi",
+          "Soir"
+        ],
+        "mealRelation": "Après les repas",
+        "duration": "14 jours"
+      }
+    ],
+    "precautions": "prendre de l'acétaminophène | prendre des bains de sel"
+  },
+  "Arthritis": {
+    "medications": [
+      {
+        "name": "Ibuprofène",
+        "dose": "400mg",
+        "frequency": "3x / jour",
+        "timing": [
+          "Matin",
+          "Midi",
+          "Soir"
+        ],
+        "mealRelation": "Après les repas",
+        "duration": "14 jours"
+      }
+    ],
+    "precautions": "faire de l'exercice | utiliser la thérapie par le chaud et le froid | essayer l'acupuncture | se masser"
+  },
+  "(vertigo) Paroymsal Positional Vertigo": {
+    "medications": [
+      {
+        "name": "Méclizine",
+        "dose": "25mg",
+        "frequency": "2x / jour",
+        "timing": [
+          "Matin",
+          "Soir"
+        ],
+        "mealRelation": "Sans contrainte",
+        "duration": "5 jours"
+      }
+    ],
+    "precautions": "lie down | éviter les changements soudains de position | éviter les mouvements brusques de la tête | se détendre"
+  },
+  "Acne": {
+    "medications": [
+      {
+        "name": "Peroxyde de benzoyle (gel)",
+        "dose": "2.5%",
+        "frequency": "2x / jour",
+        "timing": [
+          "Matin",
+          "Soir"
+        ],
+        "mealRelation": "Sans contrainte",
+        "duration": "1 mois"
+      }
+    ],
+    "precautions": "se baigner deux fois par jour | éviter les aliments gras et épicés | boire beaucoup d'eau | éviter d'utiliser trop de produits"
+  },
+  "Urinary tract infection": {
+    "medications": [
+      {
+        "name": "Fosfomycine",
+        "dose": "3g",
+        "frequency": "1x / jour",
+        "timing": [
+          "Soir"
+        ],
+        "mealRelation": "Sans contrainte",
+        "duration": "3 jours"
+      }
+    ],
+    "precautions": "boire beaucoup d'eau | augmenter l'apport en vitamine C | boire du jus de canneberge | prendre des probiotiques"
+  },
+  "Psoriasis": {
+    "medications": [
+      {
+        "name": "Méthotrexate",
+        "dose": "10mg",
+        "frequency": "1x / jour",
+        "timing": [
+          "Matin"
+        ],
+        "mealRelation": "Après les repas",
+        "duration": "1 mois"
+      }
+    ],
+    "precautions": "se laver les mains à l'eau tiède savonneuse | arrêter le saignement par pression | prendre des bains de sel"
+  },
+  "Impetigo": {
+    "medications": [
+      {
+        "name": "Acide fusidique (crème)",
+        "dose": "2%",
+        "frequency": "3x / jour",
+        "timing": [
+          "Matin",
+          "Midi",
+          "Soir"
+        ],
+        "mealRelation": "Sans contrainte",
+        "duration": "7 jours"
+      }
+    ],
+    "precautions": "tremper la zone affectée dans de l'eau tiède | utiliser des antibiotiques | enlever les croûtes avec un linge humide"
+  }
+}

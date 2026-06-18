@@ -1,0 +1,97 @@
+<div class="container">
+  <app-header
+    [userName]="userName"
+    [userRole]="userRole"
+    [unreadCount]="unreadCount"
+    (allRead)="syncNotificationsReadAll()"
+    (navigateTo)="onSectionChange($event)">
+  </app-header>
+
+  <div class="main-content">
+    <app-sidebar
+      [currentSection]="currentSection"
+      [unreadCount]="unreadCount"
+      (sectionChange)="onSectionChange($event)">
+    </app-sidebar>
+
+    <div class="dashboard-area" [class.dashboard-area-diagnostic]="currentSection === 'diagnostic'">
+
+      <div *ngIf="currentSection === 'accueil'">
+        <app-accueil #accueilRef (navigateToRdvFromPopup)="onNavigateToRdvFromPopup()" (doctorSelected)="onDoctorSelected($event)"></app-accueil>
+      </div>
+
+      <div *ngIf="currentSection === 'rdv'">
+        <app-rdv [preselectedMedecin]="preselectedMedecin" 
+                 [preselectedDate]="preselectedDate"
+                 [preselectedSlot]="preselectedSlot"
+                 [pendingAiData]="pendingAiData" 
+                 [pulseTimer]="rdvPulseTimerFlag" 
+                 [focusRdvId]="focusedRdvId">
+        </app-rdv>
+      </div>
+
+      <div *ngIf="currentSection === 'ordonnances'">
+        <app-ordonnances></app-ordonnances>
+      </div>
+
+      <div *ngIf="currentSection === 'historique'">
+        <app-historique [pulseTimer]="pulseTimerFlag" (navigateToRdvFromHistorique)="onNavigateToRdvFromHistorique($event)"></app-historique>
+      </div>
+
+      <div *ngIf="currentSection === 'diagnostic'" class="content-section diagnostic-section">
+        <app-diagnostic-ia (navigateToRdv)="onDiagnosticRdv($event)"></app-diagnostic-ia>
+      </div>
+
+      <!-- NOTIFICATIONS PAGE (inline, médecin-style) -->
+      <div *ngIf="currentSection === 'notifications'" class="notif-page">
+        <div class="notif-page-header">
+          <div class="nph-info">
+            <h2>🔔 Notifications</h2>
+            <p class="nph-subtitle">
+              {{ unreadCount > 0 ? unreadCount + ' notification(s) non lue(s)' : '0 notification(s) non lue(s)' }}
+            </p>
+          </div>
+          <button class="btn-mark-read" *ngIf="unreadCount > 0" (click)="markAllAsRead()">
+            ✓ Tout marquer comme lu
+          </button>
+        </div>
+
+        <div class="notif-page-empty" *ngIf="notifications.length === 0">
+          <div class="notif-empty-icon">🔔</div>
+          <h3>Aucune notification</h3>
+          <p>Tout est calme pour l'instant</p>
+        </div>
+
+        <div class="notif-page-list" *ngIf="notifications.length > 0">
+          <div class="notif-card"
+               *ngFor="let n of notifications"
+               [class.notif-card-unread]="!n.lu">
+            <div class="nc-icon-wrap">
+              <span class="nc-icon">{{ getNotifIcon(n.type) }}</span>
+            </div>
+            <div class="nc-body">
+              <div class="nc-title">{{ n.titre || n.title || 'Notification' }}</div>
+              <div class="nc-message">{{ n.message || n.contenu }}</div>
+              <div class="nc-time">{{ formatNotifTime(n.dateEnvoi || n.createdAt || n.date) }}</div>
+            </div>
+            <div class="nc-unread-dot" *ngIf="!n.lu"></div>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="currentSection === 'profile'">
+        <app-profile></app-profile>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<app-doctor-modal
+  *ngIf="isDoctorModalVisible"
+  [doctor]="selectedDoctorForModal"
+  [isVisible]="true"
+  [originRect]="selectedRect"
+  (closed)="onModalClosed()"
+  (bookAppointment)="onBookFromModal($event)">
+</app-doctor-modal>

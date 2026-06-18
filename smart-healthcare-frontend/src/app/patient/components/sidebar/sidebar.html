@@ -1,0 +1,49 @@
+<aside class="pat-sidebar">
+
+  <div class="sidebar-brand">
+    <div class="sidebar-brand-icon">🩺</div>
+    <div>
+      <div class="sidebar-brand-text">SmartHealthcare</div>
+      <div class="sidebar-brand-sub">Espace Patient</div>
+    </div>
+  </div>
+
+  <div class="sidebar-section-label">Principal</div>
+
+  <div class="sidebar-item" [class.active]="activeSection === 'accueil'" (click)="selectSection('accueil')">
+    <span class="item-icon">🏠</span> Accueil
+  </div>
+
+  <div class="sidebar-item" [class.active]="activeSection === 'rdv'" (click)="selectSection('rdv')">
+    <span class="item-icon">📅</span> Prise de Rendez-vous
+  </div>
+
+  <div class="sidebar-item" [class.active]="activeSection === 'ordonnances'" (click)="selectSection('ordonnances')">
+    <span class="item-icon">💊</span> Mes Ordonnances
+  </div>
+
+  <div class="sidebar-item" [class.active]="activeSection === 'historique'" (click)="selectSection('historique')">
+    <span class="item-icon">📋</span> Historique Médical
+  </div>
+
+  <div class="sidebar-item" [class.active]="activeSection === 'diagnostic'" (click)="selectSection('diagnostic')">
+    <span class="item-icon">🤖</span> Diagnostic IA
+  </div>
+
+  <div class="sidebar-divider"></div>
+
+  <div class="sidebar-item" [class.active]="activeSection === 'profile'" (click)="selectSection('profile')">
+    <span class="item-icon">⚙️</span> Mon Profil
+  </div>
+
+  <div class="sidebar-item notif-item" [class.active]="activeSection === 'notifications'" (click)="selectSection('notifications')">
+    <span class="item-icon">🔔</span> Notifications
+    <span class="sidebar-badge notif-badge" *ngIf="unreadCount > 0">{{ unreadCount > 99 ? '99+' : unreadCount }}</span>
+    <span class="notif-pulse" *ngIf="unreadCount > 0"></span>
+  </div>
+
+  <div class="sidebar-item logout" (click)="selectSection('logout')">
+    <span class="item-icon">🚪</span> Déconnexion
+  </div>
+
+</aside>
